@@ -149,6 +149,30 @@
       },
       "ster_temp_antifreez": {
         "name": "Température de consigne antigel thermostat {index}"
+      },
+      "temp_co_set": {
+        "name": "Température de consigne chaudière"
+      },
+      "temp_cwu_set": {
+        "name": "Température de consigne du ballon ECS"
+      },
+      "mixer_set_temp1": {
+        "name": "Température de consigne mélangeur 1"
+      },
+      "mixer_set_temp2": {
+        "name": "Température de consigne mélangeur 2"
+      },
+      "mixer_set_temp3": {
+        "name": "Température de consigne mélangeur 3"
+      },
+      "mixer_set_temp4": {
+        "name": "Température de consigne mélangeur 4"
+      },
+      "mixer_set_temp5": {
+        "name": "Température de consigne mélangeur 5"
+      },
+      "mixer_set_temp6": {
+        "name": "Température de consigne mélangeur 6"
       }
     },
     "binary_sensor": {
