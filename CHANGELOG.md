@@ -5,6 +5,7 @@
 
 ### Fixed
 
+- **Setpoint numbers without a name** ([#287](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/287)): the boiler and hot water setpoints showed up as just "Temperature", and a mixer setpoint showed only its device name ("Mixer device1"). They are now called **Boiler temperature setpoint**, **Hot water temperature setpoint** and **Mixer N target temperature**, in all seven languages. Entity IDs do not change.
 - **Module UID and IP addresses in diagnostics**: diagnostics only hid values under known keys such as `uid` or `eth0`. Heat pump controllers (ecoMAX360i, ecoTRONIC) also show the module UID or serial number, the IP address and the gateway in the `informationParams` of `editParams`, under plain menu numbers, and ecoMAX controllers list the network addresses in `regParamsData`. Diagnostics now also hide every IPv4 address, every UID-like value and any value that already appears under a sensitive key.
 
 ## [v1.3.9] - 2026-11-17

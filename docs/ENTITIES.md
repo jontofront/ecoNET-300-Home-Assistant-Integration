@@ -334,10 +334,10 @@ Created only for slots with a connected panel, like the
 
 ### Temperature Setpoints
 
-| Entity Key   | Description                          | Endpoint              |
-| ------------ | ------------------------------------ | --------------------- |
-| `tempCOSet`  | Central heating temperature setpoint | `../econet/regParams` |
-| `tempCWUSet` | Hot water temperature setpoint       | `../econet/regParams` |
+| Entity Key   | Description                    | Endpoint              |
+| ------------ | ------------------------------ | --------------------- |
+| `tempCOSet`  | Boiler temperature setpoint    | `../econet/regParams` |
+| `tempCWUSet` | Hot water temperature setpoint | `../econet/regParams` |
 
 ### Mixer Temperature Setpoints
 

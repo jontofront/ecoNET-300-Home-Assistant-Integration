@@ -158,6 +158,30 @@
       },
       "ster_temp_antifreez": {
         "name": "Zadaná teplota protizámrz pokojového termostatu {index}"
+      },
+      "temp_co_set": {
+        "name": "Nastavená teplota kotle"
+      },
+      "temp_cwu_set": {
+        "name": "Nastavená teplota teplé vody"
+      },
+      "mixer_set_temp1": {
+        "name": "Cílová teplota míchadla 1"
+      },
+      "mixer_set_temp2": {
+        "name": "Cílová teplota míchadla 2"
+      },
+      "mixer_set_temp3": {
+        "name": "Cílová teplota míchadla 3"
+      },
+      "mixer_set_temp4": {
+        "name": "Cílová teplota míchadla 4"
+      },
+      "mixer_set_temp5": {
+        "name": "Cílová teplota míchadla 5"
+      },
+      "mixer_set_temp6": {
+        "name": "Cílová teplota míchadla 6"
       }
     },
     "binary_sensor": {
