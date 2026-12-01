@@ -623,15 +623,26 @@ class TestEmSetpointEntities:
 
         assert number.device_class == NumberDeviceClass.TEMPERATURE
 
-    def test_non_setpoint_temperature_has_no_device_class(self, load_fixture):
+    @pytest.mark.parametrize("pid", ["103", "183", "238"])
+    def test_ecomax360i_temperature_numbers_keep_no_device_class(
+        self, load_fixture, pid
+    ):
+        """360i real setpoints keep v1.3.9 behaviour (no °F conversion).
+
+        The temperature device class is deliberately limited to the legacy
+        ``EDIT_PARAM_TEMPERATURE_SETPOINTS`` keys requested in the review.
+        """
         raw = load_fixture("ecoMAX360i", "editParams.json")
+        catalog = build_edit_param_catalog(raw)
+        assert catalog[pid]["kind"] == "number"
+        assert catalog[pid]["unit"] == "°C"
+
         coordinator = MagicMock()
         coordinator.data = {
             "editParams": raw.get("data", {}),
-            "editParamCatalog": build_edit_param_catalog(raw),
+            "editParamCatalog": catalog,
         }
-
-        number = EditParamNumber(coordinator, _make_api(), "104")
+        number = EditParamNumber(coordinator, _make_api(), pid)
 
         assert number.native_unit_of_measurement == "°C"
         assert number.device_class is None
