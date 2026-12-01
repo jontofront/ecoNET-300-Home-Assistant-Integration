@@ -20,6 +20,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
+    PERCENTAGE,
     STATE_UNAVAILABLE,
     EntityCategory,
     UnitOfMass,
@@ -1600,6 +1601,55 @@ class AlarmCountSensor(EconetEntity, SensorEntity):
         self._handle_coordinator_update()
 
 
+class AirValveSensor(EconetEntity, SensorEntity):
+    """Report a combustion air valve opening from regParamsData."""
+
+    _attr_has_entity_name = True
+    _attr_native_unit_of_measurement = PERCENTAGE
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(
+        self,
+        coordinator: EconetDataCoordinator,
+        api: Econet300Api,
+        key: str,
+        parameter_id: str,
+    ) -> None:
+        """Initialize a read-only air valve sensor."""
+        self.entity_description = SensorEntityDescription(key=key, translation_key=key)
+        self._parameter_id = parameter_id
+        super().__init__(coordinator, api)
+
+    @property
+    def native_value(self) -> int | float | None:
+        """Return the valve opening in percent."""
+        data = (self.coordinator.data or {}).get("regParamsData") or {}
+        value = data.get(self._parameter_id)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        return value if 0 <= value <= 100 else None
+
+
+def create_air_valve_sensors(
+    coordinator: EconetDataCoordinator, api: Econet300Api
+) -> list[AirValveSensor]:
+    """Create air valve sensors for the verified wood boiler controller."""
+    data = coordinator.data or {}
+    sys_params = data.get("sysParams") or {}
+    if sys_params.get("controllerID") != "ecoMAX860D1-H":
+        return []
+
+    values = data.get("regParamsData") or {}
+    return [
+        AirValveSensor(coordinator, api, key, parameter_id)
+        for key, parameter_id in (
+            ("primary_air_valve", "132"),
+            ("secondary_air_valve", "133"),
+        )
+        if parameter_id in values
+    ]
+
+
 def create_alarm_sensors(
     coordinator: EconetDataCoordinator, api: Econet300Api
 ) -> list[SensorEntity]:
@@ -1671,6 +1721,7 @@ async def async_setup_entry(
         controller_sensors = create_controller_sensors(coordinator, api)
         _LOGGER.info("Collected %d controller sensors", len(controller_sensors))
         entities.extend(controller_sensors)
+        entities.extend(create_air_valve_sensors(coordinator, api))
 
         # Gather mixer sensors
         mixer_sensors = create_mixer_sensors(coordinator, api)
