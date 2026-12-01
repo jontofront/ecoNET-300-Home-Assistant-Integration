@@ -53,6 +53,13 @@ REG_PARAMS_RETRY_DELAY_SEC = 1
 
 # Timeout in seconds for probing RM endpoint support (legacy-only modules return 404)
 RM_PROBE_TIMEOUT_SEC = 2
+# Delays (seconds) between RM probe retries while the result is inconclusive
+# (timeout or transport error). A definitive answer is cached; an inconclusive
+# one is retried instead of permanently classifying the controller as legacy.
+RM_PROBE_RETRY_DELAYS_SEC: tuple[int, ...] = (0, 1, 3)
+# After an inconclusive first probe, recheck at most this often until a
+# definitive answer is available.
+RM_PROBE_RETRY_INTERVAL_SEC = 300
 
 # editParams on controllers other than ecoMAX360i (ecoSTER setpoints): a single
 # short request, so modules without the endpoint cannot stall the update.

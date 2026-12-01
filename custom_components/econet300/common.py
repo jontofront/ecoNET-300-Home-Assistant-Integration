@@ -23,6 +23,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import ApiError, AuthError, Econet300Api
 from .common_functions import (
     is_ecomax360i_controller,
+    is_ecomax_em_controller,
     is_ecosol_controller,
     is_ecoster_connected,
 )
@@ -38,12 +39,15 @@ from .const import (
     DEFAULT_POLL_SYS_PARAMS,
     DEVICE_GROUPING_SINGLE,
     DOMAIN,
+    EDIT_PARAM_TEMPERATURE_SETPOINTS,
     EDIT_PARAMS_CONFIRM_DELAY_SEC,
     EDIT_PARAMS_RETRY_DELAYS_SEC,
     EDIT_PARAMS_SHORT_TIMEOUT_SEC,
     REG_PARAMS_RETRY_DELAY_SEC,
     RM_ADDITIONAL_DATASET_KEYS,
     RM_CORE_DATASET_KEYS,
+    RM_PROBE_RETRY_DELAYS_SEC,
+    RM_PROBE_RETRY_INTERVAL_SEC,
     STALE_AFTER_SECONDS,
     UPDATE_TIMEOUT_FIRST_SEC,
     UPDATE_TIMEOUT_SEC,
@@ -74,15 +78,25 @@ def skip_params_edits(sys_params: dict[str, Any] | None) -> bool:
     return False
 
 
-def skip_edit_params(sys_params: dict[str, Any] | None) -> bool:
+def skip_edit_params(
+    sys_params: dict[str, Any] | None, *, rm_supported: bool | None
+) -> bool:
     """Determine whether editParams should be skipped.
 
-    ecoMAX360i exposes its editable parameters there. Other controllers only
-    need it for the setpoints of a connected ecoSTER panel (``STER_*``).
+    ecoMAX360i exposes its editable parameters there. Legacy ``em`` ecoMAX
+    controllers without RM (ecoMAXX800R3, ...) use it for their writable
+    temperature setpoints. Controllers with RM keep their current endpoints
+    and only need ``editParams`` for a connected ecoSTER panel (``STER_*``).
+
+    Only a definitive ``rm_supported is True`` skips the endpoint. ``False``
+    and the inconclusive ``None`` both read it, so a pending probe cannot hide
+    the legacy setpoints.
     """
     if sys_params is None:
         return True
     if is_ecomax360i_controller(sys_params.get("controllerID")):
+        return False
+    if is_ecomax_em_controller(sys_params) and rm_supported is not True:
         return False
     return not is_ecoster_connected(sys_params)
 
@@ -120,8 +134,15 @@ def _guess_step(*numbers: float | None) -> float:
 
 def build_edit_param_catalog(
     edit_params: dict[str, Any] | None,
+    *,
+    include_keys: set[str] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Build a normalized writable-parameter catalog from /econet/editParams."""
+    """Build a normalized writable-parameter catalog from /econet/editParams.
+
+    ``include_keys`` limits the catalog to the given parameter ids. Legacy
+    ``em`` ecoMAX controllers only expose temperature setpoints as user
+    controls, while ecoMAX360i uses the full catalog.
+    """
     data = (edit_params or {}).get("data", {}) or {}
     menu_limits = _index_menu_limits(
         (edit_params or {}).get("editableParams", {}) or {}
@@ -129,11 +150,18 @@ def build_edit_param_catalog(
     catalog: dict[str, dict[str, Any]] = {}
 
     for pid, entry in data.items():
+        pid_key = str(pid)
+        if include_keys is not None and pid_key not in include_keys:
+            continue
         try:
             if not isinstance(entry, dict):
                 continue
             editable = bool(entry.get("edit"))
-            name = entry.get("name") or f"Param {pid}"
+            name = (
+                EDIT_PARAM_TEMPERATURE_SETPOINTS.get(pid_key)
+                or entry.get("name")
+                or f"Param {pid}"
+            )
             value = entry.get("value")
 
             if not editable:
@@ -144,7 +172,14 @@ def build_edit_param_catalog(
             unit_code = entry.get("unit", 0)
             unit = None
             lname = str(name).lower()
-            if unit_code == 1 or "temp" in lname or "setpoint" in lname:
+            is_known_setpoint = pid_key in EDIT_PARAM_TEMPERATURE_SETPOINTS
+            is_temperature = (
+                unit_code == 1
+                or is_known_setpoint
+                or "temp" in lname
+                or "setpoint" in lname
+            )
+            if is_temperature:
                 unit = "°C"
 
             minv = entry.get("minv")
@@ -163,13 +198,17 @@ def build_edit_param_catalog(
                 native_max = float(maxv)
                 has_explicit_limits = True
 
-            menu = menu_limits.get(str(pid))
+            menu = menu_limits.get(pid_key)
             if menu is not None:
                 native_min, native_max, native_step = menu
                 has_explicit_limits = True
 
             if native_step is None:
-                native_step = _guess_step(value, native_min, native_max)
+                mult = entry.get("mult")
+                if isinstance(mult, (int, float)) and 0 < mult < 1:
+                    native_step = float(mult)
+                else:
+                    native_step = _guess_step(value, native_min, native_max)
 
             if native_min is not None and native_max is not None:
                 try:
@@ -182,7 +221,13 @@ def build_edit_param_catalog(
             kind = "number"
             options: list[str] | None = None
             expose_number = False
-            if native_min is not None and native_max is not None:
+            # Only the known temperature setpoints must stay numbers. The rest
+            # of the full ecoMAX360i catalog keeps its select/switch kinds.
+            if (
+                not is_known_setpoint
+                and native_min is not None
+                and native_max is not None
+            ):
                 if (
                     has_explicit_limits
                     and native_min == 0
@@ -202,14 +247,14 @@ def build_edit_param_catalog(
                         options = [
                             str(v) for v in range(int(native_min), int(native_max) + 1)
                         ]
-            elif value in (0, 1):
+            elif not is_known_setpoint and value in (0, 1):
                 kind = "switch"
                 expose_number = True
                 native_min = 0.0
                 native_max = max(10.0, float(value))
                 native_step = 1.0
 
-            catalog[str(pid)] = {
+            catalog[pid_key] = {
                 "id": str(pid),
                 "name": str(name),
                 "value": float(value) if isinstance(value, float) else int(value),
@@ -270,6 +315,10 @@ class EconetDataCoordinator(DataUpdateCoordinator):
         self._options = options
         self._consecutive_failures = 0
         self._rm_supported: bool | None = None
+        self._rm_probe_last_attempt: float = 0.0
+        self._rm_probe_failures: int = 0
+        self._rm_setup_unknown: bool = False
+        self._first_update_done: bool = False
         self._last_success_ts: float = 0.0
         self._last_failure_ts: float = 0.0
         self._last_error: str = ""
@@ -369,12 +418,81 @@ class EconetDataCoordinator(DataUpdateCoordinator):
             EDIT_PARAMS_RETRY_DELAYS_SEC[failures - 1],
         )
 
+    async def _resolve_rm_support(self, now: float) -> bool | None:
+        """Resolve RM support, retrying inconclusive probe results.
+
+        A ``True``/``False`` probe result is definitive and cached for the
+        config entry. ``None`` means a timeout, transport error, rate limit or
+        server error: it is returned as unknown so callers can avoid treating
+        an RM controller as legacy. Unknown results are rechecked later.
+        """
+        first_attempt = self._rm_probe_last_attempt == 0.0
+        if (
+            not first_attempt
+            and (now - self._rm_probe_last_attempt) < RM_PROBE_RETRY_INTERVAL_SEC
+        ):
+            # Avoid probing a flaky endpoint on every poll.
+            return None
+
+        delays = RM_PROBE_RETRY_DELAYS_SEC if first_attempt else (0,)
+        attempts = 0
+        was_inconclusive = self._rm_probe_failures > 0
+        for delay in delays:
+            if delay:
+                await asyncio.sleep(delay)
+            result = await self._api.probe_rm_support()
+            self._rm_probe_last_attempt = time.time()
+            if result is not None:
+                self._rm_supported = result
+                self._rm_probe_failures = 0
+                if not result:
+                    _LOGGER.info("RM endpoint not available, skipping merged data")
+                return result
+            attempts += 1
+            self._rm_probe_failures += 1
+            _LOGGER.debug(
+                "RM probe inconclusive (attempt %d), retrying",
+                self._rm_probe_failures,
+            )
+
+        if was_inconclusive:
+            _LOGGER.debug(
+                "RM probe still inconclusive after %d more attempts", attempts
+            )
+        else:
+            _LOGGER.info(
+                "RM probe inconclusive after %d attempts; trying the RM path "
+                "until it can be rechecked",
+                attempts,
+            )
+        return None
+
+    def _track_rm_setup_resolution(self, rm_supported: bool | None) -> None:
+        """Reload once when an inconclusive startup probe resolves.
+
+        ``async_config_entry_first_refresh()`` runs before the platforms are
+        set up, so an unknown probe chooses a provisional entity set. When the
+        probe later becomes definitive, a reload recreates the correct one.
+        """
+        if not self._first_update_done:
+            self._rm_setup_unknown = rm_supported is None
+            return
+        if not (self._rm_setup_unknown and self._rm_supported is not None):
+            return
+        self._rm_setup_unknown = False
+        _LOGGER.info(
+            "RM support resolved after an inconclusive startup probe; "
+            "reloading the integration to refresh entities"
+        )
+        if self.hass is not None:
+            self.hass.config_entries.async_schedule_reload(self._config_entry.entry_id)
+
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data from API endpoint."""
         _LOGGER.debug("Fetching data from API")
 
         last_data: dict[str, Any] = self.data or {}
-        first_update = self._rm_supported is None
+        first_update = not self._first_update_done
         timeout = UPDATE_TIMEOUT_FIRST_SEC if first_update else UPDATE_TIMEOUT_SEC
 
         try:
@@ -390,6 +508,14 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     if not isinstance(sys_params, dict) or not sys_params:
                         raise ApiError("sysParams endpoint returned no usable data")  # noqa: TRY301 — reuse the ApiError keep-last-data path
                     self._sys_params_last_fetch = now
+
+                # Resolve RM support before anything that depends on it. Keep
+                # the value local so skip_edit_params and the catalog gate
+                # cannot accidentally run before the probe.
+                rm_supported = self._rm_supported
+                if rm_supported is None:
+                    rm_supported = await self._resolve_rm_support(now)
+                self._track_rm_setup_resolution(rm_supported)
 
                 if sys_params is None or skip_params_edits(sys_params):
                     params_edits = {}
@@ -409,13 +535,15 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 information_params = last_data.get("informationParams") or {}
 
                 is_ecomax360i = is_ecomax360i_controller(sys_params.get("controllerID"))
-                if skip_edit_params(sys_params):
+                is_ecomax_em = is_ecomax_em_controller(sys_params)
+                if skip_edit_params(sys_params, rm_supported=rm_supported):
                     edit_params_full = {}
                     edit_params_data = {}
                     information_params = {}
                 elif self._edit_params_fetch_due(edit_params_full, now, is_ecomax360i):
-                    # Other controllers only need editParams for ecoSTER setpoints,
-                    # so a module without the endpoint must not stall the update.
+                    # Legacy em controllers need editParams for their setpoints
+                    # and ecoSTER controllers for the panel setpoints, so a
+                    # module without the endpoint must not stall the update.
                     timeout_sec = (
                         None if is_ecomax360i else EDIT_PARAMS_SHORT_TIMEOUT_SEC
                     )
@@ -446,22 +574,10 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     if not edit_params_full and not is_ecomax360i:
                         self._log_edit_params_retry()
 
-                # Only ecoMAX360i gets generic editParams entities; on other
-                # controllers editParams feeds the dedicated ecoSTER numbers.
-                edit_catalog: dict[str, dict[str, Any]] = {}
-                if is_ecomax360i:
-                    edit_catalog = build_edit_param_catalog(edit_params_full)
-                if not params_edits:
-                    params_edits = {
-                        pid: info.get("value") for pid, info in edit_catalog.items()
-                    }
-
-                if self._rm_supported is None:
-                    self._rm_supported = await self._api.probe_rm_support()
-                    if not self._rm_supported:
-                        _LOGGER.info("RM endpoint not available, skipping merged data")
-
-                if self._rm_supported:
+                # An inconclusive probe must not hide RM entities: try the RM
+                # path for True and for the unknown None case.
+                rm_fetch = rm_supported is not False
+                if rm_fetch:
                     rm_data = await self._fetch_rm_endpoint_data()
                     merged_data = None
                     try:
@@ -477,6 +593,34 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     rm_data = {}
                     merged_data = None
 
+                # ecoMAX360i gets the full generic editParams catalog. Legacy
+                # ``em`` ecoMAX controllers without RM get only the temperature
+                # setpoints, which are their only writable controls. Controllers
+                # with RM data use mergedData and keep ``rmCurrNewParam``. While
+                # the probe is inconclusive, build the legacy catalog only when
+                # RM data is not available either.
+                merged_parameters = (
+                    (merged_data or {}).get("parameters") or {}
+                    if isinstance(merged_data, dict)
+                    else {}
+                )
+                edit_catalog: dict[str, dict[str, Any]] = {}
+                if is_ecomax360i:
+                    edit_catalog = build_edit_param_catalog(edit_params_full)
+                elif is_ecomax_em and (
+                    rm_supported is False
+                    or (rm_supported is None and not merged_parameters)
+                ):
+                    edit_catalog = build_edit_param_catalog(
+                        edit_params_full,
+                        include_keys=set(EDIT_PARAM_TEMPERATURE_SETPOINTS),
+                    )
+                if not params_edits:
+                    params_edits = {
+                        pid: info.get("value") for pid, info in edit_catalog.items()
+                    }
+
+                self._first_update_done = True
                 self._last_success_ts = now
                 self._last_error = ""
                 self._on_successful_update()
@@ -561,6 +705,8 @@ class EconetDataCoordinator(DataUpdateCoordinator):
             "poll_sys_params": self._poll_sys_params,
             "poll_edit_params": self._poll_edit_params,
             "edit_params_failures": self._edit_params_failures,
+            "rm_supported": getattr(self, "_rm_supported", None),
+            "rm_probe_failures": getattr(self, "_rm_probe_failures", 0),
         }
         data["_ts"] = now
         return data
