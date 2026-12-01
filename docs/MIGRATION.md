@@ -8,6 +8,7 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 
 | From Version | To Version    | Migration Required | Notes                                      |
 | ------------ | ------------- | ------------------ | ------------------------------------------ |
+| v1.3.9       | v1.3.10       | No                 | Legacy setpoints (#285), names (#287)     |
 | v1.3.8       | v1.3.9        | No                 | Signal strength statistics again (#275)    |
 | v1.3.7       | v1.3.8        | No                 | ecoMAX360i DHW entities are back (#279)    |
 | v1.3.6       | v1.3.7        | No (cleanup only)  | 0.1 °C setpoints (#273), DHW (#274)        |
@@ -21,6 +22,23 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 | v1.1.15      | v1.2.x     | No                 | Auto-discovery of new entities            |
 | v1.1.x       | v1.1.15    | No                 | Direct upgrade                            |
 | v0.3.3       | v1.x       | Recommended        | Re-add integration for full features      |
+
+---
+
+## Upgrading from v1.3.9
+
+No reinstall or config migration is required. Restart Home Assistant after the update.
+
+- **Older ecoMAX controllers** without the remote menu, such as ecoMAXX800R3,
+  get writable boiler, hot water and mixer temperature setpoints
+  ([#285](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/285)).
+  Controllers that already have the menu keep their current entities and write path.
+- **Setpoint names**
+  ([#287](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/287)):
+  the boiler, hot water and mixer setpoint numbers get a name. Entity IDs and
+  history stay the same.
+- **Mixer setpoints** that already exist keep their enabled or disabled state. A mixer setpoint created for the first time is enabled.
+- Diagnostics downloads hide the module UID and IP addresses. Nothing to configure.
 
 ---
 
@@ -433,10 +451,12 @@ If the 165+ dynamic entities don't appear:
 1. **Check controller support**: Not all controllers support the RM/mergedData API
 2. **Supported controllers**: ecoMAX810P-L, ecoMAX850R2-X, ecoMAX860P2-N, ecoMAX860P3-V
 3. **Unsupported controllers**: ecoSOL500, ecoSOL, SControl MK1, ecoMAX360i (limited support)
-4. **Legacy-only modules**: Some ecoNET300 module firmware (e.g. v3.2.3879 on ecoMAX860D3-HB)
-   only exposes sysParams, regParams, regParamsData. The integration auto-detects this (2s probe)
-   and runs with legacy entities only; you will see "RM endpoint not available (legacy-only module)"
-   in the logs. This is expected and the integration works normally with fewer entities.
+4. **Legacy-only modules**: Some ecoNET300 module firmware (for example v3.2.3879 on
+   ecoMAX860D3-HB and ecoMAXX800R3) has no remote menu. The integration detects
+   this and keeps the legacy entities. Since v1.3.10 an `em` ecoMAX in this group
+   also gets writable boiler, hot water and mixer temperature setpoints from
+   `editParams`. The log line `RM endpoint not available, skipping merged data`
+   is expected.
 5. **Review logs**: Search for "mergedData" or "RM endpoint" in Home Assistant logs
 
 ### Getting Help

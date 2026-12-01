@@ -119,7 +119,7 @@ After upgrading:
 
 1. Restart Home Assistant
 2. Check **Settings → Devices & Services → ecoNET300** for new entities
-3. New CONFIG category entities are disabled by default — enable as needed
+3. New configuration entities are disabled by default. Mixer temperature setpoints are enabled. Enable the others as needed.
 
 **📖 [Complete Migration Guide](docs/MIGRATION.md)**
 
@@ -229,6 +229,13 @@ All documentation lives in the [`docs/`](docs/) folder. Start here:
 
 ## 📋 Versions
 
+### What's New in v1.3.10
+
+- **Temperature setpoints on older ecoMAX controllers ([#285](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/285))**: ecoMAXX800R3 and similar `em` controllers without the remote menu get writable boiler, hot water and mixer setpoints. Thanks to [@m-przybylski](https://github.com/m-przybylski). Controllers that already have the menu are unchanged. See [Temperature setpoints](docs/ENTITIES.md#temperature-setpoints).
+- **Setpoint names ([#287](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/287))**: the boiler, hot water and mixer setpoint numbers now have names. They were shown as "Temperature" or as the mixer device name. Entity IDs stay the same.
+- **New mixer setpoints are enabled**: a mixer setpoint created for the first time is visible immediately. One you already had keeps its enabled or disabled state.
+- **Diagnostics**: the module UID and IP addresses are hidden in a downloaded diagnostics file.
+
 ### What's New in v1.3.9
 
 - **Signal strength statistics ([#275](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/275))**: the Wi-Fi signal is read as a number again, so its long-term statistics continue. If Home Assistant shows the repair *The entity no longer has a state class*, do not delete the statistics; it should go away after the update and a restart.
@@ -304,6 +311,7 @@ See the [Architecture](docs/ARCHITECTURE.md) and [Developer Tools](docs/DEVELOPE
 
 - **[@jontofront](https://github.com/jontofront)** - Current maintainer and developer
 - **[@pblxpt](https://github.com/pblxpt)** - Original developer and maintainer up to v0.3.3
+- **[@m-przybylski](https://github.com/m-przybylski)** - Legacy ecoMAX setpoint support (v1.3.10)
 - **[@KirilKurkianec](https://github.com/KirilKurkianec)** - Contributor and supporter
 - **ecoNET300 Community** - For testing, feedback, and support
 - **Plum Sp. z o.o.** - For creating the ecoNET300 system
@@ -332,4 +340,4 @@ If you encounter any issues or have questions:
 
 ---
 
-*This README was last updated on 2026-11-17 for v1.3.9.*
+*This README was last updated on 2026-12-01 for v1.3.10.*
