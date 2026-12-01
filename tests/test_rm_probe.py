@@ -9,55 +9,81 @@ from custom_components.econet300.common import EconetDataCoordinator
 from custom_components.econet300.const import API_RM_DATA_KEY, RM_PROBE_TIMEOUT_SEC
 
 
+def _probe_api(result: dict) -> tuple[Econet300Api, MagicMock]:
+    """Build an API whose raw RM probe returns ``result``."""
+    client = MagicMock()
+    client.host = "http://192.168.1.1"
+    client.probe_raw = AsyncMock(return_value=result)
+    api = Econet300Api(client, MagicMock())
+    api._uid = "test-uid"
+    return api, client
+
+
 class TestProbeRmSupport:
     """Test API.probe_rm_support()."""
 
     @pytest.mark.asyncio
-    async def test_probe_returns_false_when_client_returns_none(self):
-        """When get_with_short_timeout returns None, probe_rm_support returns False."""
-        client = MagicMock()
-        client.host = "http://192.168.1.1"
-        client.get_with_short_timeout = AsyncMock(return_value=None)
-        cache = MagicMock()
-        api = Econet300Api(client, cache)
-        api._uid = "test-uid"
-
-        result = await api.probe_rm_support()
-
-        assert result is False
-        client.get_with_short_timeout.assert_called_once()
-        call_kw = client.get_with_short_timeout.call_args
-        assert call_kw[1]["timeout_sec"] == RM_PROBE_TIMEOUT_SEC
-
-    @pytest.mark.asyncio
-    async def test_probe_returns_false_when_response_has_no_data_key(self):
-        """When response dict has no 'data' key, probe_rm_support returns False."""
-        client = MagicMock()
-        client.host = "http://192.168.1.1"
-        client.get_with_short_timeout = AsyncMock(return_value={"other": "value"})
-        cache = MagicMock()
-        api = Econet300Api(client, cache)
-        api._uid = "test-uid"
-
-        result = await api.probe_rm_support()
-
-        assert result is False
-
-    @pytest.mark.asyncio
     async def test_probe_returns_true_when_response_has_data_key(self):
-        """When response has API_RM_DATA_KEY, probe_rm_support returns True."""
-        client = MagicMock()
-        client.host = "http://192.168.1.1"
-        client.get_with_short_timeout = AsyncMock(
-            return_value={API_RM_DATA_KEY: [{"value": 1}]}
+        """When the endpoint returns API_RM_DATA_KEY, probe_rm_support is True."""
+        api, client = _probe_api(
+            {"status": 200, "body": {API_RM_DATA_KEY: [{"value": 1}]}, "error": None}
         )
-        cache = MagicMock()
-        api = Econet300Api(client, cache)
-        api._uid = "test-uid"
 
         result = await api.probe_rm_support()
 
         assert result is True
+        call_kw = client.probe_raw.call_args
+        assert call_kw[1]["timeout_sec"] == RM_PROBE_TIMEOUT_SEC
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_false_when_endpoint_is_missing(self):
+        """404 is a definitive "no RM API" answer."""
+        api, _ = _probe_api({"status": 404, "body": None, "error": None})
+
+        assert await api.probe_rm_support() is False
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_false_when_unauthorized(self):
+        """401 is treated as unsupported, matching the previous behaviour."""
+        api, _ = _probe_api({"status": 401, "body": None, "error": None})
+
+        assert await api.probe_rm_support() is False
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_false_when_response_has_no_data_key(self):
+        """A 200 error payload is a definitive unsupported answer."""
+        api, _ = _probe_api(
+            {
+                "status": 200,
+                "body": {"error": "need more than 2 values to unpack"},
+                "error": None,
+            }
+        )
+
+        assert await api.probe_rm_support() is False
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_none_on_transport_error(self):
+        """A timeout or transport error is inconclusive and must be retried."""
+        api, _ = _probe_api({"status": None, "body": None, "error": "TimeoutError()"})
+
+        assert await api.probe_rm_support() is None
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_none_on_server_error(self):
+        """A 5xx response is inconclusive and must be retried."""
+        api, _ = _probe_api({"status": 503, "body": None, "error": None})
+
+        assert await api.probe_rm_support() is None
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_none_when_ok_body_is_not_json(self):
+        """A 200 with an unparseable body is inconclusive, not unsupported."""
+        api, _ = _probe_api(
+            {"status": 200, "body": "<html>login</html>", "error": None}
+        )
+
+        assert await api.probe_rm_support() is None
 
 
 class TestCoordinatorLegacyOnly:

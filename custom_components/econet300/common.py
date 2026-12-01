@@ -46,6 +46,8 @@ from .const import (
     REG_PARAMS_RETRY_DELAY_SEC,
     RM_ADDITIONAL_DATASET_KEYS,
     RM_CORE_DATASET_KEYS,
+    RM_PROBE_RETRY_DELAYS_SEC,
+    RM_PROBE_RETRY_INTERVAL_SEC,
     STALE_AFTER_SECONDS,
     UPDATE_TIMEOUT_FIRST_SEC,
     UPDATE_TIMEOUT_SEC,
@@ -309,6 +311,8 @@ class EconetDataCoordinator(DataUpdateCoordinator):
         self._options = options
         self._consecutive_failures = 0
         self._rm_supported: bool | None = None
+        self._rm_probe_last_attempt: float = 0.0
+        self._rm_probe_failures: int = 0
         self._last_success_ts: float = 0.0
         self._last_failure_ts: float = 0.0
         self._last_error: str = ""
@@ -408,6 +412,48 @@ class EconetDataCoordinator(DataUpdateCoordinator):
             EDIT_PARAMS_RETRY_DELAYS_SEC[failures - 1],
         )
 
+    async def _resolve_rm_support(self, now: float) -> bool:
+        """Resolve RM support, retrying inconclusive probe results.
+
+        A ``True``/``False`` probe result is definitive and cached for the
+        config entry. ``None`` means a timeout, transport error or server
+        error: it is retried instead of permanently classifying an RM
+        controller as legacy.
+        """
+        first_attempt = self._rm_probe_last_attempt == 0.0
+        if (
+            not first_attempt
+            and (now - self._rm_probe_last_attempt) < RM_PROBE_RETRY_INTERVAL_SEC
+        ):
+            # Avoid probing a flaky endpoint on every poll. Use the legacy
+            # fallback until the next recheck is due.
+            return False
+
+        delays = RM_PROBE_RETRY_DELAYS_SEC if first_attempt else (0,)
+        for delay in delays:
+            if delay:
+                await asyncio.sleep(delay)
+            result = await self._api.probe_rm_support()
+            self._rm_probe_last_attempt = time.time()
+            if result is not None:
+                self._rm_supported = result
+                self._rm_probe_failures = 0
+                if not result:
+                    _LOGGER.info("RM endpoint not available, skipping merged data")
+                return result
+            self._rm_probe_failures += 1
+            _LOGGER.debug(
+                "RM probe inconclusive (attempt %d), retrying",
+                self._rm_probe_failures,
+            )
+
+        _LOGGER.warning(
+            "RM probe still inconclusive after %d attempts; using the legacy "
+            "path until it can be rechecked",
+            self._rm_probe_failures,
+        )
+        return False
+
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data from API endpoint."""
         _LOGGER.debug("Fetching data from API")
@@ -435,10 +481,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 # cannot accidentally run before the probe.
                 rm_supported = self._rm_supported
                 if rm_supported is None:
-                    rm_supported = await self._api.probe_rm_support()
-                    self._rm_supported = rm_supported
-                    if not rm_supported:
-                        _LOGGER.info("RM endpoint not available, skipping merged data")
+                    rm_supported = await self._resolve_rm_support(now)
 
                 if sys_params is None or skip_params_edits(sys_params):
                     params_edits = {}
@@ -614,6 +657,8 @@ class EconetDataCoordinator(DataUpdateCoordinator):
             "poll_sys_params": self._poll_sys_params,
             "poll_edit_params": self._poll_edit_params,
             "edit_params_failures": self._edit_params_failures,
+            "rm_supported": getattr(self, "_rm_supported", None),
+            "rm_probe_failures": getattr(self, "_rm_probe_failures", 0),
         }
         data["_ts"] = now
         return data

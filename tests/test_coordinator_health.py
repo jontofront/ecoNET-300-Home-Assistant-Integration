@@ -32,6 +32,7 @@ from custom_components.econet300.const import (
     EDIT_PARAMS_CONFIRM_DELAY_SEC,
     EDIT_PARAMS_RETRY_DELAYS_SEC,
     EDIT_PARAMS_SHORT_TIMEOUT_SEC,
+    RM_PROBE_RETRY_INTERVAL_SEC,
     STALE_AFTER_SECONDS,
 )
 from custom_components.econet300.sensor import EconetHealthSensor
@@ -108,6 +109,16 @@ class TestWithHealth:
         assert health["consecutive_failures"] == 2
         assert health["edit_params_failures"] == 1
         assert health["last_error"] == "boom"
+
+    def test_includes_rm_probe_state(self):
+        coord = _bare_coordinator(last_success_ts=time.time())
+        coord._rm_supported = None
+        coord._rm_probe_failures = 2
+
+        health = coord._with_health({}, online=True)["_health"]
+
+        assert health["rm_supported"] is None
+        assert health["rm_probe_failures"] == 2
 
     def test_marks_stale_when_last_success_is_old(self):
         old = time.time() - (STALE_AFTER_SECONDS + 30)
@@ -188,6 +199,8 @@ def _update_ready_coordinator(
     # _async_update_data reads ``self.data`` (``None`` on the very first run).
     coord.data = cast("dict[str, Any]", last_data)
     coord._rm_supported = rm_supported
+    coord._rm_probe_last_attempt = 0.0
+    coord._rm_probe_failures = 0
     coord._sys_params_last_fetch = 0.0
     coord._poll_sys_params = 300
     coord._poll_reg_params = 15
@@ -431,6 +444,67 @@ class TestEditParamsControllerGate:
 
         api.fetch_edit_params.assert_called_once()
         assert result["editParamCatalog"] == {}
+
+    @pytest.mark.asyncio
+    async def test_transient_rm_probe_is_retried_then_cached(
+        self, load_fixture, monkeypatch
+    ):
+        """A timeout is retried and is not cached as "no RM support"."""
+        monkeypatch.setattr(
+            "custom_components.econet300.common.RM_PROBE_RETRY_DELAYS_SEC",
+            (0, 0, 0),
+        )
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAXX800R3", "sysParams.json"),
+            edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
+            rm_supported=None,
+        )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.probe_rm_support = AsyncMock(side_effect=[None, True])
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+
+        result = await coord._async_update_data()
+
+        assert api.probe_rm_support.await_count == 2
+        assert coord._rm_supported is True
+        assert coord._rm_probe_failures == 0
+        assert result["editParamCatalog"] == {}
+
+    @pytest.mark.asyncio
+    async def test_inconclusive_rm_probe_is_not_cached(self, load_fixture, monkeypatch):
+        """After retries an inconclusive probe falls back to legacy temporarily."""
+        monkeypatch.setattr(
+            "custom_components.econet300.common.RM_PROBE_RETRY_DELAYS_SEC",
+            (0, 0, 0),
+        )
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAXX800R3", "sysParams.json"),
+            edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
+            rm_supported=None,
+        )
+        api.probe_rm_support = AsyncMock(return_value=None)
+
+        result = await coord._async_update_data()
+
+        assert api.probe_rm_support.await_count == 3
+        assert coord._rm_supported is None
+        assert coord._rm_probe_failures == 3
+        assert "CO_TEMP_SET" in result["editParamCatalog"]
+
+        # Within the retry interval the inconclusive probe is not repeated.
+        await coord._async_update_data()
+        assert api.probe_rm_support.await_count == 3
+
+        # After the interval a fresh probe can recover to RM support.
+        coord._rm_probe_last_attempt = time.time() - RM_PROBE_RETRY_INTERVAL_SEC - 1
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.probe_rm_support = AsyncMock(return_value=True)
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+
+        recovered = await coord._async_update_data()
+
+        assert coord._rm_supported is True
+        assert recovered["editParamCatalog"] == {}
 
     @pytest.mark.asyncio
     async def test_ecomax360i_builds_generic_catalog(self):

@@ -221,7 +221,7 @@ class EconetClient:
             return None
 
     async def probe_raw(self, url: str, timeout_sec: float = 5.0) -> dict[str, Any]:
-        """Diagnostics-only probe that preserves status + body for every outcome.
+        """Probe an endpoint while preserving status and body for every outcome.
 
         Unlike :meth:`get` and :meth:`get_with_short_timeout`, this never collapses
         a non-200 response or a parse error into ``None`` — it returns a dict that
@@ -911,21 +911,35 @@ class Econet300Api:
             _LOGGER.error("Error fetching parameter data: %s", e)
             return None
 
-    async def probe_rm_support(self) -> bool:
-        """Probe rmParamsData with short timeout to detect legacy-only modules (no RM API).
+    async def probe_rm_support(self) -> bool | None:
+        """Probe rmParamsData to detect legacy-only modules (no RM API).
 
-        Returns True if the endpoint responds with valid data, False on 404/timeout/error.
-        Used to skip RM and mergedData fetches on devices that do not support them.
+        Returns:
+            ``True`` when the endpoint returns RM data, ``False`` when it
+            responds without RM data (unsupported), and ``None`` when the
+            result is inconclusive (timeout, transport error or server error).
+            Callers must retry ``None`` instead of caching it as unsupported.
+
         """
         url = f"{self.host}/econet/{API_RM_PARAMS_DATA_URI}?uid={self.uid}"
-        data = await self._client.get_with_short_timeout(
-            url, timeout_sec=RM_PROBE_TIMEOUT_SEC
-        )
-        if data is None:
+        result = await self._client.probe_raw(url, timeout_sec=RM_PROBE_TIMEOUT_SEC)
+        status = result.get("status")
+        body = result.get("body")
+        if status is None:
+            return None
+        if status in (HTTPStatus.UNAUTHORIZED, HTTPStatus.NOT_FOUND):
             return False
-        if not isinstance(data, dict) or API_RM_DATA_KEY not in data:
+        if status != HTTPStatus.OK:
+            if status >= HTTPStatus.INTERNAL_SERVER_ERROR:
+                return None
             return False
-        return True
+        if isinstance(body, dict):
+            return API_RM_DATA_KEY in body
+        if isinstance(body, list):
+            return False
+        # A 200 with an unparseable/empty body is likely a transient module
+        # hiccup, not proof that the endpoint is unsupported.
+        return None
 
     async def fetch_raw_endpoint(
         self,
