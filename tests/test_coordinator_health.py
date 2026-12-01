@@ -162,6 +162,8 @@ def _update_ready_coordinator(
     edit_params: dict | None = None,
     edit_failures: int = 0,
     edit_last_attempt: float = 0.0,
+    rm_supported: bool | None = False,
+    probe_rm_support: bool = False,
 ) -> tuple[EconetDataCoordinator, MagicMock]:
     """Build a coordinator wired for ``_async_update_data`` (ecoMAX360i default).
 
@@ -180,12 +182,12 @@ def _update_ready_coordinator(
     api.fetch_edit_params = AsyncMock(
         return_value=edit_params or {"data": {}, "informationParams": {}}
     )
-    api.probe_rm_support = AsyncMock(return_value=False)
+    api.probe_rm_support = AsyncMock(return_value=probe_rm_support)
 
     coord._api = api
     # _async_update_data reads ``self.data`` (``None`` on the very first run).
     coord.data = cast("dict[str, Any]", last_data)
-    coord._rm_supported = False
+    coord._rm_supported = rm_supported
     coord._sys_params_last_fetch = 0.0
     coord._poll_sys_params = 300
     coord._poll_reg_params = 15
@@ -329,6 +331,72 @@ class TestEditParamsControllerGate:
         assert result["editParamCatalog"]["CO_TEMP_SET"]["name"] == (
             "Boiler temperature setpoint"
         )
+
+    @pytest.mark.asyncio
+    async def test_em_ecomax_with_rm_support_skips_editparams(self, load_fixture):
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAX810P-L", "sysParams.json"),
+            rm_supported=True,
+        )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+
+        result = await coord._async_update_data()
+
+        api.fetch_edit_params.assert_not_called()
+        assert result["editParams"] == {}
+        assert result["editParamCatalog"] == {}
+
+    @pytest.mark.asyncio
+    async def test_em_ecomax_probes_rm_before_reading_editparams(self, load_fixture):
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAXX800R3", "sysParams.json"),
+            edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
+            rm_supported=None,
+            probe_rm_support=False,
+        )
+
+        result = await coord._async_update_data()
+
+        api.probe_rm_support.assert_awaited_once()
+        api.fetch_edit_params.assert_called_once_with(
+            timeout_sec=EDIT_PARAMS_SHORT_TIMEOUT_SEC
+        )
+        assert "CO_TEMP_SET" in result["editParamCatalog"]
+
+    @pytest.mark.asyncio
+    async def test_rm_probe_true_skips_editparams(self, load_fixture):
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAX810P-L", "sysParams.json"),
+            rm_supported=None,
+            probe_rm_support=True,
+        )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+
+        result = await coord._async_update_data()
+
+        api.probe_rm_support.assert_awaited_once()
+        api.fetch_edit_params.assert_not_called()
+        assert result["editParams"] == {}
+
+    @pytest.mark.asyncio
+    async def test_em_ecomax_with_rm_and_ecoster_still_reads_editparams(
+        self, load_fixture
+    ):
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAX850P-R", "sysParams.json"),
+            edit_params=load_fixture("ecoMAX850P-R", "editParams.json"),
+            rm_supported=True,
+        )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {"1": {}}})
+
+        result = await coord._async_update_data()
+
+        api.fetch_edit_params.assert_called_once()
+        # RM controllers do not build the legacy setpoint catalog.
+        assert result["editParamCatalog"] == {}
 
     @pytest.mark.asyncio
     async def test_ecomax360i_builds_generic_catalog(self):

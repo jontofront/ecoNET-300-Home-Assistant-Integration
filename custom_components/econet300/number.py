@@ -461,11 +461,19 @@ class MixerNumber(MixerEntity, NumberEntity):
         return MIXER_SETPOINT_EDIT_PARAM_KEYS.get(self._idx)
 
     def _edit_param_setpoint_entry(self) -> dict | None:
-        """Return the editParams entry for this mixer setpoint, if available."""
+        """Return the editParams entry when this controller exposes the setpoint.
+
+        ``editParamCatalog`` is built only for legacy controllers without
+        mergedData, so checking it keeps controllers with RM on the static
+        ``rmCurrNewParam`` path.
+        """
         key = self._edit_param_setpoint_key()
         if not key:
             return None
-        entry = ((self.coordinator.data or {}).get("editParams") or {}).get(key)
+        data = self.coordinator.data or {}
+        if key not in (data.get("editParamCatalog") or {}):
+            return None
+        entry = (data.get("editParams") or {}).get(key)
         return entry if isinstance(entry, dict) else None
 
     async def async_set_limits_values(self):
@@ -1480,7 +1488,7 @@ class EditParamNumber(CoordinatorEntity[EconetDataCoordinator], NumberEntity):
 
         self._attr_device_info = _device_info(api)
         self._attr_native_unit_of_measurement = info.get("unit")
-        if info.get("unit") == UnitOfTemperature.CELSIUS:
+        if self._pid in EDIT_PARAM_TEMPERATURE_SETPOINTS:
             self._attr_device_class = NumberDeviceClass.TEMPERATURE
         # number-minmax-fallback
         min_value = info.get("min")

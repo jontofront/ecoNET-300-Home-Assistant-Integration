@@ -68,9 +68,9 @@ class TestCoordinatorLegacyOnly:
         self, hass, load_fixture
     ):
         """When probe_rm_support returns False, result has rmData={}, mergedData=None."""
-        sys_params = load_fixture("ecoMAX860D3-HB", "sysParams.json") or {}
-        reg_params = load_fixture("ecoMAX860D3-HB", "regParams.json") or {}
-        reg_params_data = load_fixture("ecoMAX860D3-HB", "regParamsData.json") or {}
+        sys_params = load_fixture("ecoSOL", "sysParams.json") or {}
+        reg_params = load_fixture("ecoSOL", "regParams.json") or {}
+        reg_params_data = load_fixture("ecoSOL", "regParamsData.json") or {}
 
         mock_api = MagicMock(spec=Econet300Api)
         mock_api.fetch_sys_params = AsyncMock(return_value=sys_params)
@@ -93,7 +93,7 @@ class TestCoordinatorLegacyOnly:
         assert result["regParamsData"] == reg_params_data
         assert result["rmData"] == {}
         assert result["mergedData"] is None
-        # editParams/informationParams skipped for non-ecoMAX360i controllers
+        # editParams/informationParams skipped for ecoSOL (no ecoSTER, no setpoints)
         assert result["editParams"] == {}
         assert result["informationParams"] == {}
         mock_api.probe_rm_support.assert_called_once()

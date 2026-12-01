@@ -76,19 +76,21 @@ def skip_params_edits(sys_params: dict[str, Any] | None) -> bool:
     return False
 
 
-def skip_edit_params(sys_params: dict[str, Any] | None) -> bool:
+def skip_edit_params(
+    sys_params: dict[str, Any] | None, rm_supported: bool | None = None
+) -> bool:
     """Determine whether editParams should be skipped.
 
     ecoMAX360i exposes its editable parameters there. Legacy ``em`` ecoMAX
-    controllers (ecoMAXX800R3, ecoMAX850P-R, ...) use it for their writable
-    temperature setpoints. Other controllers only need it for the setpoints of
-    a connected ecoSTER panel (``STER_*``).
+    controllers without RM (ecoMAXX800R3, ...) use it for their writable
+    temperature setpoints. Controllers with RM keep their current endpoints
+    and only need ``editParams`` for a connected ecoSTER panel (``STER_*``).
     """
     if sys_params is None:
         return True
     if is_ecomax360i_controller(sys_params.get("controllerID")):
         return False
-    if is_ecomax_em_controller(sys_params):
+    if is_ecomax_em_controller(sys_params) and rm_supported is False:
         return False
     return not is_ecoster_connected(sys_params)
 
@@ -164,9 +166,10 @@ def build_edit_param_catalog(
             unit_code = entry.get("unit", 0)
             unit = None
             lname = str(name).lower()
+            is_known_setpoint = pid_key in EDIT_PARAM_TEMPERATURE_SETPOINTS
             is_temperature = (
                 unit_code == 1
-                or pid_key in EDIT_PARAM_TEMPERATURE_SETPOINTS
+                or is_known_setpoint
                 or "temp" in lname
                 or "setpoint" in lname
             )
@@ -212,8 +215,13 @@ def build_edit_param_catalog(
             kind = "number"
             options: list[str] | None = None
             expose_number = False
-            # Temperature parameters stay numbers: a 20 °C range is not an enum.
-            if not is_temperature and native_min is not None and native_max is not None:
+            # Only the known temperature setpoints must stay numbers. The rest
+            # of the full ecoMAX360i catalog keeps its select/switch kinds.
+            if (
+                not is_known_setpoint
+                and native_min is not None
+                and native_max is not None
+            ):
                 if (
                     has_explicit_limits
                     and native_min == 0
@@ -233,7 +241,7 @@ def build_edit_param_catalog(
                         options = [
                             str(v) for v in range(int(native_min), int(native_max) + 1)
                         ]
-            elif not is_temperature and value in (0, 1):
+            elif not is_known_setpoint and value in (0, 1):
                 kind = "switch"
                 expose_number = True
                 native_min = 0.0
@@ -439,15 +447,21 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 edit_params_data = last_data.get("editParams") or {}
                 information_params = last_data.get("informationParams") or {}
 
+                if self._rm_supported is None:
+                    self._rm_supported = await self._api.probe_rm_support()
+                    if not self._rm_supported:
+                        _LOGGER.info("RM endpoint not available, skipping merged data")
+
                 is_ecomax360i = is_ecomax360i_controller(sys_params.get("controllerID"))
                 is_ecomax_em = is_ecomax_em_controller(sys_params)
-                if skip_edit_params(sys_params):
+                if skip_edit_params(sys_params, rm_supported=self._rm_supported):
                     edit_params_full = {}
                     edit_params_data = {}
                     information_params = {}
                 elif self._edit_params_fetch_due(edit_params_full, now, is_ecomax360i):
-                    # Other controllers only need editParams for ecoSTER setpoints,
-                    # so a module without the endpoint must not stall the update.
+                    # Legacy em controllers need editParams for their setpoints
+                    # and ecoSTER controllers for the panel setpoints, so a
+                    # module without the endpoint must not stall the update.
                     timeout_sec = (
                         None if is_ecomax360i else EDIT_PARAMS_SHORT_TIMEOUT_SEC
                     )
@@ -477,11 +491,6 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     self._edit_params_force_refresh = False
                     if not edit_params_full and not is_ecomax360i:
                         self._log_edit_params_retry()
-
-                if self._rm_supported is None:
-                    self._rm_supported = await self._api.probe_rm_support()
-                    if not self._rm_supported:
-                        _LOGGER.info("RM endpoint not available, skipping merged data")
 
                 if self._rm_supported:
                     rm_data = await self._fetch_rm_endpoint_data()

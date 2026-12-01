@@ -280,6 +280,48 @@ class TestBuildEditParamCatalog:
         assert item["kind"] == "number"
         assert item["options"] == []
 
+    def test_ecomax360i_non_setpoint_temperatures_stay_selects(self, load_fixture):
+        """The setpoint rule must not turn existing ecoMAX360i selects into numbers."""
+        catalog = build_edit_param_catalog(
+            load_fixture("ecoMAX360i", "editParams.json")
+        )
+        expected_selects = {
+            "104",  # HDWTSetPointDownHist
+            "191",  # BuforTempStartHydraulicHist
+            "262",  # Circuit1TempReduction
+            "312",  # Circuit2TempReduction
+            "362",  # Circuit3TempReduction
+            "481",  # HeatSourceTempInc
+            "487",  # HeatSourceTempIncBuffer
+            "764",  # Circuit6TempReduction
+            "784",  # Circuit6MixerCoolBaseTemp
+            "789",  # Circuit2MixerCoolBaseTemp
+            "814",  # Circuit7TempReduction
+            "834",  # Circuit7MixerCoolBaseTemp
+            "839",  # Circuit3MixerCoolBaseTemp
+            "970",  # Circuit4TempReduction
+            "990",  # Circuit4MixerCoolBaseTemp
+            "1021",  # Circuit5TempReduction
+            "1041",  # Circuit5MixerCoolBaseTemp
+            "1073",  # SmartGridIncreaseForCwu
+            "1074",  # SmartGridIncreaseForBufferHeating
+            "1075",  # SmartGridDecreaseForBufferCooling
+            "1076",  # SmartGridIncreaseForWaterHeatingCircuit1
+            "1486",  # DefrostMinHdwTemp
+        }
+
+        assert {
+            pid for pid in expected_selects if catalog[pid]["kind"] == "select"
+        } == expected_selects
+
+    def test_ecomax360i_real_temperature_setpoints_stay_numbers(self, load_fixture):
+        catalog = build_edit_param_catalog(
+            load_fixture("ecoMAX360i", "editParams.json")
+        )
+
+        for pid in ("103", "183", "238"):
+            assert catalog[pid]["kind"] == "number"
+
 
 class TestEmControllerSupport:
     """Detection of legacy em ecoMAX controllers that use editParams writes."""
@@ -288,13 +330,23 @@ class TestEmControllerSupport:
         sys_params = load_fixture("ecoMAXX800R3", "sysParams.json")
 
         assert is_ecomax_em_controller(sys_params) is True
-        assert skip_edit_params(sys_params) is False
+        assert skip_edit_params(sys_params, rm_supported=False) is False
+
+    def test_em_ecomax_with_rm_support_skips_edit_params(self, load_fixture):
+        sys_params = load_fixture("ecoMAXX800R3", "sysParams.json")
+
+        assert skip_edit_params(sys_params, rm_supported=True) is True
+
+    def test_em_ecomax_with_ecoster_still_reads_edit_params(self, load_fixture):
+        sys_params = load_fixture("ecoMAX850P-R", "sysParams.json")
+
+        assert skip_edit_params(sys_params, rm_supported=True) is False
 
     def test_ecosol_is_not_em_ecomax(self, load_fixture):
         sys_params = load_fixture("ecoSOL", "sysParams.json")
 
         assert is_ecomax_em_controller(sys_params) is False
-        assert skip_edit_params(sys_params) is True
+        assert skip_edit_params(sys_params, rm_supported=False) is True
 
 
 # ============================================================================
@@ -564,6 +616,58 @@ class TestEmSetpointEntities:
         assert mixer.native_max_value == 55
         assert mixer.native_step == 1
         api.get_param_limits.assert_not_awaited()
+
+    def test_known_setpoint_uses_temperature_device_class(self, load_fixture):
+        coordinator = _em_coordinator(load_fixture)
+        number = EditParamNumber(coordinator, _make_api(), "CO_TEMP_SET")
+
+        assert number.device_class == NumberDeviceClass.TEMPERATURE
+
+    def test_non_setpoint_temperature_has_no_device_class(self, load_fixture):
+        raw = load_fixture("ecoMAX360i", "editParams.json")
+        coordinator = MagicMock()
+        coordinator.data = {
+            "editParams": raw.get("data", {}),
+            "editParamCatalog": build_edit_param_catalog(raw),
+        }
+
+        number = EditParamNumber(coordinator, _make_api(), "104")
+
+        assert number.native_unit_of_measurement == "°C"
+        assert number.device_class is None
+
+    @pytest.mark.asyncio
+    async def test_mixer_write_keeps_static_key_without_edit_param_catalog(
+        self, load_fixture
+    ):
+        """Controllers with RM keep using rmCurrNewParam for mixer writes."""
+        coordinator = _em_coordinator(load_fixture)
+        coordinator.data["editParamCatalog"] = {}
+        api = _make_api()
+        api.set_param = AsyncMock(return_value=True)
+        description = create_number_entity_description("mixerSetTemp2", None)
+        mixer = MixerNumber(description, coordinator, api, 2)
+        mixer._attr_native_value = 40
+        mixer.async_write_ha_state = MagicMock()
+
+        await mixer.async_set_native_value(42)
+
+        api.set_param.assert_awaited_once_with("mixerSetTemp2", 42)
+
+    @pytest.mark.asyncio
+    async def test_mixer_limits_ignore_edit_params_without_catalog(self, load_fixture):
+        """Limits fall back to the static endpoint when no legacy catalog exists."""
+        coordinator = _em_coordinator(load_fixture)
+        coordinator.data["editParamCatalog"] = {}
+        api = _make_api()
+        api.get_param_limits = AsyncMock(return_value=None)
+        description = create_number_entity_description("mixerSetTemp2", None)
+        mixer = MixerNumber(description, coordinator, api, 2)
+        mixer.async_write_ha_state = MagicMock()
+
+        await mixer.async_set_limits_values()
+
+        api.get_param_limits.assert_awaited_once_with("mixerSetTemp2")
 
 
 # ============================================================================
