@@ -330,6 +330,30 @@
       },
       "ster_temp_antifreez": {
         "name": "Raumthermostat {index} Frostschutztemperatur"
+      },
+      "temp_co_set": {
+        "name": "Kesselsolltemperatur"
+      },
+      "temp_cwu_set": {
+        "name": "Warmwasser-Solltemperatur"
+      },
+      "mixer_set_temp1": {
+        "name": "Mischer 1 Zieltemperatur"
+      },
+      "mixer_set_temp2": {
+        "name": "Mischer 2 Zieltemperatur"
+      },
+      "mixer_set_temp3": {
+        "name": "Mischer 3 Zieltemperatur"
+      },
+      "mixer_set_temp4": {
+        "name": "Mischer 4 Zieltemperatur"
+      },
+      "mixer_set_temp5": {
+        "name": "Mischer 5 Zieltemperatur"
+      },
+      "mixer_set_temp6": {
+        "name": "Mischer 6 Zieltemperatur"
       }
     },
     "binary_sensor": {

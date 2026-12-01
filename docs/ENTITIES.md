@@ -334,10 +334,10 @@ Created only for slots with a connected panel, like the
 
 ### Temperature Setpoints
 
-| Entity Key   | Description                          | Endpoint              |
-| ------------ | ------------------------------------ | --------------------- |
-| `tempCOSet`  | Central heating temperature setpoint | `../econet/regParams` |
-| `tempCWUSet` | Hot water temperature setpoint       | `../econet/regParams` |
+| Entity Key   | Description                    | Endpoint              |
+| ------------ | ------------------------------ | --------------------- |
+| `tempCOSet`  | Boiler temperature setpoint    | `../econet/regParams` |
+| `tempCWUSet` | Hot water temperature setpoint | `../econet/regParams` |
 
 On legacy `em` ecoMAX controllers without RM/`mergedData` support (for example
 **ecoMAXX800R3** and **ecoMAX850P-R**), the writable temperature setpoints are
@@ -353,6 +353,8 @@ read from `../econet/editParams` and written through
 The read-only `tempCOSet` / `tempCWUSet` sensors remain available. Mixer
 setpoints keep their existing **Mixer N** device but use the same named
 `newParam` write when the controller does not support `rmCurrNewParam`.
+Controllers with RM keep using `rmCurrNewParam`; they only read `editParams`
+when an ecoSTER panel provides `STER_*` setpoints.
 
 ### Mixer Temperature Setpoints
 

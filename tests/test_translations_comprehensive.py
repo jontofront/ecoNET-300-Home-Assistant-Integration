@@ -29,6 +29,8 @@ from custom_components.econet300.const import (
     ENTITY_NUMBER_SENSOR_DEVICE_CLASS_MAP,
     ENTITY_SENSOR_DEVICE_CLASS_MAP,
     LAMBDA_SENSORS,
+    NUMBER_MAP,
+    SELECT_KEY_VALUES,
     SENSOR_MAP_KEY,
     SENSOR_MIXER_KEY,
 )
@@ -38,6 +40,13 @@ BASE_DIR = Path(__file__).parent.parent
 STRINGS_FILE = BASE_DIR / "custom_components" / "econet300" / "strings.json"
 TRANSLATIONS_DIR = BASE_DIR / "custom_components" / "econet300" / "translations"
 ICONS_FILE = BASE_DIR / "custom_components" / "econet300" / "icons.json"
+ALL_TRANSLATION_FILES = [
+    STRINGS_FILE,
+    *(
+        TRANSLATIONS_DIR / f"{lang}.json"
+        for lang in ("cz", "de", "en", "fr", "pl", "uk")
+    ),
+]
 
 
 def load_json_file(file_path: Path) -> dict:
@@ -252,15 +261,7 @@ class TestNumberTranslations:
             )
 
     @pytest.mark.parametrize(
-        "translation_file",
-        [
-            STRINGS_FILE,
-            *(
-                TRANSLATIONS_DIR / f"{lang}.json"
-                for lang in ("cz", "de", "en", "fr", "pl", "uk")
-            ),
-        ],
-        ids=lambda path: path.name,
+        "translation_file", ALL_TRANSLATION_FILES, ids=lambda path: path.name
     )
     def test_ecoster_setpoint_translations(self, translation_file):
         """Every language names the ecoSTER setpoints with an {index} placeholder."""
@@ -271,6 +272,20 @@ class TestNumberTranslations:
             key = camel_to_snake(param)
             assert key in number_translations, f"{translation_file.name}: {key}"
             assert "{index}" in number_translations[key]["name"]
+
+    @pytest.mark.parametrize(
+        "translation_file", ALL_TRANSLATION_FILES, ids=lambda path: path.name
+    )
+    def test_setpoint_number_translations(self, translation_file):
+        """Every language names the boiler, hot water and mixer setpoint numbers."""
+        data = load_json_file(translation_file)
+        number_translations = data.get("entity", {}).get("number", {})
+
+        for param in NUMBER_MAP.values():
+            if param in SELECT_KEY_VALUES:
+                continue
+            key = camel_to_snake(param)
+            assert key in number_translations, f"{translation_file.name}: {key}"
 
 
 class TestTranslationQuality:
