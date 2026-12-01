@@ -1,4 +1,4 @@
-"""Tests for RM endpoint probe and legacy-only coordinator behavior."""
+"""Tests for RM endpoint probe and no-RM coordinator behavior."""
 
 from unittest.mock import AsyncMock, MagicMock
 
@@ -77,17 +77,24 @@ class TestProbeRmSupport:
         assert await api.probe_rm_support() is None
 
     @pytest.mark.asyncio
-    async def test_probe_returns_none_when_ok_body_is_not_json(self):
-        """A 200 with an unparseable body is inconclusive, not unsupported."""
+    async def test_probe_returns_none_on_rate_limit(self):
+        """429 is transient and must be retried."""
+        api, _ = _probe_api({"status": 429, "body": None, "error": None})
+
+        assert await api.probe_rm_support() is None
+
+    @pytest.mark.asyncio
+    async def test_probe_returns_false_when_ok_body_is_not_json(self):
+        """A 200 without JSON RM data is a definitive unsupported answer."""
         api, _ = _probe_api(
             {"status": 200, "body": "<html>login</html>", "error": None}
         )
 
-        assert await api.probe_rm_support() is None
+        assert await api.probe_rm_support() is False
 
 
-class TestCoordinatorLegacyOnly:
-    """Test coordinator skips RM/merged when probe returns False (legacy-only module)."""
+class TestCoordinatorNoRmEndpoints:
+    """Test coordinator skips RM/merged when the probe returns False."""
 
     @pytest.mark.asyncio
     async def test_coordinator_skips_rm_and_merged_when_probe_false(

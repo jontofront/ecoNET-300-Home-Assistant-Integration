@@ -354,7 +354,9 @@ The read-only `tempCOSet` / `tempCWUSet` sensors remain available. Mixer
 setpoints keep their existing **Mixer N** device but use the same named
 `newParam` write when the controller does not support `rmCurrNewParam`.
 Controllers with RM keep using `rmCurrNewParam`; they only read `editParams`
-when an ecoSTER panel provides `STER_*` setpoints.
+when an ecoSTER panel provides `STER_*` setpoints. If the startup RM probe is
+inconclusive, the integration retries it, keeps trying the RM path, and reloads
+once the probe resolves so the entity set matches the controller.
 
 ### Mixer Temperature Setpoints
 

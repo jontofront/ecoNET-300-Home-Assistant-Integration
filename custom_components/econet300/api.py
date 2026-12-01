@@ -917,8 +917,9 @@ class Econet300Api:
         Returns:
             ``True`` when the endpoint returns RM data, ``False`` when it
             responds without RM data (unsupported), and ``None`` when the
-            result is inconclusive (timeout, transport error or server error).
-            Callers must retry ``None`` instead of caching it as unsupported.
+            result is inconclusive (timeout, transport error, rate limit or
+            server error). Callers must retry ``None`` instead of caching it as
+            unsupported.
 
         """
         url = f"{self.host}/econet/{API_RM_PARAMS_DATA_URI}?uid={self.uid}"
@@ -929,17 +930,22 @@ class Econet300Api:
             return None
         if status in (HTTPStatus.UNAUTHORIZED, HTTPStatus.NOT_FOUND):
             return False
+        if status == HTTPStatus.TOO_MANY_REQUESTS:
+            return None
+        if status >= HTTPStatus.INTERNAL_SERVER_ERROR:
+            return None
         if status != HTTPStatus.OK:
-            if status >= HTTPStatus.INTERNAL_SERVER_ERROR:
-                return None
             return False
         if isinstance(body, dict):
+            # Legacy modules answer with an error object instead of data
+            # (ecoMAXX800R3 returns {"error": ...}); that is definitive.
             return API_RM_DATA_KEY in body
         if isinstance(body, list):
             return False
-        # A 200 with an unparseable/empty body is likely a transient module
-        # hiccup, not proof that the endpoint is unsupported.
-        return None
+        # A 200 without JSON RM data (empty, HTML or an error string) means the
+        # endpoint responded but is not usable. This matches the previous
+        # get_with_short_timeout behaviour for legacy modules.
+        return False
 
     async def fetch_raw_endpoint(
         self,

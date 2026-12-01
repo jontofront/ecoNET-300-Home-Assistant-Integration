@@ -79,7 +79,7 @@ def skip_params_edits(sys_params: dict[str, Any] | None) -> bool:
 
 
 def skip_edit_params(
-    sys_params: dict[str, Any] | None, rm_supported: bool | None = None
+    sys_params: dict[str, Any] | None, *, rm_supported: bool | None
 ) -> bool:
     """Determine whether editParams should be skipped.
 
@@ -87,12 +87,16 @@ def skip_edit_params(
     controllers without RM (ecoMAXX800R3, ...) use it for their writable
     temperature setpoints. Controllers with RM keep their current endpoints
     and only need ``editParams`` for a connected ecoSTER panel (``STER_*``).
+
+    Only a definitive ``rm_supported is True`` skips the endpoint. ``False``
+    and the inconclusive ``None`` both read it, so a pending probe cannot hide
+    the legacy setpoints.
     """
     if sys_params is None:
         return True
     if is_ecomax360i_controller(sys_params.get("controllerID")):
         return False
-    if is_ecomax_em_controller(sys_params) and rm_supported is False:
+    if is_ecomax_em_controller(sys_params) and rm_supported is not True:
         return False
     return not is_ecoster_connected(sys_params)
 
@@ -313,6 +317,8 @@ class EconetDataCoordinator(DataUpdateCoordinator):
         self._rm_supported: bool | None = None
         self._rm_probe_last_attempt: float = 0.0
         self._rm_probe_failures: int = 0
+        self._rm_setup_unknown: bool = False
+        self._first_update_done: bool = False
         self._last_success_ts: float = 0.0
         self._last_failure_ts: float = 0.0
         self._last_error: str = ""
@@ -412,24 +418,25 @@ class EconetDataCoordinator(DataUpdateCoordinator):
             EDIT_PARAMS_RETRY_DELAYS_SEC[failures - 1],
         )
 
-    async def _resolve_rm_support(self, now: float) -> bool:
+    async def _resolve_rm_support(self, now: float) -> bool | None:
         """Resolve RM support, retrying inconclusive probe results.
 
         A ``True``/``False`` probe result is definitive and cached for the
-        config entry. ``None`` means a timeout, transport error or server
-        error: it is retried instead of permanently classifying an RM
-        controller as legacy.
+        config entry. ``None`` means a timeout, transport error, rate limit or
+        server error: it is returned as unknown so callers can avoid treating
+        an RM controller as legacy. Unknown results are rechecked later.
         """
         first_attempt = self._rm_probe_last_attempt == 0.0
         if (
             not first_attempt
             and (now - self._rm_probe_last_attempt) < RM_PROBE_RETRY_INTERVAL_SEC
         ):
-            # Avoid probing a flaky endpoint on every poll. Use the legacy
-            # fallback until the next recheck is due.
-            return False
+            # Avoid probing a flaky endpoint on every poll.
+            return None
 
         delays = RM_PROBE_RETRY_DELAYS_SEC if first_attempt else (0,)
+        attempts = 0
+        was_inconclusive = self._rm_probe_failures > 0
         for delay in delays:
             if delay:
                 await asyncio.sleep(delay)
@@ -441,25 +448,51 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 if not result:
                     _LOGGER.info("RM endpoint not available, skipping merged data")
                 return result
+            attempts += 1
             self._rm_probe_failures += 1
             _LOGGER.debug(
                 "RM probe inconclusive (attempt %d), retrying",
                 self._rm_probe_failures,
             )
 
-        _LOGGER.warning(
-            "RM probe still inconclusive after %d attempts; using the legacy "
-            "path until it can be rechecked",
-            self._rm_probe_failures,
+        if was_inconclusive:
+            _LOGGER.debug(
+                "RM probe still inconclusive after %d more attempts", attempts
+            )
+        else:
+            _LOGGER.info(
+                "RM probe inconclusive after %d attempts; trying the RM path "
+                "until it can be rechecked",
+                attempts,
+            )
+        return None
+
+    def _track_rm_setup_resolution(self, rm_supported: bool | None) -> None:
+        """Reload once when an inconclusive startup probe resolves.
+
+        ``async_config_entry_first_refresh()`` runs before the platforms are
+        set up, so an unknown probe chooses a provisional entity set. When the
+        probe later becomes definitive, a reload recreates the correct one.
+        """
+        if not self._first_update_done:
+            self._rm_setup_unknown = rm_supported is None
+            return
+        if not (self._rm_setup_unknown and self._rm_supported is not None):
+            return
+        self._rm_setup_unknown = False
+        _LOGGER.info(
+            "RM support resolved after an inconclusive startup probe; "
+            "reloading the integration to refresh entities"
         )
-        return False
+        if self.hass is not None:
+            self.hass.config_entries.async_schedule_reload(self._config_entry.entry_id)
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch data from API endpoint."""
         _LOGGER.debug("Fetching data from API")
 
         last_data: dict[str, Any] = self.data or {}
-        first_update = self._rm_supported is None
+        first_update = not self._first_update_done
         timeout = UPDATE_TIMEOUT_FIRST_SEC if first_update else UPDATE_TIMEOUT_SEC
 
         try:
@@ -482,6 +515,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 rm_supported = self._rm_supported
                 if rm_supported is None:
                     rm_supported = await self._resolve_rm_support(now)
+                self._track_rm_setup_resolution(rm_supported)
 
                 if sys_params is None or skip_params_edits(sys_params):
                     params_edits = {}
@@ -540,7 +574,10 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     if not edit_params_full and not is_ecomax360i:
                         self._log_edit_params_retry()
 
-                if rm_supported:
+                # An inconclusive probe must not hide RM entities: try the RM
+                # path for True and for the unknown None case.
+                rm_fetch = rm_supported is not False
+                if rm_fetch:
                     rm_data = await self._fetch_rm_endpoint_data()
                     merged_data = None
                     try:
@@ -559,11 +596,21 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 # ecoMAX360i gets the full generic editParams catalog. Legacy
                 # ``em`` ecoMAX controllers without RM get only the temperature
                 # setpoints, which are their only writable controls. Controllers
-                # with RM use mergedData and keep ``rmCurrNewParam``.
+                # with RM data use mergedData and keep ``rmCurrNewParam``. While
+                # the probe is inconclusive, build the legacy catalog only when
+                # RM data is not available either.
+                merged_parameters = (
+                    (merged_data or {}).get("parameters") or {}
+                    if isinstance(merged_data, dict)
+                    else {}
+                )
                 edit_catalog: dict[str, dict[str, Any]] = {}
                 if is_ecomax360i:
                     edit_catalog = build_edit_param_catalog(edit_params_full)
-                elif is_ecomax_em and not rm_supported:
+                elif is_ecomax_em and (
+                    rm_supported is False
+                    or (rm_supported is None and not merged_parameters)
+                ):
                     edit_catalog = build_edit_param_catalog(
                         edit_params_full,
                         include_keys=set(EDIT_PARAM_TEMPERATURE_SETPOINTS),
@@ -573,6 +620,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                         pid: info.get("value") for pid, info in edit_catalog.items()
                     }
 
+                self._first_update_done = True
                 self._last_success_ts = now
                 self._last_error = ""
                 self._on_successful_update()

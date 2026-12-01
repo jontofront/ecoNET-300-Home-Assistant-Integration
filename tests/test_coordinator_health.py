@@ -198,9 +198,14 @@ def _update_ready_coordinator(
     coord._api = api
     # _async_update_data reads ``self.data`` (``None`` on the very first run).
     coord.data = cast("dict[str, Any]", last_data)
+    coord.hass = MagicMock()
+    coord._config_entry = MagicMock()
+    coord._config_entry.entry_id = "test-entry-id"
     coord._rm_supported = rm_supported
     coord._rm_probe_last_attempt = 0.0
     coord._rm_probe_failures = 0
+    coord._rm_setup_unknown = False
+    coord._first_update_done = False
     coord._sys_params_last_fetch = 0.0
     coord._poll_sys_params = 300
     coord._poll_reg_params = 15
@@ -388,6 +393,7 @@ class TestEditParamsControllerGate:
         api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
 
         result = await coord._async_update_data()
+        await coord._async_update_data()
 
         api.probe_rm_support.assert_awaited_once()
         api.fetch_edit_params.assert_not_called()
@@ -398,8 +404,8 @@ class TestEditParamsControllerGate:
         self, load_fixture
     ):
         coord, api = _update_ready_coordinator(
-            sys_params=load_fixture("ecoMAX850P-R", "sysParams.json"),
-            edit_params=load_fixture("ecoMAX850P-R", "editParams.json"),
+            sys_params=load_fixture("ecoMAX860D3-HB", "sysParams.json"),
+            edit_params=load_fixture("ecoMAX860D3-HB", "editParams.json"),
             rm_supported=True,
         )
         coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
@@ -424,7 +430,12 @@ class TestEditParamsControllerGate:
 
         called = [call[0] for call in api.mock_calls]
         probe_index = called.index("probe_rm_support")
-        for name in ("fetch_reg_params", "fetch_reg_params_data", "fetch_edit_params"):
+        for name in (
+            "fetch_param_edit_data",
+            "fetch_reg_params",
+            "fetch_reg_params_data",
+            "fetch_edit_params",
+        ):
             assert probe_index < called.index(name)
 
     @pytest.mark.asyncio
@@ -433,8 +444,8 @@ class TestEditParamsControllerGate:
     ):
         """The legacy catalog gate follows RM support, not mergedData presence."""
         coord, api = _update_ready_coordinator(
-            sys_params=load_fixture("ecoMAX850P-R", "sysParams.json"),
-            edit_params=load_fixture("ecoMAX850P-R", "editParams.json"),
+            sys_params=load_fixture("ecoMAX860D3-HB", "sysParams.json"),
+            edit_params=load_fixture("ecoMAX860D3-HB", "editParams.json"),
             rm_supported=True,
         )
         coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
@@ -469,10 +480,11 @@ class TestEditParamsControllerGate:
         assert coord._rm_supported is True
         assert coord._rm_probe_failures == 0
         assert result["editParamCatalog"] == {}
+        coord.hass.config_entries.async_schedule_reload.assert_not_called()
 
     @pytest.mark.asyncio
     async def test_inconclusive_rm_probe_is_not_cached(self, load_fixture, monkeypatch):
-        """After retries an inconclusive probe falls back to legacy temporarily."""
+        """An inconclusive probe is retried and never cached as unsupported."""
         monkeypatch.setattr(
             "custom_components.econet300.common.RM_PROBE_RETRY_DELAYS_SEC",
             (0, 0, 0),
@@ -482,6 +494,8 @@ class TestEditParamsControllerGate:
             edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
             rm_supported=None,
         )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
         api.probe_rm_support = AsyncMock(return_value=None)
 
         result = await coord._async_update_data()
@@ -489,7 +503,10 @@ class TestEditParamsControllerGate:
         assert api.probe_rm_support.await_count == 3
         assert coord._rm_supported is None
         assert coord._rm_probe_failures == 3
+        # The RM path is attempted; the legacy catalog is the fallback when no
+        # mergedData parameters are available.
         assert "CO_TEMP_SET" in result["editParamCatalog"]
+        coord.hass.config_entries.async_schedule_reload.assert_not_called()
 
         # Within the retry interval the inconclusive probe is not repeated.
         await coord._async_update_data()
@@ -497,14 +514,64 @@ class TestEditParamsControllerGate:
 
         # After the interval a fresh probe can recover to RM support.
         coord._rm_probe_last_attempt = time.time() - RM_PROBE_RETRY_INTERVAL_SEC - 1
-        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
         api.probe_rm_support = AsyncMock(return_value=True)
-        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {"1": {}}})
 
         recovered = await coord._async_update_data()
 
         assert coord._rm_supported is True
         assert recovered["editParamCatalog"] == {}
+        coord.hass.config_entries.async_schedule_reload.assert_called_once_with(
+            "test-entry-id"
+        )
+
+    @pytest.mark.asyncio
+    async def test_inconclusive_probe_resolves_to_legacy_and_reloads(
+        self, load_fixture, monkeypatch
+    ):
+        """A later definitive False reloads once to create the legacy entities."""
+        monkeypatch.setattr(
+            "custom_components.econet300.common.RM_PROBE_RETRY_DELAYS_SEC",
+            (0, 0, 0),
+        )
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAXX800R3", "sysParams.json"),
+            edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
+            rm_supported=None,
+        )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+        api.probe_rm_support = AsyncMock(return_value=None)
+
+        await coord._async_update_data()
+        assert coord._rm_setup_unknown is True
+
+        coord._rm_probe_last_attempt = time.time() - RM_PROBE_RETRY_INTERVAL_SEC - 1
+        api.probe_rm_support = AsyncMock(return_value=False)
+
+        result = await coord._async_update_data()
+
+        assert coord._rm_supported is False
+        assert "CO_TEMP_SET" in result["editParamCatalog"]
+        coord.hass.config_entries.async_schedule_reload.assert_called_once_with(
+            "test-entry-id"
+        )
+
+    @pytest.mark.asyncio
+    async def test_definitive_rm_probe_does_not_reload(self, load_fixture):
+        """A definitive first probe sets up the correct entities without reload."""
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAXX800R3", "sysParams.json"),
+            edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
+            rm_supported=None,
+            probe_rm_support=False,
+        )
+
+        await coord._async_update_data()
+        await coord._async_update_data()
+
+        assert api.probe_rm_support.await_count == 1
+        coord.hass.config_entries.async_schedule_reload.assert_not_called()
 
     @pytest.mark.asyncio
     async def test_ecomax360i_builds_generic_catalog(self):

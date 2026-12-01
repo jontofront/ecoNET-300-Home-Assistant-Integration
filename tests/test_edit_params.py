@@ -337,6 +337,17 @@ class TestEmControllerSupport:
 
         assert skip_edit_params(sys_params, rm_supported=True) is True
 
+    def test_em_ecomax_with_unknown_rm_support_reads_edit_params(self, load_fixture):
+        sys_params = load_fixture("ecoMAXX800R3", "sysParams.json")
+
+        assert skip_edit_params(sys_params, rm_supported=None) is False
+
+    def test_skip_edit_params_requires_rm_supported(self, load_fixture):
+        sys_params = load_fixture("ecoMAXX800R3", "sysParams.json")
+
+        with pytest.raises(TypeError):
+            skip_edit_params(sys_params)
+
     def test_em_ecomax_with_ecoster_still_reads_edit_params(self, load_fixture):
         sys_params = load_fixture("ecoMAX850P-R", "sysParams.json")
 
@@ -630,7 +641,9 @@ class TestEmSetpointEntities:
         """360i real setpoints keep v1.3.9 behaviour (no °F conversion).
 
         The temperature device class is deliberately limited to the legacy
-        ``EDIT_PARAM_TEMPERATURE_SETPOINTS`` keys requested in the review.
+        ``EDIT_PARAM_TEMPERATURE_SETPOINTS`` keys. On ecoMAX360i it would also
+        apply to hystereses and offsets, which Home Assistant would convert
+        wrongly for °F users.
         """
         raw = load_fixture("ecoMAX360i", "editParams.json")
         catalog = build_edit_param_catalog(raw)

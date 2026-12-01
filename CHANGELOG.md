@@ -5,7 +5,7 @@
 
 ### Added
 
-- **ecoMAXX800R3 temperature setpoints**: legacy `em`-protocol ecoMAX controllers without RM/`mergedData` support now get writable boiler, hot-water and mixer setpoint numbers from `/econet/editParams`. The values are written through `/econet/newParam?newParamName=...`; the unsupported static `rmCurrNewParam` path is not used. Only temperature setpoints are exposed, not service parameters. Mixer setpoints keep their existing **Mixer N** device and use the same named write path when the controller does not support `rmCurrNewParam`. Controllers with RM keep using `rmCurrNewParam` and do not poll `editParams` unless an ecoSTER panel is connected.
+- **ecoMAXX800R3 temperature setpoints**: legacy `em`-protocol ecoMAX controllers without RM/`mergedData` support now get writable boiler, hot-water and mixer setpoint numbers from `/econet/editParams`. The values are written through `/econet/newParam?newParamName=...`; the unsupported static `rmCurrNewParam` path is not used. Only temperature setpoints are exposed, not service parameters. Mixer setpoints keep their existing **Mixer N** device and use the same named write path when the controller does not support `rmCurrNewParam`. Controllers with RM keep using `rmCurrNewParam` and do not poll `editParams` unless an ecoSTER panel is connected. If the startup RM probe is inconclusive, it is retried and the integration reloads once the result is definitive, so an RM controller is not left with legacy entities.
 
 ### Fixed
 
