@@ -399,6 +399,40 @@ class TestEditParamsControllerGate:
         assert result["editParamCatalog"] == {}
 
     @pytest.mark.asyncio
+    async def test_rm_probe_runs_before_other_fetches(self, load_fixture):
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAXX800R3", "sysParams.json"),
+            edit_params=load_fixture("ecoMAXX800R3", "editParams.json"),
+            rm_supported=None,
+            probe_rm_support=False,
+        )
+
+        await coord._async_update_data()
+
+        called = [call[0] for call in api.mock_calls]
+        probe_index = called.index("probe_rm_support")
+        for name in ("fetch_reg_params", "fetch_reg_params_data", "fetch_edit_params"):
+            assert probe_index < called.index(name)
+
+    @pytest.mark.asyncio
+    async def test_rm_controller_without_merged_params_has_no_catalog(
+        self, load_fixture
+    ):
+        """The legacy catalog gate follows RM support, not mergedData presence."""
+        coord, api = _update_ready_coordinator(
+            sys_params=load_fixture("ecoMAX850P-R", "sysParams.json"),
+            edit_params=load_fixture("ecoMAX850P-R", "editParams.json"),
+            rm_supported=True,
+        )
+        coord._fetch_rm_endpoint_data = AsyncMock(return_value={})
+        api.fetch_merged_rm_data = AsyncMock(return_value={"parameters": {}})
+
+        result = await coord._async_update_data()
+
+        api.fetch_edit_params.assert_called_once()
+        assert result["editParamCatalog"] == {}
+
+    @pytest.mark.asyncio
     async def test_ecomax360i_builds_generic_catalog(self):
         coord, api = _update_ready_coordinator(
             edit_params={

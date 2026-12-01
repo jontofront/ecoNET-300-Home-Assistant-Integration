@@ -430,6 +430,16 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                         raise ApiError("sysParams endpoint returned no usable data")  # noqa: TRY301 — reuse the ApiError keep-last-data path
                     self._sys_params_last_fetch = now
 
+                # Resolve RM support before anything that depends on it. Keep
+                # the value local so skip_edit_params and the catalog gate
+                # cannot accidentally run before the probe.
+                rm_supported = self._rm_supported
+                if rm_supported is None:
+                    rm_supported = await self._api.probe_rm_support()
+                    self._rm_supported = rm_supported
+                    if not rm_supported:
+                        _LOGGER.info("RM endpoint not available, skipping merged data")
+
                 if sys_params is None or skip_params_edits(sys_params):
                     params_edits = {}
                 else:
@@ -447,14 +457,9 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 edit_params_data = last_data.get("editParams") or {}
                 information_params = last_data.get("informationParams") or {}
 
-                if self._rm_supported is None:
-                    self._rm_supported = await self._api.probe_rm_support()
-                    if not self._rm_supported:
-                        _LOGGER.info("RM endpoint not available, skipping merged data")
-
                 is_ecomax360i = is_ecomax360i_controller(sys_params.get("controllerID"))
                 is_ecomax_em = is_ecomax_em_controller(sys_params)
-                if skip_edit_params(sys_params, rm_supported=self._rm_supported):
+                if skip_edit_params(sys_params, rm_supported=rm_supported):
                     edit_params_full = {}
                     edit_params_data = {}
                     information_params = {}
@@ -492,7 +497,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     if not edit_params_full and not is_ecomax360i:
                         self._log_edit_params_retry()
 
-                if self._rm_supported:
+                if rm_supported:
                     rm_data = await self._fetch_rm_endpoint_data()
                     merged_data = None
                     try:
@@ -509,19 +514,13 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     merged_data = None
 
                 # ecoMAX360i gets the full generic editParams catalog. Legacy
-                # ``em`` ecoMAX controllers without RM/mergedData get only the
-                # temperature setpoints, which are their only writable controls.
-                # On controllers with mergedData the dynamic entities already
-                # provide those parameters.
+                # ``em`` ecoMAX controllers without RM get only the temperature
+                # setpoints, which are their only writable controls. Controllers
+                # with RM use mergedData and keep ``rmCurrNewParam``.
                 edit_catalog: dict[str, dict[str, Any]] = {}
-                merged_parameters = (
-                    (merged_data or {}).get("parameters") or {}
-                    if isinstance(merged_data, dict)
-                    else {}
-                )
                 if is_ecomax360i:
                     edit_catalog = build_edit_param_catalog(edit_params_full)
-                elif is_ecomax_em and not merged_parameters:
+                elif is_ecomax_em and not rm_supported:
                     edit_catalog = build_edit_param_catalog(
                         edit_params_full,
                         include_keys=set(EDIT_PARAM_TEMPERATURE_SETPOINTS),
