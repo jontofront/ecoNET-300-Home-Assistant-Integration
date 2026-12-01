@@ -193,6 +193,13 @@ The active setpoint is read-only and follows the ecoSTER mode (day, night, party
 holiday, antifreeze). To change it, use the editable setpoints under
 [ecoSTER Room Thermostat Setpoints](#ecoster-room-thermostat-setpoints).
 
+### ecoMAX860D1-H Air Valves
+
+| Entity key | Description | Endpoint | Unit |
+| --- | --- | --- | --- |
+| `primary_air_valve` | Primary air valve (PAV) opening | `/econet/regParamsData`, ID `132` | % |
+| `secondary_air_valve` | Secondary air valve (SAV) opening | `/econet/regParamsData`, ID `133` | % |
+
 ### Lambda Sensor Module
 
 | Entity Key     | Description   | Endpoint              |

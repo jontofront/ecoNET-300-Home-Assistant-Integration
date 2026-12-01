@@ -45,6 +45,7 @@ from custom_components.econet300.sensor import (
     EconetSensorEntityDescription,
     _controller_sensor_key_candidates,
     can_add_mixer,
+    create_air_valve_sensors,
     create_controller_sensors,
     create_ecoster_sensors,
     create_sensor_entity_description,
@@ -915,3 +916,25 @@ class TestLookupValueEditParams:
         entity = self._build_entity("SCOP", coord_data)
         val = entity._lookup_value()
         assert val == 4.67
+
+
+@pytest.mark.parametrize(
+    ("model", "values", "expected"),
+    [
+        ("ecoMAX860D1-H", {"132": 0, "133": 25}, [0, 25]),
+        ("ecoMAX860D1-H", {"133": 34}, [34]),
+        ("ecoMAX860D1-H", {"132": None, "133": True}, [None, None]),
+        ("ecoMAX860D1-H", {"132": -1, "133": 255}, [None, None]),
+        ("ecoMAX860D1-H", {}, []),
+        ("ecoMAX360i", {"132": 0, "133": 25}, []),
+    ],
+)
+def test_air_valve_sensors(
+    model: str, values: dict[str, int | bool | None], expected: list[int | None]
+) -> None:
+    """Only the verified controller exposes the percentage sensors."""
+    coordinator = Mock(
+        data={"sysParams": {"controllerID": model}, "regParamsData": values}
+    )
+    sensors = create_air_valve_sensors(coordinator, Mock(uid="boiler"))
+    assert [sensor.native_value for sensor in sensors] == expected
