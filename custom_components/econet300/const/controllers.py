@@ -180,8 +180,9 @@ INFORMATION_PARAMS_SENSOR_MAP: dict[str, str] = {
 #           191/192 electrical energy for DHW/heating (unit index 11),
 #           194/195 heat delivered to DHW/heating (unit index 7);
 #           221/222 are on/off states there and 204 is the COP.
-# A slot is therefore only used when its unit index is the expected one, trying the IDs
-# in INFORMATION_PARAMS_SENSOR_MAP first and then these alternatives.
+# A slot is therefore only used when its unit index is the expected one and it is not an
+# enumerated value (third field 1), trying the IDs in INFORMATION_PARAMS_SENSOR_MAP first
+# and then these alternatives.
 INFORMATION_PARAMS_ALTERNATE_IDS: dict[str, tuple[str, ...]] = {
     "ElectricalPower": ("201",),
     "ThermalPower": ("202",),

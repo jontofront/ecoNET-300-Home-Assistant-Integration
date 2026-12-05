@@ -1,5 +1,6 @@
 """Basic tests for ecoNET300 sensors."""
 
+import copy
 import json
 from pathlib import Path
 from unittest.mock import Mock
@@ -953,9 +954,9 @@ class TestInformationParamsLayouts:
     def test_h2_unit_skips_slots_with_another_unit(self) -> None:
         """On H2 the default slots hold other values and are skipped."""
         info = self._load("ecoMAX360i-h2", "editParams")["informationParams"]
-        # 211 is L/min, 221/222 are on/off text ("off"), 204 is the COP (no unit)
+        # 211 is L/min, 221/222 are enumerated on/off values, 204 is the COP (no unit)
         assert info["211"][1][0][1] == 30
-        assert info["221"][1][0][0] == "off"
+        assert info["222"][1][0][2] == 1
         assert resolve_information_param_id("ElectricalPower", info) == "201"
         assert resolve_information_param_id("ThermalPower", info) == "202"
         assert resolve_information_param_id("FlowRate", info) == "211"
@@ -1005,3 +1006,19 @@ class TestInformationParamsLayouts:
         }
         assert set(INFORMATION_PARAMS_SENSOR_MAP) <= keys
         assert "ElectricalEnergyHeating" not in keys
+
+    def test_missing_value_keeps_slot(self) -> None:
+        """A slot that briefly reports "---" still resolves, so its sensor is created."""
+        info = copy.deepcopy(
+            self._load("ecoMAX360-cf8", "editParams")["informationParams"]
+        )
+        info["211"][1][0][0] = "---"
+        assert resolve_information_param_id("ElectricalPower", info) == "211"
+
+    def test_enumerated_value_is_skipped(self) -> None:
+        """An enumerated value with the right unit index is not used."""
+        info = copy.deepcopy(
+            self._load("ecoMAX360i-h2", "editParams")["informationParams"]
+        )
+        info["204"][1][0][2] = 1
+        assert resolve_information_param_id("COP", info) is None

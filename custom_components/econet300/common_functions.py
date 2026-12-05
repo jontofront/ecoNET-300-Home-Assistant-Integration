@@ -1329,7 +1329,9 @@ def resolve_information_param_id(
     """Return the informationParams ID holding sensor ``key`` on this controller.
 
     The numbering differs between ecoMAX360i heat pump units, so each candidate slot is
-    checked for the expected unit index and a numeric value before use.
+    checked for the expected unit index before use. Enumerated values (third field 1,
+    such as "off") are skipped. The value itself is not checked, so a slot that briefly
+    reports "---" still resolves and its sensor is created.
     """
     if not information_params:
         return None
@@ -1350,9 +1352,7 @@ def resolve_information_param_id(
         first = values[0]
         if len(first) < 2 or first[1] != expected_unit:
             continue
-        try:
-            float(first[0])
-        except (TypeError, ValueError):
+        if len(first) > 2 and first[2] == 1:
             continue
         return param_id
     return None
