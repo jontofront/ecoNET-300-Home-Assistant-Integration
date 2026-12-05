@@ -3,6 +3,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- **ecoMAX360i energy counters (H2.0.0 heat pump units)**: electricity used and heat delivered, each split into hot water and heating (`informationParams` 191, 192, 194 and 195). They are kWh totals with the `total_increasing` state class, so they work in the **Energy Dashboard**.
+
+### Fixed
+
+- **ecoMAX360i electrical power showing the flow rate**: the `informationParams` numbering depends on the heat pump unit behind the controller. On an H2.0.0 unit, 211 is the flow rate in L/min and the electrical power is 201, so **Electrical power** showed the flow rate, **Periodic energy consumption** showed the COP, and **Thermal power**, **COP**, **SCOP** and **Flow rate** stayed unknown. Each value is now read from the slot whose unit matches. H4.0.0 units keep the same slots as before. On H2.0.0 units **Periodic energy consumption** is no longer created, because slot 204 holds the COP there.
+
 ## [v1.3.10] - 2026-12-01
 
 Feature release. Thanks to [@m-przybylski](https://github.com/m-przybylski)

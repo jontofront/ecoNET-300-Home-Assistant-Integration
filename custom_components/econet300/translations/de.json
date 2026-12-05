@@ -1187,6 +1187,18 @@
       "flow_rate": {
         "name": "Durchflussrate"
       },
+      "electrical_energy_dhw": {
+        "name": "Stromverbrauch Warmwasser"
+      },
+      "electrical_energy_heating": {
+        "name": "Stromverbrauch Heizung"
+      },
+      "heat_energy_dhw": {
+        "name": "Wärmemenge Warmwasser"
+      },
+      "heat_energy_heating": {
+        "name": "Wärmemenge Heizung"
+      },
       "periodic_energy_consumption": {
         "name": "Periodischer Energieverbrauch"
       },

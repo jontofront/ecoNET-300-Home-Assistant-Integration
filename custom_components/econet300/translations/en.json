@@ -1187,6 +1187,18 @@
       "flow_rate": {
         "name": "Flow rate"
       },
+      "electrical_energy_dhw": {
+        "name": "Electrical energy DHW"
+      },
+      "electrical_energy_heating": {
+        "name": "Electrical energy heating"
+      },
+      "heat_energy_dhw": {
+        "name": "Heat energy DHW"
+      },
+      "heat_energy_heating": {
+        "name": "Heat energy heating"
+      },
       "periodic_energy_consumption": {
         "name": "Periodic energy consumption"
       },
