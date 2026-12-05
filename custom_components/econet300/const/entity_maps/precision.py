@@ -92,6 +92,10 @@ ENTITY_PRECISION = {
     "SCOP": 2,
     "FlowRate": 1,
     "PeriodicEnergyConsumption": 1,
+    "ElectricalEnergyDHW": 2,
+    "ElectricalEnergyHeating": 2,
+    "HeatEnergyDHW": 2,
+    "HeatEnergyHeating": 2,
     "AXENREGISTER64": 1,
     "AXENREGISTER65": 0,
     # Electric / induction boiler energy counters

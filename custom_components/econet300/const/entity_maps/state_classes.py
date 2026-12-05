@@ -52,6 +52,10 @@ STATE_CLASS_MAP: dict[str, _SensorStateClass | None] = {
     "SCOP": None,
     "FlowRate": None,
     "PeriodicEnergyConsumption": _SensorStateClass.TOTAL_INCREASING,
+    "ElectricalEnergyDHW": _SensorStateClass.TOTAL_INCREASING,
+    "ElectricalEnergyHeating": _SensorStateClass.TOTAL_INCREASING,
+    "HeatEnergyDHW": _SensorStateClass.TOTAL_INCREASING,
+    "HeatEnergyHeating": _SensorStateClass.TOTAL_INCREASING,
     "AXENREGISTER64": None,
     "AXENREGISTER65": None,
     # Electric / induction boiler energy counters. periodicEnergy can be reset on

@@ -31,6 +31,9 @@ from .const import (
     COMPONENT_MIXER_6,
     COMPONENT_SOLAR,
     DEFAULT_COMPONENT_STATUS,
+    INFORMATION_PARAMS_ALTERNATE_IDS,
+    INFORMATION_PARAMS_EXPECTED_UNIT,
+    INFORMATION_PARAMS_SENSOR_MAP,
     NUMBER_OF_AVAILABLE_MIXERS,
     SCHEDULE_TYPE_REVERSE_MAP,
     STATIC_REGPARAMS_DATA_IDS,
@@ -1318,3 +1321,38 @@ def has_active_alarm(alarms: list[dict[str, Any]]) -> bool:
 
     """
     return any(alarm.get("toDate") is None for alarm in alarms)
+
+
+def resolve_information_param_id(
+    key: str, information_params: dict[str, Any] | None
+) -> str | None:
+    """Return the informationParams ID holding sensor ``key`` on this controller.
+
+    The numbering differs between ecoMAX360i heat pump units, so each candidate slot is
+    checked for the expected unit index and a numeric value before use.
+    """
+    if not information_params:
+        return None
+    candidates: list[str] = []
+    if key in INFORMATION_PARAMS_SENSOR_MAP:
+        candidates.append(INFORMATION_PARAMS_SENSOR_MAP[key])
+    candidates.extend(INFORMATION_PARAMS_ALTERNATE_IDS.get(key, ()))
+    expected_unit = INFORMATION_PARAMS_EXPECTED_UNIT.get(key)
+    for param_id in candidates:
+        entry = information_params.get(param_id)
+        if not (isinstance(entry, list) and len(entry) > 1):
+            continue
+        values = entry[1]
+        if not (isinstance(values, list) and values and isinstance(values[0], list)):
+            continue
+        if expected_unit is None:
+            return param_id
+        first = values[0]
+        if len(first) < 2 or first[1] != expected_unit:
+            continue
+        try:
+            float(first[0])
+        except (TypeError, ValueError):
+            continue
+        return param_id
+    return None
