@@ -28,6 +28,7 @@ from custom_components.econet300.const import (
     DOMAIN,
     EDIT_PARAM_TEMPERATURE_SETPOINTS,
 )
+from custom_components.econet300.entity import device_info_as_dict
 from custom_components.econet300.number import (
     EcoSterNumber,
     EditParamNumber,
@@ -882,7 +883,8 @@ class TestEcoSterNumber:
         assert number.unique_id == "test-uid-STER_TEMP_DAY_2"
         device_info = number.device_info
         assert device_info is not None
-        assert device_info.get("identifiers") == {(DOMAIN, "test-uid-ecoster-2")}
+        fields = device_info_as_dict(device_info)
+        assert fields["identifiers"] == {(DOMAIN, "test-uid-ecoster-2")}
 
     def test_value_synced_from_editparams(self, load_fixture):
         number = _ecoster_numbers(_ecoster_coordinator(load_fixture))["STER_TEMP_DAY_1"]

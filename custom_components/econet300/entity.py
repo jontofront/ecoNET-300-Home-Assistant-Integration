@@ -64,26 +64,37 @@ def _create_base_device_info(
         DeviceInfo with common fields populated
 
     """
-    # Build base device info - always present fields
-    info = DeviceInfo(
-        identifiers={(DOMAIN, identifier)},
-        name=name,
-        manufacturer=DEVICE_INFO_MANUFACTURER,
-        model=DEVICE_INFO_MODEL,
-        configuration_url=api.host,
-        sw_version=api.sw_rev,
-    )
-    # Add optional fields only when they have values
+    # DeviceInfo is a TypedDict before Home Assistant 2026.11 and a dataclass
+    # since, so all fields go through the constructor.
+    fields: dict[str, Any] = {
+        "identifiers": {(DOMAIN, identifier)},
+        "name": name,
+        "manufacturer": DEVICE_INFO_MANUFACTURER,
+        "model": DEVICE_INFO_MODEL,
+        "configuration_url": api.host,
+        "sw_version": api.sw_rev,
+    }
     if via_device_id:
         if HA_SUPPORTS_VIA_DEVICE_ID:
-            info["via_device_id"] = via_device_id  # type: ignore[typeddict-unknown-key]
+            fields["via_device_id"] = via_device_id
         else:
-            info["via_device"] = (DOMAIN, api.uid)
+            fields["via_device"] = (DOMAIN, api.uid)
     if include_model_id:
-        info["model_id"] = api.model_id
+        fields["model_id"] = api.model_id
     if include_hw_version:
-        info["hw_version"] = api.hw_ver
-    return info
+        fields["hw_version"] = api.hw_ver
+    return DeviceInfo(**fields)
+
+
+def device_info_as_dict(info: DeviceInfo) -> dict[str, Any]:
+    """Return the set DeviceInfo fields as a plain dict.
+
+    Dict-style access to a DeviceInfo is deprecated since Home Assistant
+    2026.12; older versions have no as_dict().
+    """
+    if hasattr(info, "as_dict"):
+        return info.as_dict()
+    return dict(info)
 
 
 # force-single-main-device
