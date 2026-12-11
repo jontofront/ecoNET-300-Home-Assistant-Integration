@@ -218,6 +218,15 @@ EDIT_PARAMS_DATA_SENSOR_MAP: dict[str, str] = {
     "AXENREGISTER65": "1212",
 }
 
+# regParamsData: air valve sensor key -> parameter ID in regParamsData.
+# These IDs hold other values on other controllers (alarms, thermostat
+# states), so they are only read on AIR_VALVE_CONTROLLER_ID.
+AIR_VALVE_CONTROLLER_ID = "ecoMAX860D1-H"
+AIR_VALVE_SENSOR_MAP: dict[str, str] = {
+    "primary_air_valve": "132",
+    "secondary_air_valve": "133",
+}
+
 # ecoSTER thermostat sensors (if moduleEcoSTERSoftVer is not None)
 ECOSTER_SENSORS = {
     # ecoSTER temperature sensors

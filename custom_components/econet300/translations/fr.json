@@ -384,6 +384,12 @@
       "lambda_set": {
         "name": "Réglage Lambda"
       },
+      "primary_air_valve": {
+        "name": "Volet d'air primaire (PAV)"
+      },
+      "secondary_air_valve": {
+        "name": "Volet d'air secondaire (SAV)"
+      },
       "lambda_level": {
         "name": "Sonde Lambda O2"
       },

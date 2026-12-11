@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **ecoMAX860D1-H air valves**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent (`regParamsData` 132 and 133). Only created on ecoMAX860D1-H, because these IDs hold other values on other controllers. Thanks to [@dangu](https://github.com/dangu).
+
 ## [v1.4.0] - 2026-12-11
 
 Home Assistant **2026.8.0** or newer is now required. Thanks to
