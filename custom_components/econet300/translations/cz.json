@@ -381,6 +381,12 @@
       "lambda_set": {
         "name": "Lambda nastavení"
       },
+      "primary_air_valve": {
+        "name": "Klapka primárního vzduchu (PAV)"
+      },
+      "secondary_air_valve": {
+        "name": "Klapka sekundárního vzduchu (SAV)"
+      },
       "lambda_level": {
         "name": "Lambda úroveň"
       },

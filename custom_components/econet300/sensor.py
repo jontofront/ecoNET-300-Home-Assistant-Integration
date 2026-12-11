@@ -57,6 +57,8 @@ from .common_functions import (
     parse_alarm_entry,
 )
 from .const import (
+    AIR_VALVE_CONTROLLER_ID,
+    AIR_VALVE_SENSOR_MAP,
     API_REG_PARAMS_URI,
     BINARY_SENSOR_MAP_KEY,
     CDP_ID_TO_REGPARAMS,
@@ -1636,16 +1638,13 @@ def create_air_valve_sensors(
     """Create air valve sensors for the verified wood boiler controller."""
     data = coordinator.data or {}
     sys_params = data.get("sysParams") or {}
-    if sys_params.get("controllerID") != "ecoMAX860D1-H":
+    if sys_params.get("controllerID") != AIR_VALVE_CONTROLLER_ID:
         return []
 
     values = data.get("regParamsData") or {}
     return [
         AirValveSensor(coordinator, api, key, parameter_id)
-        for key, parameter_id in (
-            ("primary_air_valve", "132"),
-            ("secondary_air_valve", "133"),
-        )
+        for key, parameter_id in AIR_VALVE_SENSOR_MAP.items()
         if parameter_id in values
     ]
 

@@ -372,6 +372,12 @@
       "lambda_set": {
         "name": "Лямбда налаштування"
       },
+      "primary_air_valve": {
+        "name": "Заслінка первинного повітря (PAV)"
+      },
+      "secondary_air_valve": {
+        "name": "Заслінка вторинного повітря (SAV)"
+      },
       "lambda_level": {
         "name": "Лямбда рівень"
       },
