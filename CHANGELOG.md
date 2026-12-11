@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **Home Assistant 2026.8.0 or newer is required** (was 2025.6.0). HACS and the Marketplace do not offer this release on older Home Assistant; v1.3.10 keeps working there. CI now tests Home Assistant 2026.8.3 as the oldest version, and development targets Python 3.14, which Home Assistant 2026.3 and newer require. See [MIGRATION.md](docs/MIGRATION.md).
+
 ### Added
 
 - **ecoMAX360i energy counters (H2.0.0 heat pump units)**: electricity used and heat delivered, each split into hot water and heating (`informationParams` 191, 192, 194 and 195). They are kWh totals with the `total_increasing` state class, so they work in the **Energy Dashboard**.

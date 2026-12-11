@@ -4,7 +4,7 @@ pytest-asyncio>=1.0.0
 pytest-mock>=3.10.0
 
 # Home Assistant and dependencies
-homeassistant>=2025.6.0
+homeassistant>=2026.8.0
 async_interrupt>=1.2.0
 voluptuous>=0.15.0
 

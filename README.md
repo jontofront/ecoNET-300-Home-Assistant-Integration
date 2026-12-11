@@ -88,6 +88,8 @@ The integration supports **7 languages** with comprehensive translations:
 
 ## 🚀 Installation
 
+Requires Home Assistant **2026.8.0** or newer.
+
 ### Marketplace or HACS
 
 From Home Assistant **2026.11**, HACS is built in. Open **Settings → Marketplace**.
