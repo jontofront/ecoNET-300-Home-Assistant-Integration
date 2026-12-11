@@ -356,6 +356,18 @@
       "fuel_consumption_total": {
         "name": "Celková spotřeba paliva"
       },
+      "electrical_energy_dhw": {
+        "name": "Spotřeba elektřiny TUV"
+      },
+      "electrical_energy_heating": {
+        "name": "Spotřeba elektřiny vytápění"
+      },
+      "heat_energy_dhw": {
+        "name": "Dodané teplo TUV"
+      },
+      "heat_energy_heating": {
+        "name": "Dodané teplo vytápění"
+      },
       "periodic_energy_consumption": {
         "name": "Periodická spotřeba energie"
       },

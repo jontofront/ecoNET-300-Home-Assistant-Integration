@@ -347,6 +347,18 @@
       "fuel_consumption_total": {
         "name": "Consommation totale de combustible"
       },
+      "electrical_energy_dhw": {
+        "name": "Consommation électrique ECS"
+      },
+      "electrical_energy_heating": {
+        "name": "Consommation électrique chauffage"
+      },
+      "heat_energy_dhw": {
+        "name": "Chaleur produite ECS"
+      },
+      "heat_energy_heating": {
+        "name": "Chaleur produite chauffage"
+      },
       "periodic_energy_consumption": {
         "name": "Consommation d'énergie périodique"
       },

@@ -2,19 +2,19 @@
 
 [tool.poetry]
 name = "ecoNET-300-Home-Assistant-Integration"
-version = "1.3.10"
+version = "1.4.0"
 description = "ecoNET300 Home Assistant integration"
 authors = ["Jon <jontofront@gmail.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "~3.12.0"
+python = ">=3.14.2"
 pymammotion = "0.2.66"
-homeassistant = "^2025.6.0"
+homeassistant = "^2026.8.0"
 autotyping = "^24.3.0"
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 show_error_codes = true
 follow_imports = "normal"
 disable_error_code = [
@@ -25,7 +25,7 @@ disable_error_code = [
 extra_checks = false
 
 [tool.pylint.MAIN]
-py-version = ["3.12"]
+py-version = ["3.14"]
 
 load-plugins = [
     "pylint.extensions.code_style",

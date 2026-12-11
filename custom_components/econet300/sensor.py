@@ -55,6 +55,7 @@ from .common_functions import (
     is_ecosol_controller,
     mixer_exists,
     parse_alarm_entry,
+    resolve_information_param_id,
 )
 from .const import (
     AIR_VALVE_CONTROLLER_ID,
@@ -1009,6 +1010,20 @@ def _append_controller_sensor(
     _LOGGER.debug("Created sensor entity from %s: %s", source, data_key)
 
 
+def _information_param_available(
+    data_key: str, information_params: dict[str, Any] | None
+) -> bool:
+    """Return True when an informationParams sensor should be created.
+
+    Before informationParams has been read, keep the default slot map. Once it has,
+    create only sensors whose slot exists here with the expected unit, since the
+    numbering differs between heat pump units.
+    """
+    if not information_params:
+        return data_key in INFORMATION_PARAMS_SENSOR_MAP
+    return resolve_information_param_id(data_key, information_params) is not None
+
+
 def create_controller_sensors(
     coordinator: EconetDataCoordinator, api: Econet300Api
 ) -> list[EconetSensor]:
@@ -1107,7 +1122,9 @@ def create_controller_sensors(
                 continue
             _append_controller_sensor(entities, data_key, coordinator, api, "sysParams")
         elif is_ecomax360i_controller(controller_id) and (
-            data_key in INFORMATION_PARAMS_SENSOR_MAP
+            _information_param_available(
+                data_key, coordinator.data.get("informationParams")
+            )
             or data_key in EDIT_PARAMS_DATA_SENSOR_MAP
         ):
             _append_controller_sensor(

@@ -1284,6 +1284,18 @@
       "flow_rate": {
         "name": "Przepływ"
       },
+      "electrical_energy_dhw": {
+        "name": "Energia elektryczna CWU"
+      },
+      "electrical_energy_heating": {
+        "name": "Energia elektryczna ogrzewanie"
+      },
+      "heat_energy_dhw": {
+        "name": "Energia cieplna CWU"
+      },
+      "heat_energy_heating": {
+        "name": "Energia cieplna ogrzewanie"
+      },
       "periodic_energy_consumption": {
         "name": "Okresowe zużycie energii"
       },

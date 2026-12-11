@@ -8,6 +8,7 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 
 | From Version | To Version    | Migration Required | Notes                                      |
 | ------------ | ------------- | ------------------ | ------------------------------------------ |
+| v1.3.10      | v1.4.0        | HA 2026.8 or newer | Minimum HA (#296), ecoMAX360i H2 (#294)    |
 | v1.3.9       | v1.3.10       | No                 | Legacy setpoints (#285), names (#287)     |
 | v1.3.8       | v1.3.9        | No                 | Signal strength statistics again (#275)    |
 | v1.3.7       | v1.3.8        | No                 | ecoMAX360i DHW entities are back (#279)    |
@@ -24,6 +25,28 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 | v0.3.3       | v1.x       | Recommended        | Re-add integration for full features      |
 
 ---
+
+## Upgrading from v1.3.10 — Home Assistant 2026.8 or newer
+
+v1.4.0 needs Home Assistant **2026.8.0** or newer
+([#296](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/296)).
+
+- On Home Assistant 2026.8 or newer, no reinstall or config migration is
+  required. Restart Home Assistant after the update.
+- On older Home Assistant, HACS and the Marketplace do not offer the update.
+  v1.3.10 keeps working. Update Home Assistant first, then the integration.
+
+ecoMAX360i heat pump sensors
+([#294](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/294)):
+
+- **H2.0.0 units** show the right **Electrical power**, **Thermal power**,
+  **COP**, **SCOP** and **Flow rate**, and get four kWh counters for the
+  Energy Dashboard. **Periodic energy consumption** is no longer created there,
+  because that slot holds the COP.
+- **H4.0.0 units** keep the same sensors.
+- **Controllers that report none of these values** no longer get these
+  sensors. They always showed unknown. Delete the leftover entities under
+  **Settings → Devices & services → Entities**.
 
 ## Upgrading from v1.3.9
 

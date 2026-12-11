@@ -7,6 +7,28 @@
 
 - **ecoMAX860D1-H air valves**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent (`regParamsData` 132 and 133). Only created on ecoMAX860D1-H, because these IDs hold other values on other controllers. Thanks to [@dangu](https://github.com/dangu).
 
+## [v1.4.0] - 2026-12-11
+
+Home Assistant **2026.8.0** or newer is now required. Thanks to
+[@casimp](https://github.com/casimp) for the ecoMAX360i H2.0.0 heat pump fix
+([#294](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/294)).
+
+### Breaking changes
+
+- **Home Assistant 2026.8.0 or newer is required** (was 2025.6.0). HACS and the Marketplace do not offer this release on older Home Assistant; v1.3.10 keeps working there. CI now tests Home Assistant 2026.8.3 as the oldest version, and development targets Python 3.14, which Home Assistant 2026.3 and newer require. See [MIGRATION.md](docs/MIGRATION.md).
+
+### Added
+
+- **ecoMAX360i energy counters (H2.0.0 heat pump units)**: electricity used and heat delivered, each split into hot water and heating (`informationParams` 191, 192, 194 and 195). They are kWh totals with the `total_increasing` state class, so they work in the **Energy Dashboard**.
+
+### Fixed
+
+- **ecoMAX360i electrical power showing the flow rate**: the `informationParams` numbering depends on the heat pump unit behind the controller. On an H2.0.0 unit, 211 is the flow rate in L/min and the electrical power is 201, so **Electrical power** showed the flow rate, **Periodic energy consumption** showed the COP, and **Thermal power**, **COP**, **SCOP** and **Flow rate** stayed unknown. Each value is now read from the slot whose unit matches. H4.0.0 units keep the same slots as before. On H2.0.0 units **Periodic energy consumption** is no longer created, because slot 204 holds the COP there.
+
+### Changed
+
+- **ecoMAX360i heat pump sensors without data are no longer created**: when `informationParams` has no matching slot, **Electrical power**, **Thermal power**, **COP**, **SCOP**, **Flow rate** and **Periodic energy consumption** are not created. Before, they were created but always showed unknown. If your controller reports none of these values, remove the old entities from **Settings → Devices & services → Entities**.
+
 ## [v1.3.10] - 2026-12-01
 
 Feature release. Thanks to [@m-przybylski](https://github.com/m-przybylski)

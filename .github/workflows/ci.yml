@@ -18,10 +18,9 @@ jobs:
       matrix:
         include:
           # Oldest supported Home Assistant, keep in sync with requirements.txt.
-          # Its aiodns 3.5.0 does not work with pycares 5.
-          - ha: "2025.6.3"
-            python-version: "3.13"
-            requirements: "homeassistant==2025.6.3 'pycares<5'"
+          - ha: "2026.8.3"
+            python-version: "3.14"
+            requirements: "homeassistant==2026.8.3"
           - ha: "latest"
             python-version: "3.14"
             requirements: "homeassistant"

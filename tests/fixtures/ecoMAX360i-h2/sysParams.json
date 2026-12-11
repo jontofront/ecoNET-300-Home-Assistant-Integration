@@ -1,0 +1,426 @@
+{
+  "regProd": 114,
+  "regAllowed": null,
+  "ecosrvPort": "443",
+  "mainSrv": true,
+  "modulePanelSoftVer": "S024.22_1.20",
+  "ecosrvSoftVer": "3.2.3888",
+  "moduleASoftVer": "S024.27",
+  "eth0": "**REDACTED**",
+  "tilesET": [
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_fan"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": "HDWTSetPoint",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit1EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": "Circuit2BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit2ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit2EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit2MixerCoolBaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": "Circuit3BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit3ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit3EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit3MixerCoolBaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": "Circuit4BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit4ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit4EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit4MixerCoolBaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": "Circuit5BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit5ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit5EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit5MixerCoolBaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": "Circuit6BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit6MixerCoolBaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit6ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit6EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": "Circuit7BaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit7MixerCoolBaseTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit7ComfortTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": "Circuit7EcoTemp",
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_temp"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    },
+    {
+      "edname": null,
+      "type": "tile_pump"
+    },
+    {
+      "edname": null,
+      "type": "tile_text"
+    }
+  ],
+  "etPasswords": "**REDACTED**",
+  "encryption": "none",
+  "schemaID": 1,
+  "wlan0": "**REDACTED**",
+  "remoteMenu": false,
+  "regType": 0,
+  "schema": {},
+  "regRefresh": 5,
+  "tiles": null,
+  "protocolType": "gm3_pomp",
+  "controllerID": "ecoMAX360i",
+  "moduleEcoSTERSoftVer": null,
+  "schedules": {},
+  "econetConfVer": "1.00",
+  "password": "**REDACTED**",
+  "prodLogo": 114,
+  "fuelConsumptionCalc": false,
+  "regImgID": 0,
+  "settingsVer": 1855,
+  "signal": "",
+  "logFl": 0,
+  "etConfDesc": {
+    "lang": "",
+    "client": "114",
+    "regname": "ecoMAX360i"
+  },
+  "history": [
+    "TempAhs",
+    "AxenOutdoorTemp",
+    "AxenUpperPump",
+    "TempWthr",
+    "TempCWU",
+    "AxenOutgoingTemp",
+    "hdwBelowSetpointCounter",
+    "AxenCompressorFreq",
+    "TotalOutTemp",
+    "AxenReturnTemp",
+    "flapValveStates",
+    "Circuit3thermostatTemp",
+    "Circuit5thermostatTemp",
+    "TempBuforUp",
+    "TempBuforDown",
+    "Circuit4thermostatTemp",
+    "Circuit7thermostatTemp",
+    "belowSetpointCounter",
+    "ahsPumpPower",
+    "AxenWorkState",
+    "currentFlow",
+    "Circuit6thermostatTemp",
+    "Circuit1thermostat",
+    "Circuit2thermostatTemp",
+    "TempClutch",
+    "TempCircuit5",
+    "TempCircuit4",
+    "TempCircuit7",
+    "TempCircuit6",
+    "TempCircuit3",
+    "TempCircuit2",
+    "HeatSourceCalcPresetTemp"
+  ],
+  "uid": "**REDACTED**",
+  "routerType": "mr3020-v3",
+  "etNewConfTrans": true,
+  "ecosrvAddr": "deva.evonet24.eu",
+  "softVer": "3.2.3888",
+  "quality": 0,
+  "moduleCSoftVer": null,
+  "lan": true,
+  "moduleLambdaSoftVer": null,
+  "panelsNames": [],
+  "modulesVers": [
+    [
+      "lbModuleAVerCurr",
+      "S024.27",
+      1
+    ],
+    [
+      "lbPanelVer_100Curr",
+      "S024.22",
+      100
+    ]
+  ],
+  "key": "**REDACTED**",
+  "servicePassword": "**REDACTED**",
+  "ssid": "**REDACTED**",
+  "wifi": false,
+  "panelVer": "S024.22_1.20",
+  "alarms": [
+    {
+      "toDate": "2026-02-26 12:44:35",
+      "code": 20,
+      "fromDate": "2026-02-26 12:17:45",
+      "service": false
+    }
+  ],
+  "login": "**REDACTED**",
+  "moduleBSoftVer": null,
+  "etConfVer": "S024.22_1.20"
+}

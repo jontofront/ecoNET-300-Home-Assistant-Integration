@@ -128,6 +128,10 @@ ECOMAX360I_SENSORS = {
     "SCOP",
     "FlowRate",
     "PeriodicEnergyConsumption",
+    "ElectricalEnergyDHW",
+    "ElectricalEnergyHeating",
+    "HeatEnergyDHW",
+    "HeatEnergyHeating",
     # editParams.data sensors
     "AXENREGISTER64",
     "AXENREGISTER65",
@@ -166,6 +170,45 @@ INFORMATION_PARAMS_SENSOR_MAP: dict[str, str] = {
     # Resettable on the controller via the EreaseEnergy parameter, hence
     # TOTAL_INCREASING rather than TOTAL.
     "PeriodicEnergyConsumption": "204",
+}
+
+# The informationParams numbering is not the same on every ecoMAX360i: it depends on the
+# heat pump unit behind the controller (informationParams 186). Seen so far:
+#   H4.0.0: 211 electrical kW, 212 thermal kW, 221/222 COP/SCOP, 231 flow L/min,
+#           203/204 energy counters (unit index 11)
+#   H2.0.0: 201 electrical kW, 202 thermal kW, 204/205 COP/SCOP, 211 flow L/min,
+#           191/192 electrical energy for DHW/heating (unit index 11),
+#           194/195 heat delivered to DHW/heating (unit index 7);
+#           221/222 are on/off states there and 204 is the COP.
+# A slot is therefore only used when its unit index is the expected one and it is not an
+# enumerated value (third field 1), trying the IDs in INFORMATION_PARAMS_SENSOR_MAP first
+# and then these alternatives.
+INFORMATION_PARAMS_ALTERNATE_IDS: dict[str, tuple[str, ...]] = {
+    "ElectricalPower": ("201",),
+    "ThermalPower": ("202",),
+    "COP": ("204",),
+    "SCOP": ("205",),
+    "FlowRate": ("211",),
+    # H2.0.0 energy counters (no equivalent found on H4.0.0 yet)
+    "ElectricalEnergyDHW": ("191",),
+    "ElectricalEnergyHeating": ("192",),
+    "HeatEnergyDHW": ("194",),
+    "HeatEnergyHeating": ("195",),
+}
+
+# Unit index (value[1][0][1]) each informationParams sensor must carry. Keys not listed
+# here are used from their INFORMATION_PARAMS_SENSOR_MAP slot without a check.
+INFORMATION_PARAMS_EXPECTED_UNIT: dict[str, int] = {
+    "ElectricalPower": 7,
+    "ThermalPower": 7,
+    "COP": 0,
+    "SCOP": 0,
+    "FlowRate": 30,
+    "PeriodicEnergyConsumption": 11,
+    "ElectricalEnergyDHW": 11,
+    "ElectricalEnergyHeating": 11,
+    "HeatEnergyDHW": 7,
+    "HeatEnergyHeating": 7,
 }
 
 # editParams.data: sensor key -> parameter ID in editParams["data"]

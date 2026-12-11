@@ -347,6 +347,18 @@
       "fuel_consumption_total": {
         "name": "Загальне споживання палива"
       },
+      "electrical_energy_dhw": {
+        "name": "Споживання електроенергії ГВП"
+      },
+      "electrical_energy_heating": {
+        "name": "Споживання електроенергії опалення"
+      },
+      "heat_energy_dhw": {
+        "name": "Вироблене тепло ГВП"
+      },
+      "heat_energy_heating": {
+        "name": "Вироблене тепло опалення"
+      },
       "periodic_energy_consumption": {
         "name": "Періодичне споживання енергії"
       },
