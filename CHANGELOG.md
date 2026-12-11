@@ -6,6 +6,7 @@
 ### Fixed
 
 - **`does not generate unique IDs` errors on ecoSOL controllers ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the *Econet24.com server*, *LAN*, *Wi-Fi*, *Fuel consumption calculator* and *ecoNET server HTTPS* binary sensors were created twice on ecoSOL controllers, so Home Assistant logged `ID <uid>-wifi already exists - ignoring` and similar errors at every start. They are now created once. Entity IDs and history do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
+- **Device info deprecation warnings on Home Assistant 2026.12 ([#292](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/292))**: since 2026.11 a device info is a dataclass, and 2026.12 warns when it is used like a dict (`Detected code that sets DeviceInfo['model_id'] ... which is deprecated as device infos are dataclasses`). Home Assistant 2027.12 stops accepting it. The integration now builds the device info in one step and registers the controller device from a plain dict, which works on every supported Home Assistant version. Devices and entities do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
 
 ### Changed
 

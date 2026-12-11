@@ -49,6 +49,7 @@ from .const import (
 from .entity import (
     HA_SUPPORTS_VIA_DEVICE_ID,
     _main_device_info,
+    device_info_as_dict,
     ecoster_device_identifier,
     mixer_device_identifier,
 )
@@ -125,7 +126,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # Component devices link to this device by its registry id, so it must
         # exist before the platforms add their entities.
         controller_device = dr.async_get(hass).async_get_or_create(
-            config_entry_id=entry.entry_id, **_main_device_info(api)
+            config_entry_id=entry.entry_id,
+            **device_info_as_dict(_main_device_info(api)),
         )
         coordinator.controller_device_id = controller_device.id
 
