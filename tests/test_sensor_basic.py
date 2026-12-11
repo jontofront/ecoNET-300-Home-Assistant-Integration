@@ -11,6 +11,8 @@ from homeassistant.const import UnitOfEnergy
 
 from custom_components.econet300.binary_sensor import (
     _controller_binary_sensor_keys,
+    async_setup_entry as binary_sensor_async_setup_entry,
+    create_binary_sensors,
     create_ecoster_binary_sensors,
 )
 from custom_components.econet300.common_functions import (
@@ -23,6 +25,7 @@ from custom_components.econet300.const import (
     COMPONENT_LAMBDA,
     DEFAULT_BINARY_SENSORS,
     DEFAULT_SENSORS,
+    DOMAIN,
     ECOMAX360I_SENSORS,
     ECOSOL_BINARY_SENSORS,
     ECOSOL_CONTROLLER_MAP_REFERENCE_KEY,
@@ -42,6 +45,8 @@ from custom_components.econet300.const import (
     SENSOR_MAP_KEY,
     SENSOR_MODE_MAPPING,
     SENSOR_STATUS_CO_MAPPING,
+    SERVICE_API,
+    SERVICE_COORDINATOR,
     STATE_CLASS_MAP,
     STATE_UNKNOWN,
 )
@@ -641,6 +646,45 @@ class TestEcosterEntityCreation:
         indexes = range(1, NUMBER_OF_AVAILABLE_ECOSTERS + 1)
 
         assert {f"{prefix}{idx}" for prefix in prefixes for idx in indexes} == keys
+
+
+class TestBinarySensorSetup:
+    """Test the binary sensor platform setup on the controller fixtures."""
+
+    def test_ecosol500_controller_binary_sensors(self, load_fixture) -> None:
+        """Test ecoSOL 500 gets its connectivity binary sensors once."""
+        coordinator = TestEcosterEntityCreation._coordinator(load_fixture, "ecoSOL500")
+
+        entities = create_binary_sensors(coordinator, Mock())
+
+        assert sorted(e.entity_description.key for e in entities) == [
+            "ecosrvHttps",
+            "fuelConsumptionCalc",
+            "lan",
+            "mainSrv",
+            "wifi",
+        ]
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("fixture_name", ALL_FIXTURE_NAMES)
+    async def test_setup_creates_each_unique_id_once(
+        self, load_fixture, fixture_name
+    ) -> None:
+        """Test no binary sensor unique ID is created twice (issue #291)."""
+        coordinator = TestEcosterEntityCreation._coordinator(load_fixture, fixture_name)
+        api = Mock(uid="test-uid")
+        entry = Mock(entry_id="entry", options={})
+        hass = Mock()
+        hass.data = {
+            DOMAIN: {"entry": {SERVICE_COORDINATOR: coordinator, SERVICE_API: api}}
+        }
+        async_add_entities = Mock()
+
+        await binary_sensor_async_setup_entry(hass, entry, async_add_entities)
+
+        entities = async_add_entities.call_args.args[0]
+        unique_ids = [entity.unique_id for entity in entities]
+        assert len(unique_ids) == len(set(unique_ids))
 
 
 class TestAlarmCountSensor:
