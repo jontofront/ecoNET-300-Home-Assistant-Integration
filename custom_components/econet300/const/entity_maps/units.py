@@ -156,6 +156,10 @@ ENTITY_UNIT_MAP = {
     "SCOP": None,
     "FlowRate": "L/min",
     "PeriodicEnergyConsumption": _UnitOfEnergy.WATT_HOUR,
+    "ElectricalEnergyDHW": _UnitOfEnergy.KILO_WATT_HOUR,
+    "ElectricalEnergyHeating": _UnitOfEnergy.KILO_WATT_HOUR,
+    "HeatEnergyDHW": _UnitOfEnergy.KILO_WATT_HOUR,
+    "HeatEnergyHeating": _UnitOfEnergy.KILO_WATT_HOUR,
     "AXENREGISTER64": None,
     "AXENREGISTER65": None,
     # Electric / induction boiler energy counters (regParams, kWh)

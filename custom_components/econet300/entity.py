@@ -11,6 +11,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import Econet300Api
 from .common import EconetDataCoordinator
+from .common_functions import resolve_information_param_id
 from .const import (
     COMPONENT_BOILER,
     COMPONENT_BUFFER,
@@ -28,7 +29,6 @@ from .const import (
     DEVICE_INFO_SOLAR_NAME,
     DOMAIN,
     EDIT_PARAMS_DATA_SENSOR_MAP,
-    INFORMATION_PARAMS_SENSOR_MAP,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -242,8 +242,8 @@ class EconetEntity(CoordinatorEntity[EconetDataCoordinator]):
             return entry.get("value") if isinstance(entry, dict) else entry
 
         # informationParams lookup (ecoMAX360i read-only status sensors)
-        info_param_id = INFORMATION_PARAMS_SENSOR_MAP.get(key)
-        if info_param_id and info_param_id in information_params:
+        info_param_id = resolve_information_param_id(key, information_params)
+        if info_param_id:
             info_data = information_params[info_param_id]
             if isinstance(info_data, list) and len(info_data) > 1:
                 inner = info_data[1]
