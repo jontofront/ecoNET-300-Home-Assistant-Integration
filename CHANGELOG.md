@@ -3,6 +3,12 @@
 
 ## [Unreleased]
 
+## [v1.4.0] - 2026-12-11
+
+Home Assistant **2026.8.0** or newer is now required. Thanks to
+[@casimp](https://github.com/casimp) for the ecoMAX360i H2.0.0 heat pump fix
+([#294](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/294)).
+
 ### Breaking changes
 
 - **Home Assistant 2026.8.0 or newer is required** (was 2025.6.0). HACS and the Marketplace do not offer this release on older Home Assistant; v1.3.10 keeps working there. CI now tests Home Assistant 2026.8.3 as the oldest version, and development targets Python 3.14, which Home Assistant 2026.3 and newer require. See [MIGRATION.md](docs/MIGRATION.md).

@@ -231,6 +231,12 @@ All documentation lives in the [`docs/`](docs/) folder. Start here:
 
 ## 📋 Versions
 
+### What's New in v1.4.0
+
+- **Home Assistant 2026.8.0 or newer is required ([#296](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/296))**: on older Home Assistant, HACS and the Marketplace do not offer this update and v1.3.10 keeps working. See the [Migration Guide](docs/MIGRATION.md).
+- **ecoMAX360i H2.0.0 heat pump units ([#294](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/294))**: **Electrical power** showed the flow rate, and **Thermal power**, **COP**, **SCOP** and **Flow rate** stayed unknown. They now show the right values. Thanks to [@casimp](https://github.com/casimp). H4.0.0 units are unchanged.
+- **ecoMAX360i energy counters**: electricity used and heat delivered, each for hot water and heating, in kWh for the **Energy Dashboard** (H2.0.0 units).
+
 ### What's New in v1.3.10
 
 - **Temperature setpoints on older ecoMAX controllers ([#285](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/285))**: ecoMAXX800R3 and similar `em` controllers without the remote menu get writable boiler, hot water and mixer setpoints. Thanks to [@m-przybylski](https://github.com/m-przybylski). Controllers that already have the menu are unchanged. See [Temperature setpoints](docs/ENTITIES.md#temperature-setpoints).
@@ -314,6 +320,7 @@ See the [Architecture](docs/ARCHITECTURE.md) and [Developer Tools](docs/DEVELOPE
 - **[@jontofront](https://github.com/jontofront)** - Current maintainer and developer
 - **[@pblxpt](https://github.com/pblxpt)** - Original developer and maintainer up to v0.3.3
 - **[@m-przybylski](https://github.com/m-przybylski)** - Legacy ecoMAX setpoint support (v1.3.10)
+- **[@casimp](https://github.com/casimp)** - ecoMAX360i H2.0.0 heat pump support (v1.4.0)
 - **[@KirilKurkianec](https://github.com/KirilKurkianec)** - Contributor and supporter
 - **ecoNET300 Community** - For testing, feedback, and support
 - **Plum Sp. z o.o.** - For creating the ecoNET300 system
@@ -342,4 +349,4 @@ If you encounter any issues or have questions:
 
 ---
 
-*This README was last updated on 2026-12-01 for v1.3.10.*
+*This README was last updated on 2026-12-11 for v1.4.0.*
