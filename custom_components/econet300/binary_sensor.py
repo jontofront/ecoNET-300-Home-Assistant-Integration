@@ -378,52 +378,6 @@ def create_ecoster_binary_sensors(
     return entities
 
 
-def create_ecosol_binary_sensors(coordinator: EconetDataCoordinator, api: Econet300Api):
-    """Create ecoSOL-specific binary sensor entities (all ecoSOL [n] models)."""
-    entities: list[EconetBinarySensor] = []
-    sys_params = coordinator.data.get("sysParams", {})
-
-    # Check if this is an ecoSOL controller
-    controller_id = sys_params.get("controllerID", "")
-    if not is_ecosol_controller(controller_id):
-        _LOGGER.debug("Not an ecoSOL controller, skipping ecoSOL binary sensors")
-        return entities
-
-    _LOGGER.info("Creating ecoSOL binary sensors for controller: %s", controller_id)
-
-    # Get ecoSOL binary sensor keys (same for all ecoSOL models)
-    ecoSOL_keys = ECOSOL_BINARY_SENSORS
-
-    # Check data availability in both regParams and sysParams
-    data_regParams = coordinator.data.get("regParams", {})
-    data_sysParams = coordinator.data.get("sysParams", {})
-
-    for data_key in ecoSOL_keys:
-        _LOGGER.debug("Processing ecoSOL binary sensor: %s", data_key)
-
-        # Check if data exists and is not None
-        if data_key in data_regParams and data_regParams.get(data_key) is not None:
-            entity = EconetBinarySensor(
-                create_binary_entity_description(data_key), coordinator, api
-            )
-            entities.append(entity)
-            _LOGGER.debug("Created ecoSOL binary sensor from regParams: %s", data_key)
-        elif data_key in data_sysParams and data_sysParams.get(data_key) is not None:
-            entity = EconetBinarySensor(
-                create_binary_entity_description(data_key), coordinator, api
-            )
-            entities.append(entity)
-            _LOGGER.debug("Created ecoSOL binary sensor from sysParams: %s", data_key)
-        else:
-            _LOGGER.info(
-                "ecoSOL binary sensor %s not found or has no data, skipping",
-                data_key,
-            )
-
-    _LOGGER.info("Created %d ecoSOL binary sensors", len(entities))
-    return entities
-
-
 # =============================================================================
 # Unified custom binary sensors (user-selected via Options Flow)
 # =============================================================================
@@ -634,7 +588,7 @@ async def async_setup_entry(
     # observable even when the device is offline/stale.
     entities.append(EconetOnlineBinarySensor(coordinator, api))
 
-    # Create standard binary sensors (including controller-specific ones)
+    # Create controller binary sensors (ecoSOL or default key set)
     entities.extend(create_binary_sensors(coordinator, api))
 
     # Create mixer binary sensors
@@ -642,9 +596,6 @@ async def async_setup_entry(
 
     # Create ecoSTER binary sensors
     entities.extend(create_ecoster_binary_sensors(coordinator, api))
-
-    # Create ecoSOL-specific binary sensors (ecoSOL [n] models)
-    entities.extend(create_ecosol_binary_sensors(coordinator, api))
 
     # Create alarm binary sensors from sysParams.alarms
     entities.extend(create_alarm_binary_sensors(coordinator, api))

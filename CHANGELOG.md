@@ -3,6 +3,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **`does not generate unique IDs` errors on ecoSOL controllers ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the *Econet24.com server*, *LAN*, *Wi-Fi*, *Fuel consumption calculator* and *ecoNET server HTTPS* binary sensors were created twice on ecoSOL controllers, so Home Assistant logged `ID <uid>-wifi already exists - ignoring` and similar errors at every start. They are now created once. Entity IDs and history do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
+
+### Changed
+
+- **Controller binary sensors** are chosen per controller by one helper, like the controller sensors: ecoSOL controllers use the ecoSOL key set, all other controllers the default set. A binary sensor whose value is `null` is no longer created on any controller; before, this was only checked on ecoSOL.
+
 ## [v1.3.10] - 2026-12-01
 
 Feature release. Thanks to [@m-przybylski](https://github.com/m-przybylski)
