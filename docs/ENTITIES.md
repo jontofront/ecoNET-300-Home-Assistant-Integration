@@ -293,11 +293,16 @@ holiday, antifreeze). To change it, use the editable setpoints under
 
 ### Network and Communication
 
-| Entity Key | Description         | Endpoint              |
-| ---------- | ------------------- | --------------------- |
-| `mainSrv`  | Econet24.com server | `../econet/regParams` |
-| `wifi`     | Wi-Fi connection    | `../econet/regParams` |
-| `lan`      | LAN connection      | `../econet/regParams` |
+Created on every controller that reports the key. ecoSOL controllers get only
+these binary sensors from the controller.
+
+| Entity Key            | Description                 | Endpoint              |
+| --------------------- | --------------------------- | --------------------- |
+| `mainSrv`             | Econet24.com server         | `../econet/sysParams` |
+| `wifi`                | Wi-Fi connection            | `../econet/sysParams` |
+| `lan`                 | LAN connection              | `../econet/sysParams` |
+| `fuelConsumptionCalc` | Fuel consumption calculator | `../econet/sysParams` |
+| `ecosrvHttps`         | ecoNET server HTTPS         | `../econet/sysParams` |
 
 ### ecoMAX850R2-X Specific
 
@@ -329,13 +334,6 @@ Created only for slots with a connected panel, like the
 | `ecosterDaySched6` | Room thermostat 6 day schedule | `../econet/regParams` |
 | `ecosterDaySched7` | Room thermostat 7 day schedule | `../econet/regParams` |
 | `ecosterDaySched8` | Room thermostat 8 day schedule | `../econet/regParams` |
-
-### ecoSOL 500 Solar System
-
-| Entity Key            | Description                 | Endpoint              |
-| --------------------- | --------------------------- | --------------------- |
-| `fuelConsumptionCalc` | Fuel consumption calculator | `../econet/regParams` |
-| `ecosrvHttps`         | ecoNET server HTTPS         | `../econet/regParams` |
 
 ---
 
