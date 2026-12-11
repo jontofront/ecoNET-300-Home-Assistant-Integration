@@ -235,6 +235,7 @@ All documentation lives in the [`docs/`](docs/) folder. Start here:
 
 - **ecoSOL `does not generate unique IDs` errors ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the network binary sensors are created once. Thanks to [@WIIW](https://github.com/WIIW).
 - **Device info deprecation warnings on Home Assistant 2026.12 ([#292](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/292))**: gone. Devices and entities do not change.
+- **ecoMAX360i fan speed on H3.0.0 heat pump units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: shows the real rpm instead of a temperature. Thanks to [@BackuGL](https://github.com/BackuGL).
 
 ### What's New in v1.4.0
 

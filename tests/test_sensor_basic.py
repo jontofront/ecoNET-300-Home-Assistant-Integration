@@ -985,7 +985,9 @@ class TestInformationParamsLayouts:
     """informationParams numbering differs between ecoMAX360i heat pump units.
 
     ``ecoMAX360-cf8`` has an H4.0.0 unit (informationParams 186), ``ecoMAX360i-h2`` an
-    H2.0.0 unit, where 211 is the flow rate and 201 the electrical power.
+    H2.0.0 unit, where 211 is the flow rate and 201 the electrical power. ``ecoMAX360i``
+    has an H3.0.0 unit (informationParams 156), where 22 is a temperature and 35 the
+    fan speed.
     """
 
     @staticmethod
@@ -1029,6 +1031,7 @@ class TestInformationParamsLayouts:
         assert resolve_information_param_id("ElectricalEnergyHeating", info) == "192"
         assert resolve_information_param_id("HeatEnergyDHW", info) == "194"
         assert resolve_information_param_id("HeatEnergyHeating", info) == "195"
+        assert resolve_information_param_id("FanSpeed", info) == "22"
         # keys without an expected unit use the default map unchanged
         assert resolve_information_param_id("ActualDHWTemp", info) == "61"
 
@@ -1058,6 +1061,18 @@ class TestInformationParamsLayouts:
             entities["ElectricalEnergyHeating"]._lookup_value()
             == (info["192"][1][0][0])
         )
+
+    def test_h3_unit_fan_speed_reads_slot_35(self) -> None:
+        """On H3, slot 22 is a temperature, so the fan speed comes from slot 35."""
+        coordinator = self._coordinator("ecoMAX360i")
+        info = coordinator.data["informationParams"]
+        assert info["156"][1][0][0] == "H3.0.0"
+        assert info["22"][1][0][1] == 1
+        entities = {
+            e.entity_description.key: e
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert entities["FanSpeed"]._lookup_value() == info["35"][1][0][0]
 
     def test_sensors_created_before_information_params_is_read(self) -> None:
         """Without informationParams yet, the default sensors are still created."""

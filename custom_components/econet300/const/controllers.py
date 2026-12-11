@@ -180,10 +180,13 @@ INFORMATION_PARAMS_SENSOR_MAP: dict[str, str] = {
 #           191/192 electrical energy for DHW/heating (unit index 11),
 #           194/195 heat delivered to DHW/heating (unit index 7);
 #           221/222 are on/off states there and 204 is the COP.
+#   H3.0.0 (reported in informationParams 156): 22 is a temperature and the fan speed
+#           is 35 (unit index 12, as 22 on H2.0.0 and H4.0.0).
 # A slot is therefore only used when its unit index is the expected one and it is not an
 # enumerated value (third field 1), trying the IDs in INFORMATION_PARAMS_SENSOR_MAP first
 # and then these alternatives.
 INFORMATION_PARAMS_ALTERNATE_IDS: dict[str, tuple[str, ...]] = {
+    "FanSpeed": ("35",),
     "ElectricalPower": ("201",),
     "ThermalPower": ("202",),
     "COP": ("204",),
@@ -199,6 +202,7 @@ INFORMATION_PARAMS_ALTERNATE_IDS: dict[str, tuple[str, ...]] = {
 # Unit index (value[1][0][1]) each informationParams sensor must carry. Keys not listed
 # here are used from their INFORMATION_PARAMS_SENSOR_MAP slot without a check.
 INFORMATION_PARAMS_EXPECTED_UNIT: dict[str, int] = {
+    "FanSpeed": 12,
     "ElectricalPower": 7,
     "ThermalPower": 7,
     "COP": 0,

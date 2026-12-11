@@ -149,8 +149,9 @@ Read-only values from `editParams.informationParams` (not `regParams`).
 
 The slot numbers depend on the heat pump unit behind the controller (`informationParams` 186). With
 an H4.0.0 unit, electrical power is 211, thermal power 212, COP/SCOP 221/222 and flow 231. With an
-H2.0.0 unit they are 201, 202, 204/205 and 211, and there is no `PeriodicEnergyConsumption`. The
-integration picks the slot whose unit index matches (kW = 7, L/min = 30, energy counter = 11).
+H2.0.0 unit they are 201, 202, 204/205 and 211, and there is no `PeriodicEnergyConsumption`. The fan
+speed is 22 on both, but 35 on an H3.0.0 unit (reported in `informationParams` 156). The integration
+picks the slot whose unit index matches (kW = 7, fan speed = 12, L/min = 30, energy counter = 11).
 
 ### Electric and Induction Boilers
 
