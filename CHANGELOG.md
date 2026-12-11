@@ -3,6 +3,22 @@
 
 ## [Unreleased]
 
+## [v1.4.1] - 2026-12-11
+
+Bug fixes for ecoSOL controllers, ecoMAX360i H3.0.0 heat pump units and Home Assistant
+2026.12. Thanks to [@WIIW](https://github.com/WIIW) and [@BackuGL](https://github.com/BackuGL)
+for the reports.
+
+### Fixed
+
+- **`does not generate unique IDs` errors on ecoSOL controllers ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the *Econet24.com server*, *LAN*, *Wi-Fi*, *Fuel consumption calculator* and *ecoNET server HTTPS* binary sensors were created twice on ecoSOL controllers, so Home Assistant logged `ID <uid>-wifi already exists - ignoring` and similar errors at every start. They are now created once. Entity IDs and history do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
+- **Device info deprecation warnings on Home Assistant 2026.12 ([#292](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/292))**: since 2026.11 a device info is a dataclass, and 2026.12 warns when it is used like a dict (`Detected code that sets DeviceInfo['model_id'] ... which is deprecated as device infos are dataclasses`). Home Assistant 2027.12 stops accepting it. The integration now builds the device info in one step and registers the controller device from a plain dict, which works on every supported Home Assistant version. Devices and entities do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
+- **ecoMAX360i fan speed showing a temperature on H3.0.0 units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: on these heat pump units `informationParams` 22 is a temperature and the fan speed is 35, so **Fan speed** showed about 10 instead of about 850 rpm. The slot is now picked by its unit, as for electrical power since v1.4.0. H2.0.0 and H4.0.0 units are unchanged. Thanks to [@BackuGL](https://github.com/BackuGL) for the report.
+
+### Changed
+
+- **Controller binary sensors** are chosen per controller by one helper, like the controller sensors: ecoSOL controllers use the ecoSOL key set, all other controllers the default set. A binary sensor whose value is `null` is no longer created on any controller; before, this was only checked on ecoSOL.
+
 ## [v1.4.0] - 2026-12-11
 
 Home Assistant **2026.8.0** or newer is now required. Thanks to

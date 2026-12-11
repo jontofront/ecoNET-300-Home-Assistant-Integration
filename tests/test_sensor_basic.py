@@ -9,7 +9,12 @@ import pytest
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import UnitOfEnergy
 
-from custom_components.econet300.binary_sensor import create_ecoster_binary_sensors
+from custom_components.econet300.binary_sensor import (
+    _controller_binary_sensor_keys,
+    async_setup_entry as binary_sensor_async_setup_entry,
+    create_binary_sensors,
+    create_ecoster_binary_sensors,
+)
 from custom_components.econet300.common_functions import (
     ecoster_panel_exists,
     is_ecomax360i_controller,
@@ -18,8 +23,11 @@ from custom_components.econet300.common_functions import (
 )
 from custom_components.econet300.const import (
     COMPONENT_LAMBDA,
+    DEFAULT_BINARY_SENSORS,
     DEFAULT_SENSORS,
+    DOMAIN,
     ECOMAX360I_SENSORS,
+    ECOSOL_BINARY_SENSORS,
     ECOSOL_CONTROLLER_MAP_REFERENCE_KEY,
     ECOSOL_SENSORS,
     ECOSTER_BINARY_SENSOR_KEY_PREFIXES,
@@ -37,6 +45,8 @@ from custom_components.econet300.const import (
     SENSOR_MAP_KEY,
     SENSOR_MODE_MAPPING,
     SENSOR_STATUS_CO_MAPPING,
+    SERVICE_API,
+    SERVICE_COORDINATOR,
     STATE_CLASS_MAP,
     STATE_UNKNOWN,
 )
@@ -289,6 +299,19 @@ class TestSensorMappingLogic:
         assert keys == ECOMAX360I_SENSORS
         assert "tempCO" not in keys
         assert "TempCircuit3" in keys
+
+    @pytest.mark.parametrize("cid", ["ecoSOL", "ecoSOL 400", "ecoSOL500"])
+    def test_ecosol_models_use_ecosol_binary_sensors(self, cid: str) -> None:
+        """All ecoSOL controllers use ECOSOL_BINARY_SENSORS (issue #291)."""
+        assert _controller_binary_sensor_keys(cid) == ECOSOL_BINARY_SENSORS
+
+    @pytest.mark.parametrize("cid", ["ecoMAX860P3-V", "ecoMAX360i", None])
+    def test_other_controllers_use_default_binary_sensors(
+        self, cid: str | None
+    ) -> None:
+        """Non-ecoSOL controllers use DEFAULT_BINARY_SENSORS without ecoSTER keys."""
+        keys = _controller_binary_sensor_keys(cid)
+        assert keys == DEFAULT_BINARY_SENSORS - ECOSTER_BINARY_SENSORS
 
     # ruff: noqa: PLR6301
     def test_reference_mappings_exist_for_documentation(self):
@@ -625,6 +648,45 @@ class TestEcosterEntityCreation:
         assert {f"{prefix}{idx}" for prefix in prefixes for idx in indexes} == keys
 
 
+class TestBinarySensorSetup:
+    """Test the binary sensor platform setup on the controller fixtures."""
+
+    def test_ecosol500_controller_binary_sensors(self, load_fixture) -> None:
+        """Test ecoSOL 500 gets its connectivity binary sensors once."""
+        coordinator = TestEcosterEntityCreation._coordinator(load_fixture, "ecoSOL500")
+
+        entities = create_binary_sensors(coordinator, Mock())
+
+        assert sorted(e.entity_description.key for e in entities) == [
+            "ecosrvHttps",
+            "fuelConsumptionCalc",
+            "lan",
+            "mainSrv",
+            "wifi",
+        ]
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("fixture_name", ALL_FIXTURE_NAMES)
+    async def test_setup_creates_each_unique_id_once(
+        self, load_fixture, fixture_name
+    ) -> None:
+        """Test no binary sensor unique ID is created twice (issue #291)."""
+        coordinator = TestEcosterEntityCreation._coordinator(load_fixture, fixture_name)
+        api = Mock(uid="test-uid")
+        entry = Mock(entry_id="entry", options={})
+        hass = Mock()
+        hass.data = {
+            DOMAIN: {"entry": {SERVICE_COORDINATOR: coordinator, SERVICE_API: api}}
+        }
+        async_add_entities = Mock()
+
+        await binary_sensor_async_setup_entry(hass, entry, async_add_entities)
+
+        entities = async_add_entities.call_args.args[0]
+        unique_ids = [entity.unique_id for entity in entities]
+        assert len(unique_ids) == len(set(unique_ids))
+
+
 class TestAlarmCountSensor:
     """Test alarm history presentation attributes."""
 
@@ -923,7 +985,9 @@ class TestInformationParamsLayouts:
     """informationParams numbering differs between ecoMAX360i heat pump units.
 
     ``ecoMAX360-cf8`` has an H4.0.0 unit (informationParams 186), ``ecoMAX360i-h2`` an
-    H2.0.0 unit, where 211 is the flow rate and 201 the electrical power.
+    H2.0.0 unit, where 211 is the flow rate and 201 the electrical power. ``ecoMAX360i``
+    has an H3.0.0 unit (informationParams 156), where 22 is a temperature and 35 the
+    fan speed.
     """
 
     @staticmethod
@@ -967,6 +1031,7 @@ class TestInformationParamsLayouts:
         assert resolve_information_param_id("ElectricalEnergyHeating", info) == "192"
         assert resolve_information_param_id("HeatEnergyDHW", info) == "194"
         assert resolve_information_param_id("HeatEnergyHeating", info) == "195"
+        assert resolve_information_param_id("FanSpeed", info) == "22"
         # keys without an expected unit use the default map unchanged
         assert resolve_information_param_id("ActualDHWTemp", info) == "61"
 
@@ -996,6 +1061,18 @@ class TestInformationParamsLayouts:
             entities["ElectricalEnergyHeating"]._lookup_value()
             == (info["192"][1][0][0])
         )
+
+    def test_h3_unit_fan_speed_reads_slot_35(self) -> None:
+        """On H3, slot 22 is a temperature, so the fan speed comes from slot 35."""
+        coordinator = self._coordinator("ecoMAX360i")
+        info = coordinator.data["informationParams"]
+        assert info["156"][1][0][0] == "H3.0.0"
+        assert info["22"][1][0][1] == 1
+        entities = {
+            e.entity_description.key: e
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert entities["FanSpeed"]._lookup_value() == info["35"][1][0][0]
 
     def test_sensors_created_before_information_params_is_read(self) -> None:
         """Without informationParams yet, the default sensors are still created."""
