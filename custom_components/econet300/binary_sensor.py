@@ -247,8 +247,22 @@ def create_binary_entity_description(key: str) -> EconetBinarySensorEntityDescri
     return entity_description
 
 
+def _controller_binary_sensor_keys(controller_id: str | None) -> set[str]:
+    """Return binary sensor keys for the main controller.
+
+    ecoSOL controllers use ECOSOL_BINARY_SENSORS, all other controllers
+    DEFAULT_BINARY_SENSORS. ecoSTER keys are left out because they belong to
+    the ecoSTER panel devices.
+    """
+    if is_ecosol_controller(controller_id):
+        keys = ECOSOL_BINARY_SENSORS.copy()
+    else:
+        keys = BINARY_SENSOR_MAP_KEY["_default"].copy()
+    return keys - BINARY_SENSOR_MAP_KEY["ecoSter"]
+
+
 def create_binary_sensors(coordinator: EconetDataCoordinator, api: Econet300Api):
-    """Create binary sensors."""
+    """Create binary sensors of the main controller."""
     entities: list[EconetBinarySensor] = []
     if coordinator.data is None:
         _LOGGER.info("Coordinator data is None, no binary sensors will be created")
@@ -256,55 +270,29 @@ def create_binary_sensors(coordinator: EconetDataCoordinator, api: Econet300Api)
 
     data_regParams = coordinator.data.get("regParams") or {}
     data_sysParams = coordinator.data.get("sysParams") or {}
-
-    # Get controller ID to determine which binary sensors to create
-    controller_id = data_sysParams.get("controllerID", None)
-
-    # Always use default binary sensor mapping for all controllers
-    binary_sensor_keys = BINARY_SENSOR_MAP_KEY["_default"].copy()
-    if controller_id and controller_id in BINARY_SENSOR_MAP_KEY:
-        _LOGGER.info(
-            "ControllerID '%s' found in mapping, but using default binary sensor mapping",
-            controller_id,
-        )
-    else:
-        _LOGGER.info(
-            "ControllerID '%s' not found in mapping, using default binary sensor mapping",
-            controller_id or "None",
-        )
-
-    # Always filter out ecoSTER binary sensors from controller binary sensors since they are created as separate devices
-    ecoSTER_binary_sensors = BINARY_SENSOR_MAP_KEY.get("ecoSter", set())
-    binary_sensor_keys = binary_sensor_keys - ecoSTER_binary_sensors
-
-    _LOGGER.info(
-        "Using binary sensor keys for controllerID '%s': %s",
-        controller_id or "None (default)",
+    controller_id = data_sysParams.get("controllerID")
+    binary_sensor_keys = _controller_binary_sensor_keys(controller_id)
+    _LOGGER.debug(
+        "Binary sensor keys for controllerID '%s': %s",
+        controller_id,
         binary_sensor_keys,
     )
 
     for data_key in binary_sensor_keys:
-        _LOGGER.debug(
-            "Processing binary sensor data_key: %s from regParams & sysParams", data_key
+        value = data_regParams.get(data_key)
+        if value is None:
+            value = data_sysParams.get(data_key)
+        if value is None:
+            _LOGGER.debug("Binary sensor %s has no data, skipping", data_key)
+            continue
+        entities.append(
+            EconetBinarySensor(
+                create_binary_entity_description(data_key), coordinator, api
+            )
         )
-        if data_key in data_regParams:
-            entity = EconetBinarySensor(
-                create_binary_entity_description(data_key), coordinator, api
-            )
-            entities.append(entity)
-            _LOGGER.debug("Created and appended entity from regParams: %s", entity)
-        elif data_key in data_sysParams:
-            entity = EconetBinarySensor(
-                create_binary_entity_description(data_key), coordinator, api
-            )
-            entities.append(entity)
-            _LOGGER.debug("Created and appended entity from sysParams: %s", entity)
-        else:
-            _LOGGER.debug(
-                "key: %s is not mapped in regParams, binary sensor entity will not be added",
-                data_key,
-            )
-    _LOGGER.info("Total entities created: %d", len(entities))
+        _LOGGER.debug("Created binary sensor: %s", data_key)
+
+    _LOGGER.info("Created %d controller binary sensors", len(entities))
     return entities
 
 
