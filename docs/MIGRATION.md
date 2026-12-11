@@ -8,6 +8,7 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 
 | From Version | To Version    | Migration Required | Notes                                      |
 | ------------ | ------------- | ------------------ | ------------------------------------------ |
+| v1.3.10      | next release  | HA 2026.8 or newer | Minimum Home Assistant raised (#296)       |
 | v1.3.9       | v1.3.10       | No                 | Legacy setpoints (#285), names (#287)     |
 | v1.3.8       | v1.3.9        | No                 | Signal strength statistics again (#275)    |
 | v1.3.7       | v1.3.8        | No                 | ecoMAX360i DHW entities are back (#279)    |
@@ -24,6 +25,15 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 | v0.3.3       | v1.x       | Recommended        | Re-add integration for full features      |
 
 ---
+
+## Upgrading from v1.3.10 — Home Assistant 2026.8 or newer
+
+The next release needs Home Assistant **2026.8.0** or newer
+([#296](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/296)).
+
+- On Home Assistant 2026.8 or newer, nothing changes. Update as usual.
+- On older Home Assistant, HACS and the Marketplace do not offer the update.
+  v1.3.10 keeps working. Update Home Assistant first, then the integration.
 
 ## Upgrading from v1.3.9
 

@@ -1,4 +1,4 @@
-homeassistant>=2025.6.0
+homeassistant>=2026.8.0
 ruff==0.14.10
 codespell==2.3.0
 autotyping>=24.3.0

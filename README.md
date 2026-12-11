@@ -88,7 +88,7 @@ The integration supports **7 languages** with comprehensive translations:
 
 ## 🚀 Installation
 
-Requires Home Assistant **2025.6.0** or newer.
+Requires Home Assistant **2026.8.0** or newer.
 
 ### Marketplace or HACS
 

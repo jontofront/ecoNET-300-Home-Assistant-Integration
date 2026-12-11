@@ -121,7 +121,7 @@ Home Assistant enforces strict **PEP 8** (Python style) and **PEP 257** (Docstri
 
 ## Core Standards
 
-- Use Python 3.13 features and syntax — Home Assistant Core 2025.2+ requires Python `>=3.13.2` (2025.6 confirmed). Source of truth is HA core `requires-python`; keep `pyproject.toml` (`>=3.13.2`) and `hacs.json` (`homeassistant`) in sync with the oldest HA version in CI
+- Use Python 3.14 features and syntax — our minimum Home Assistant is 2026.8.0, and Home Assistant Core 2026.3+ requires Python `>=3.14.2`. Source of truth is HA core `requires-python`; keep `requirements.txt`, `requirements_test.txt`, `pyproject.toml`, `hacs.json` (`homeassistant`) and the oldest HA version in `ci.yml` in sync
 - Follow PEP 8 style guidelines
 - Use type hints for all function parameters and return values
 - Prefer f-strings over `%` or `str.format()` for string formatting
