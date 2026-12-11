@@ -1,5 +1,6 @@
 """Basic tests for ecoNET300 sensors."""
 
+import copy
 import json
 from pathlib import Path
 from unittest.mock import Mock
@@ -13,6 +14,7 @@ from custom_components.econet300.common_functions import (
     ecoster_panel_exists,
     is_ecomax360i_controller,
     is_ecosol_controller,
+    resolve_information_param_id,
 )
 from custom_components.econet300.const import (
     COMPONENT_LAMBDA,
@@ -915,3 +917,108 @@ class TestLookupValueEditParams:
         entity = self._build_entity("SCOP", coord_data)
         val = entity._lookup_value()
         assert val == 4.67
+
+
+class TestInformationParamsLayouts:
+    """informationParams numbering differs between ecoMAX360i heat pump units.
+
+    ``ecoMAX360-cf8`` has an H4.0.0 unit (informationParams 186), ``ecoMAX360i-h2`` an
+    H2.0.0 unit, where 211 is the flow rate and 201 the electrical power.
+    """
+
+    @staticmethod
+    def _load(fixture: str, name: str) -> dict:
+        path = Path(__file__).parent / "fixtures" / fixture / f"{name}.json"
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def _coordinator(self, fixture: str, with_information_params: bool = True) -> Mock:
+        reg_raw = self._load(fixture, "regParams")
+        coordinator = Mock()
+        coordinator.data = {
+            "regParams": reg_raw.get("curr") or reg_raw,
+            "sysParams": self._load(fixture, "sysParams"),
+        }
+        if with_information_params:
+            coordinator.data["informationParams"] = self._load(fixture, "editParams")[
+                "informationParams"
+            ]
+        return coordinator
+
+    def test_h4_unit_keeps_default_ids(self) -> None:
+        """Every sensor in the default map resolves to its default slot on H4."""
+        info = self._load("ecoMAX360-cf8", "editParams")["informationParams"]
+        for key, param_id in INFORMATION_PARAMS_SENSOR_MAP.items():
+            assert resolve_information_param_id(key, info) == param_id, key
+        assert resolve_information_param_id("ElectricalEnergyHeating", info) is None
+
+    def test_h2_unit_skips_slots_with_another_unit(self) -> None:
+        """On H2 the default slots hold other values and are skipped."""
+        info = self._load("ecoMAX360i-h2", "editParams")["informationParams"]
+        # 211 is L/min, 221/222 are enumerated on/off values, 204 is the COP (no unit)
+        assert info["211"][1][0][1] == 30
+        assert info["222"][1][0][2] == 1
+        assert resolve_information_param_id("ElectricalPower", info) == "201"
+        assert resolve_information_param_id("ThermalPower", info) == "202"
+        assert resolve_information_param_id("FlowRate", info) == "211"
+        assert resolve_information_param_id("COP", info) == "204"
+        assert resolve_information_param_id("SCOP", info) == "205"
+        assert resolve_information_param_id("PeriodicEnergyConsumption", info) is None
+        assert resolve_information_param_id("ElectricalEnergyDHW", info) == "191"
+        assert resolve_information_param_id("ElectricalEnergyHeating", info) == "192"
+        assert resolve_information_param_id("HeatEnergyDHW", info) == "194"
+        assert resolve_information_param_id("HeatEnergyHeating", info) == "195"
+        # keys without an expected unit use the default map unchanged
+        assert resolve_information_param_id("ActualDHWTemp", info) == "61"
+
+    def test_h4_unit_sensor_entities(self) -> None:
+        """H4 gets the default informationParams sensors and no H2 counters."""
+        keys = {
+            e.entity_description.key
+            for e in create_controller_sensors(
+                self._coordinator("ecoMAX360-cf8"), Mock()
+            )
+        }
+        assert set(INFORMATION_PARAMS_SENSOR_MAP) <= keys
+        assert "ElectricalEnergyHeating" not in keys
+
+    def test_h2_unit_sensor_entities(self) -> None:
+        """H2 entities read the resolved slots; no sensor for a missing counter."""
+        coordinator = self._coordinator("ecoMAX360i-h2")
+        info = coordinator.data["informationParams"]
+        entities = {
+            e.entity_description.key: e
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert "PeriodicEnergyConsumption" not in entities
+        assert entities["ElectricalPower"]._lookup_value() == info["201"][1][0][0]
+        assert entities["FlowRate"]._lookup_value() == info["211"][1][0][0]
+        assert (
+            entities["ElectricalEnergyHeating"]._lookup_value()
+            == (info["192"][1][0][0])
+        )
+
+    def test_sensors_created_before_information_params_is_read(self) -> None:
+        """Without informationParams yet, the default sensors are still created."""
+        coordinator = self._coordinator("ecoMAX360i-h2", with_information_params=False)
+        keys = {
+            e.entity_description.key
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert set(INFORMATION_PARAMS_SENSOR_MAP) <= keys
+        assert "ElectricalEnergyHeating" not in keys
+
+    def test_missing_value_keeps_slot(self) -> None:
+        """A slot that briefly reports "---" still resolves, so its sensor is created."""
+        info = copy.deepcopy(
+            self._load("ecoMAX360-cf8", "editParams")["informationParams"]
+        )
+        info["211"][1][0][0] = "---"
+        assert resolve_information_param_id("ElectricalPower", info) == "211"
+
+    def test_enumerated_value_is_skipped(self) -> None:
+        """An enumerated value with the right unit index is not used."""
+        info = copy.deepcopy(
+            self._load("ecoMAX360i-h2", "editParams")["informationParams"]
+        )
+        info["204"][1][0][2] = 1
+        assert resolve_information_param_id("COP", info) is None

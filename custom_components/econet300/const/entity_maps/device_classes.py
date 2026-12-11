@@ -142,6 +142,10 @@ ENTITY_SENSOR_DEVICE_CLASS_MAP: dict[str, _SensorDeviceClass | None] = {
     "SCOP": _SensorDeviceClass.POWER_FACTOR,
     "FlowRate": None,
     "PeriodicEnergyConsumption": _SensorDeviceClass.ENERGY,
+    "ElectricalEnergyDHW": _SensorDeviceClass.ENERGY,
+    "ElectricalEnergyHeating": _SensorDeviceClass.ENERGY,
+    "HeatEnergyDHW": _SensorDeviceClass.ENERGY,
+    "HeatEnergyHeating": _SensorDeviceClass.ENERGY,
     "AXENREGISTER64": None,
     "AXENREGISTER65": None,
     # Electric / induction boiler energy counters (regParams)
