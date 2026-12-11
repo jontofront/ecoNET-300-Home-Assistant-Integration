@@ -8,6 +8,7 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 
 | From Version | To Version    | Migration Required | Notes                                      |
 | ------------ | ------------- | ------------------ | ------------------------------------------ |
+| v1.4.0       | v1.4.1        | No                 | ecoSOL IDs (#291), DeviceInfo (#292)       |
 | v1.3.10      | v1.4.0        | HA 2026.8 or newer | Minimum HA (#296), ecoMAX360i H2 (#294)    |
 | v1.3.9       | v1.3.10       | No                 | Legacy setpoints (#285), names (#287)     |
 | v1.3.8       | v1.3.9        | No                 | Signal strength statistics again (#275)    |
@@ -25,6 +26,17 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 | v0.3.3       | v1.x       | Recommended        | Re-add integration for full features      |
 
 ---
+
+## Upgrading from v1.4.0
+
+No reinstall or config migration is required. Restart Home Assistant after the update.
+
+- **ecoSOL controllers** no longer log `does not generate unique IDs` errors
+  ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291)).
+  Entity IDs and history do not change.
+- **Home Assistant 2026.12** no longer logs device info deprecation warnings
+  for this integration
+  ([#292](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/292)).
 
 ## Upgrading from v1.3.10 — Home Assistant 2026.8 or newer
 
