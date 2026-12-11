@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Minimum Home Assistant version in HACS**: `hacs.json` now states Home Assistant **2025.6.0**, the version the integration already requires and tests in CI. HACS no longer offers the integration on older Home Assistant. The development settings in `pyproject.toml` now target Python 3.13, which Home Assistant 2025.6 requires.
+
 ## [v1.3.10] - 2026-12-01
 
 Feature release. Thanks to [@m-przybylski](https://github.com/m-przybylski)
