@@ -8,7 +8,10 @@ import pytest
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import UnitOfEnergy
 
-from custom_components.econet300.binary_sensor import create_ecoster_binary_sensors
+from custom_components.econet300.binary_sensor import (
+    _controller_binary_sensor_keys,
+    create_ecoster_binary_sensors,
+)
 from custom_components.econet300.common_functions import (
     ecoster_panel_exists,
     is_ecomax360i_controller,
@@ -16,8 +19,10 @@ from custom_components.econet300.common_functions import (
 )
 from custom_components.econet300.const import (
     COMPONENT_LAMBDA,
+    DEFAULT_BINARY_SENSORS,
     DEFAULT_SENSORS,
     ECOMAX360I_SENSORS,
+    ECOSOL_BINARY_SENSORS,
     ECOSOL_CONTROLLER_MAP_REFERENCE_KEY,
     ECOSOL_SENSORS,
     ECOSTER_BINARY_SENSOR_KEY_PREFIXES,
@@ -287,6 +292,19 @@ class TestSensorMappingLogic:
         assert keys == ECOMAX360I_SENSORS
         assert "tempCO" not in keys
         assert "TempCircuit3" in keys
+
+    @pytest.mark.parametrize("cid", ["ecoSOL", "ecoSOL 400", "ecoSOL500"])
+    def test_ecosol_models_use_ecosol_binary_sensors(self, cid: str) -> None:
+        """All ecoSOL controllers use ECOSOL_BINARY_SENSORS (issue #291)."""
+        assert _controller_binary_sensor_keys(cid) == ECOSOL_BINARY_SENSORS
+
+    @pytest.mark.parametrize("cid", ["ecoMAX860P3-V", "ecoMAX360i", None])
+    def test_other_controllers_use_default_binary_sensors(
+        self, cid: str | None
+    ) -> None:
+        """Non-ecoSOL controllers use DEFAULT_BINARY_SENSORS without ecoSTER keys."""
+        keys = _controller_binary_sensor_keys(cid)
+        assert keys == DEFAULT_BINARY_SENSORS - ECOSTER_BINARY_SENSORS
 
     # ruff: noqa: PLR6301
     def test_reference_mappings_exist_for_documentation(self):
