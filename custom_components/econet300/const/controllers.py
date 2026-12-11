@@ -373,10 +373,11 @@ ECOSOL_BINARY_SENSORS = {
     "ecosrvHttps",
 }
 
-# Main binary sensor mapping by controller type
-# All controllers use DEFAULT_BINARY_SENSORS (specific mappings are for reference only)
+# Main binary sensor mapping by controller type.
+# binary_sensor._controller_binary_sensor_keys() picks the ecoSOL set for
+# is_ecosol_controller() and the default set for all other controllers.
 BINARY_SENSOR_MAP_KEY = {
-    "_default": DEFAULT_BINARY_SENSORS,  # Always used for all controllers
-    ECOSOL_CONTROLLER_MAP_REFERENCE_KEY: ECOSOL_BINARY_SENSORS,  # Reference — runtime uses is_ecosol_controller()
-    "ecoSter": ECOSTER_BINARY_SENSORS,  # Reference only - not used
+    "_default": DEFAULT_BINARY_SENSORS,  # All controllers except ecoSOL
+    ECOSOL_CONTROLLER_MAP_REFERENCE_KEY: ECOSOL_BINARY_SENSORS,  # ecoSOL [n] models
+    "ecoSter": ECOSTER_BINARY_SENSORS,  # Left out; created on ecoSTER devices
 }
