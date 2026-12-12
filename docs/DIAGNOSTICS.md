@@ -55,6 +55,9 @@ Diagnostics functionality allows you to download detailed information about your
   - Raw data from `regParams` endpoint
   - Raw data from `regParamsData` endpoint
   - Raw data from `paramEditData` endpoint
+  - The full `regParams` response under `extended_endpoints.raw_probes.reg_params_full`. The
+    integration reads only its `curr` part; `tilesParams`, `schemaParams` and `currUnits` are
+    included for heat pumps that report values only there.
 
 - **System Status**
   - Connection status
