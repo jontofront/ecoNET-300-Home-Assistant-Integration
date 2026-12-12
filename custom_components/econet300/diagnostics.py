@@ -143,14 +143,17 @@ async def async_collect_extended_endpoint_snapshots(
     return out
 
 
-# Endpoints the integration does not use, but whose response shape (or error
-# payload) is useful for triage. Keep this list short and readable.
+# Endpoints (or parts of them) the integration does not use, but whose response
+# shape (or error payload) is useful for triage. Keep this list short and readable.
 RAW_PROBE_ENDPOINTS: tuple[tuple[str, str, bool], ...] = (
     # (probe_key, endpoint_path, with_uid)
     ("rm_device_list", "rmDeviceList", False),
     ("rm_current_data_object", "rmCurrentDataObject", False),
     ("legacy_sys", "sys", False),
     ("rm_params_data_no_uid", "rmParamsData", False),
+    # The integration keeps only "curr"; tilesParams and schemaParams have values
+    # that are not in "curr" on some heat pumps (#286).
+    ("reg_params_full", "regParams", False),
 )
 
 

@@ -351,6 +351,7 @@ class TestRawEndpointProbes:
         assert spec["rm_device_list"] == ("rmDeviceList", False)
         assert spec["rm_current_data_object"] == ("rmCurrentDataObject", False)
         assert spec["legacy_sys"] == ("sys", False)
+        assert spec["reg_params_full"] == ("regParams", False)
 
     @pytest.mark.asyncio
     async def test_probes_capture_status_and_body(self):
@@ -397,6 +398,7 @@ class TestRawEndpointProbes:
                 Exception("boom"),
                 {"status": 404, "body": None, "error": None},
                 {"status": None, "body": None, "error": "TimeoutError()"},
+                {"status": 200, "body": {"curr": {}}, "error": None},
             ]
         )
 
