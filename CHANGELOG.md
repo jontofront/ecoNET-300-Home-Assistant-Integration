@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Custom entities disappearing after adding another one**: saving **Custom Entities** replaces the entities of the chosen endpoint with the ticked ones, but a parameter without a value at that moment was not in the list. Adding an entity while the controller did not report an earlier one removed the earlier one without a warning. Configured entities now always stay in the list and ticked; untick them to remove them.
+
 ## [v1.4.1] - 2026-12-11
 
 Bug fixes for ecoSOL controllers, ecoMAX360i H3.0.0 heat pump units and Home Assistant
