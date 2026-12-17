@@ -525,6 +525,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                         params_edits = {}
 
                 reg_params = await self._fetch_reg_params()
+                reg_params_received_at = time.time()
 
                 reg_params_data = await self._api.fetch_reg_params_data()
                 if not isinstance(reg_params_data, dict):
@@ -621,7 +622,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                     }
 
                 self._first_update_done = True
-                self._last_success_ts = now
+                self._last_success_ts = reg_params_received_at
                 self._last_error = ""
                 self._on_successful_update()
 

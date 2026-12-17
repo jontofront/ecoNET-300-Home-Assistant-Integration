@@ -16,6 +16,7 @@ from typing import Any, NamedTuple, cast
 from unittest.mock import AsyncMock, MagicMock, PropertyMock, patch
 import warnings
 
+from aiohttp import ClientError
 import pytest
 
 from custom_components.econet300.binary_sensor import EconetOnlineBinarySensor
@@ -220,6 +221,50 @@ def _update_ready_coordinator(
     coord._last_failure_ts = 0.0
     coord._last_error = ""
     return coord, api
+
+
+@pytest.mark.asyncio
+async def test_data_age_measures_from_reg_params_response():
+    """Use receipt of the retained live payload as the age reference."""
+    coord, api = _update_ready_coordinator()
+    now = 100.0
+
+    async def fetch_live_data():
+        nonlocal now
+        now = 103.0
+        return {"tempCO": 50}
+
+    async def fetch_extra_data():
+        nonlocal now
+        now = 107.0
+        return {}
+
+    api.fetch_reg_params.side_effect = fetch_live_data
+    api.fetch_reg_params_data.side_effect = fetch_extra_data
+    with patch("custom_components.econet300.common.time") as clock:
+        clock.time.side_effect = lambda: now
+        result = await coord._async_update_data()
+
+    assert result["_health"]["last_success_ts"] == 103.0
+    assert result["_health"]["stale_seconds"] == 4
+
+
+@pytest.mark.asyncio
+async def test_failed_poll_keeps_receipt_time_of_retained_payload():
+    """Keep the age reference when a later request discards a new live response."""
+    coord, api = _update_ready_coordinator(last_data={"regParams": {"tempCO": 50}})
+    coord._last_success_ts = 100.0
+    api.fetch_reg_params.return_value = {"tempCO": 55}
+    api.fetch_reg_params_data.side_effect = ClientError("Extra data unavailable")
+
+    with patch("custom_components.econet300.common.time") as clock:
+        clock.time.return_value = 110.0
+        result = await coord._async_update_data()
+
+    assert result["regParams"] == {"tempCO": 50}
+    assert not result["_health"]["online"]
+    assert result["_health"]["last_success_ts"] == 100.0
+    assert result["_health"]["stale_seconds"] == 10
 
 
 class TestEditParamsPollingGate:
