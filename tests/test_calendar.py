@@ -9,10 +9,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from custom_components.econet300 import _find_ecomax_schedules
 from custom_components.econet300.calendar import (
     EconetScheduleCalendar,
     create_schedule_calendars,
 )
+from custom_components.econet300.const import DOMAIN, SERVICE_COORDINATOR
 
 
 def _discover_schedule_fixtures() -> list[str]:
@@ -119,6 +121,33 @@ class TestCreateScheduleCalendars:
         coordinator = _make_coordinator({"schedules": {}})
         entities = create_schedule_calendars(coordinator, api)
         assert entities == []
+
+    @pytest.mark.parametrize("model", ["ecoSOL", "ecoSOL301", "ecoSOL500"])
+    def test_ecosol_hourly_schedules_are_skipped(self, api, model):
+        """EcoSOL schedules are not ecoMAX bitmasks, so no calendar is created (#307)."""
+        sys_params = _load_sys_params(model)
+        assert "TCWUmin" in sys_params["schedules"]
+
+        assert create_schedule_calendars(_make_coordinator(sys_params), api) == []
+
+    def test_get_schedule_action_skips_ecosol_entry(self):
+        """get_schedule uses the first entry with ecoMAX schedules (#307)."""
+        ecomax_params = _load_sys_params("ecoMAX810P-L")
+        hass = MagicMock()
+        hass.data = {
+            DOMAIN: {
+                "ecosol": {
+                    SERVICE_COORDINATOR: _make_coordinator(
+                        _load_sys_params("ecoSOL500")
+                    )
+                },
+                "ecomax": {SERVICE_COORDINATOR: _make_coordinator(ecomax_params)},
+            }
+        }
+
+        schedules = _find_ecomax_schedules(hass)
+
+        assert schedules == ecomax_params["schedules"]["ecomaxSchedules"]
 
 
 class TestEconetScheduleCalendar:

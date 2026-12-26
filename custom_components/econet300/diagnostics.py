@@ -12,8 +12,9 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.loader import async_get_integration
 
-from .api import Econet300Api
+from .api import AuthError, Econet300Api, make_api
 from .const import DOMAIN, SENSITIVE_PARAM_KEYS, SERVICE_API, SERVICE_COORDINATOR
+from .mem_cache import MemCache
 
 # Data to redact from diagnostics. Shares a single source of truth with the
 # sensor-creation filter so sensitive keys can never leak via either path.
@@ -192,6 +193,45 @@ async def async_collect_raw_endpoint_probes(
     }
 
 
+async def _collect_api_endpoint_data(api: Econet300Api) -> dict[str, Any]:
+    """Return the raw endpoint responses, or an error entry if a fetch fails."""
+    try:
+        return {
+            "sys_params": await api.fetch_sys_params(),
+            "reg_params": await api.fetch_reg_params(),
+            "reg_params_data": await api.fetch_reg_params_data(),
+            "param_edit_data": await api.fetch_param_edit_data(),
+            "extended_endpoints": await async_collect_extended_endpoint_snapshots(api),
+        }
+    except (
+        AttributeError,
+        TypeError,
+        ValueError,
+        KeyError,
+        AuthError,
+        ConnectionError,
+        TimeoutError,
+    ) as e:
+        # repr, because AuthError has no message.
+        return {"error": f"Failed to fetch API endpoint data: {e!r}"}
+
+
+async def _collect_unloaded_entry_data(
+    hass: HomeAssistant, entry: ConfigEntry
+) -> dict[str, Any]:
+    """Return the endpoint data of an entry that failed to load.
+
+    Setup also fails when the module answers but has no regParams data. That is
+    when the raw responses are needed most, so ask the module directly.
+    """
+    try:
+        api = await make_api(hass, MemCache(), dict(entry.data))
+    except Exception as e:  # noqa: BLE001 — diagnostics must isolate failures
+        # Only the type: client error messages can contain the module address.
+        return {"error": f"Integration not loaded, no API access: {type(e).__name__}"}
+    return await _collect_api_endpoint_data(api)
+
+
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
@@ -248,29 +288,11 @@ async def async_get_config_entry_diagnostics(
                     api_info = {"error": f"Failed to get API info: {e!s}"}
 
                 # Raw coordinator-style endpoints + extended RM/editParams (fixture parity)
-                try:
-                    api_endpoint_data = {
-                        "sys_params": await api.fetch_sys_params(),
-                        "reg_params": await api.fetch_reg_params(),
-                        "reg_params_data": await api.fetch_reg_params_data(),
-                        "param_edit_data": await api.fetch_param_edit_data(),
-                        "extended_endpoints": await async_collect_extended_endpoint_snapshots(
-                            api
-                        ),
-                    }
-                except (
-                    AttributeError,
-                    TypeError,
-                    ValueError,
-                    KeyError,
-                    ConnectionError,
-                    TimeoutError,
-                ) as e:
-                    api_endpoint_data = {
-                        "error": f"Failed to fetch API endpoint data: {e!s}"
-                    }
+                api_endpoint_data = await _collect_api_endpoint_data(api)
             else:
                 api_endpoint_data = {"error": "API not available"}
+        else:
+            api_endpoint_data = await _collect_unloaded_entry_data(hass, entry)
 
         # Get connection status
         try:
@@ -435,27 +457,7 @@ async def async_get_device_diagnostics(
                 api = integration_data.get(SERVICE_API)
 
                 if api:
-                    try:
-                        api_endpoint_data = {
-                            "sys_params": await api.fetch_sys_params(),
-                            "reg_params": await api.fetch_reg_params(),
-                            "reg_params_data": await api.fetch_reg_params_data(),
-                            "param_edit_data": await api.fetch_param_edit_data(),
-                            "extended_endpoints": await async_collect_extended_endpoint_snapshots(
-                                api
-                            ),
-                        }
-                    except (
-                        AttributeError,
-                        TypeError,
-                        ValueError,
-                        KeyError,
-                        ConnectionError,
-                        TimeoutError,
-                    ) as e:
-                        api_endpoint_data = {
-                            "error": f"Failed to fetch API endpoint data: {e!s}"
-                        }
+                    api_endpoint_data = await _collect_api_endpoint_data(api)
         except (AttributeError, TypeError, ValueError, KeyError) as e:
             api_endpoint_data = {"error": f"Failed to get API endpoint data: {e!s}"}
 

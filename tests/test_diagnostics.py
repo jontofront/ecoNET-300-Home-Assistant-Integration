@@ -5,16 +5,18 @@ Tests data redaction, diagnostic functions availability, and edge cases.
 
 import logging
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 from custom_components.econet300.api import (
+    AuthError,
     Econet300Api,
     EconetClient,
     _basic_auth_header,
     _sanitize_url_for_logging,
 )
+from custom_components.econet300.config_flow import EconetOptionsFlowHandler
 from custom_components.econet300.diagnostics import (
     RAW_PROBE_ENDPOINTS,
     TO_REDACT,
@@ -585,6 +587,75 @@ class TestDiagnosticFunctions:
     def test_async_get_device_diagnostics_callable(self):
         """Test async_get_device_diagnostics is callable."""
         assert callable(async_get_device_diagnostics)
+
+
+class TestUnloadedEntryDiagnostics:
+    """Diagnostics of an entry whose setup failed (#304)."""
+
+    @staticmethod
+    async def _diagnostics(make_api: AsyncMock) -> dict[str, Any]:
+        """Return the diagnostics of an entry that is not in hass.data."""
+        hass = MagicMock()
+        hass.data = {}
+        entry = MagicMock()
+        entry.entry_id = "not-loaded"
+        entry.data = {"host": "192.168.1.5", "username": "user", "password": "secret"}
+        integration = MagicMock(version="1.5.0")
+        module = "custom_components.econet300.diagnostics"
+        with (
+            patch(f"{module}.make_api", make_api),
+            patch(
+                f"{module}.async_get_integration",
+                AsyncMock(return_value=integration),
+            ),
+        ):
+            return await async_get_config_entry_diagnostics(hass, entry)
+
+    @pytest.mark.asyncio
+    async def test_reads_endpoints_when_module_answers(self):
+        """The raw responses are included although regParams has no data."""
+        api = AsyncMock()
+        api.fetch_sys_params.return_value = {"controllerID": "ecoMAX360i"}
+        api.fetch_reg_params.return_value = None
+
+        result = await self._diagnostics(AsyncMock(return_value=api))
+
+        endpoint_data = result["api_endpoint_data"]
+        assert endpoint_data["sys_params"] == {"controllerID": "ecoMAX360i"}
+        assert endpoint_data["reg_params"] is None
+        assert "raw_probes" in endpoint_data["extended_endpoints"]
+
+    @pytest.mark.asyncio
+    async def test_reports_error_when_module_is_offline(self):
+        """The file is still created, without the address from the error message."""
+        offline = AsyncMock(side_effect=ConnectionError("no route to 192.168.1.5"))
+
+        result = await self._diagnostics(offline)
+
+        assert "ConnectionError" in result["api_endpoint_data"]["error"]
+        assert "192.168.1.5" not in str(result)
+
+    @pytest.mark.asyncio
+    async def test_reports_error_when_an_endpoint_needs_login(self):
+        """A 401 from one endpoint does not break the download."""
+        api = AsyncMock()
+        api.fetch_reg_params.side_effect = AuthError
+
+        result = await self._diagnostics(AsyncMock(return_value=api))
+
+        assert "AuthError" in result["api_endpoint_data"]["error"]
+
+    @pytest.mark.asyncio
+    async def test_configure_report_explains_missing_api(self):
+        """The report from the Configure menu gives a message, not a KeyError."""
+        flow = EconetOptionsFlowHandler()
+        flow.hass = MagicMock()
+        flow.hass.data = {}
+        flow.handler = "not-loaded"
+
+        _, summary = await flow._build_diagnostics_report()
+
+        assert "not initialized" in summary
 
 
 class TestMockDiagnosticIntegration:

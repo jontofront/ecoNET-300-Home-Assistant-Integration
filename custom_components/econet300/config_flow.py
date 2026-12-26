@@ -679,7 +679,10 @@ class EconetOptionsFlowHandler(OptionsFlow):
 
     async def _build_diagnostics_report(self) -> tuple[dict[str, Any], str]:
         """Collect a redacted diagnostics report + a human-readable summary."""
-        api = self.hass.data[DOMAIN][self.config_entry.entry_id].get(SERVICE_API)
+        # An entry that failed to load has no data here.
+        loaded_entries = self.hass.data.get(DOMAIN, {})
+        entry_data = loaded_entries.get(self.config_entry.entry_id, {})
+        api = entry_data.get(SERVICE_API)
         if api is None:
             return (
                 {"error": "API not initialized for this entry"},

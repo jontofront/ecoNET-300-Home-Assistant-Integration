@@ -143,6 +143,8 @@ The response contains the full slot-by-slot schedule with `start`, `end`, and
 
 - Make sure you are running **v1.3.0** or newer (check in Settings > Devices > ecoNET300)
 - Your controller must have schedules configured — not all controllers support schedules
+- Only ecoMAX schedules are supported. ecoSOL controllers store schedules in a different
+  format, so they get no schedule calendars
 - Restart Home Assistant after updating the integration
 
 ### The card is empty

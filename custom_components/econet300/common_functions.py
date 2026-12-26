@@ -1182,6 +1182,22 @@ def schedule_component(friendly_name: str) -> str | None:
     return None
 
 
+def get_ecomax_schedules(sys_params: dict[str, Any] | None) -> dict[str, list]:
+    """Return the ecoMAX weekly schedules from sysParams, keyed by API key.
+
+    ecoSOL (gm3) controllers report named schedules with 24 hourly values for
+    working_days, saturday and sunday. Those are dicts, cannot be decoded as
+    ecoMAX bitmasks and are left out.
+    """
+    raw_schedules = (sys_params or {}).get("schedules") or {}
+    schedules = raw_schedules.get("ecomaxSchedules", raw_schedules) or {}
+    return {
+        str(api_key): schedule
+        for api_key, schedule in schedules.items()
+        if isinstance(schedule, list)
+    }
+
+
 def iter_device_schedules(
     coordinator_data: dict[str, Any] | None,
 ) -> Generator[tuple[str, str, str | None], None, None]:
@@ -1200,15 +1216,7 @@ def iter_device_schedules(
     if not coordinator_data:
         return
 
-    sys_params = coordinator_data.get("sysParams") or {}
-    raw_schedules = sys_params.get("schedules") or {}
-    schedules = raw_schedules.get("ecomaxSchedules", raw_schedules)
-
-    if not schedules:
-        return
-
-    for api_key in schedules:
-        key = str(api_key)
+    for key in get_ecomax_schedules(coordinator_data.get("sysParams")):
         friendly_name = SCHEDULE_TYPE_REVERSE_MAP.get(key, key)
         component = schedule_component(friendly_name)
 

@@ -206,6 +206,31 @@ class TestDynamicNumberEntities:
         assert len(entities) >= 25  # At least 25 number entities should be created
 
     @pytest.mark.asyncio
+    async def test_mixer_setpoint_id_does_not_hide_other_parameter(
+        self, hass, mock_config_entry, mock_api, mock_coordinator, mock_merged_data
+    ):
+        """data_id 1287 is mixerSetTemp1 in NUMBER_MAP but a feeder setting here (#308)."""
+        feeder_param = mock_merged_data["parameters"]["7"]
+        assert feeder_param["data_id"] == "1287"
+        hass.data = {
+            "econet300": {
+                mock_config_entry.entry_id: {
+                    "api": mock_api,
+                    "coordinator": mock_coordinator,
+                }
+            }
+        }
+        mock_add_entities = MagicMock(spec=AddEntitiesCallback)
+
+        await async_setup_entry(hass, mock_config_entry, mock_add_entities)
+
+        param_ids = {
+            entity.entity_description.key: entity.entity_description.param_id
+            for entity in mock_add_entities.call_args[0][0]
+        }
+        assert param_ids.get(feeder_param["key"]) == "7"
+
+    @pytest.mark.asyncio
     async def test_fallback_to_legacy_method(self, hass, mock_config_entry):
         """Test fallback to legacy method when merged data is unavailable."""
 
