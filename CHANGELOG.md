@@ -3,6 +3,14 @@
 
 ## [Unreleased]
 
+## [v1.5.1] - 2026-12-26
+
+Electrical power for ecoMAX360i H3.0.0 heat pump units, number entities that were missing on
+pellet boilers, and fixes for ecoSOL calendars and the diagnostics download. Thanks to
+[@BackuGL](https://github.com/BackuGL), [@plaaski](https://github.com/plaaski),
+[@kleszczeDerma](https://github.com/kleszczeDerma) and
+[@The-Darjeeling](https://github.com/The-Darjeeling) for the reports.
+
 ### Added
 
 - **Electrical power on ecoMAX360i with an H3.0.0 heat pump unit ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: these units report the electrical power only in the `tilesParams` part of `regParams`, which the integration did not read. H2.0.0 and H4.0.0 units are unchanged. Thanks to [@BackuGL](https://github.com/BackuGL) for finding the value and sending the data.

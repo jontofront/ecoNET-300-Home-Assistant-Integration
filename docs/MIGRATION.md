@@ -8,6 +8,7 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 
 | From Version | To Version    | Migration Required | Notes                                      |
 | ------------ | ------------- | ------------------ | ------------------------------------------ |
+| v1.5.0       | v1.5.1        | No (cleanup only)  | H3 power (#286), numbers (#308), ecoSOL    |
 | v1.4.1       | v1.5.0        | No                 | Air valves (#290), custom entities (#301)  |
 | v1.4.0       | v1.4.1        | No                 | ecoSOL IDs (#291), DeviceInfo, fan (#286)  |
 | v1.3.10      | v1.4.0        | HA 2026.8 or newer | Minimum HA (#296), ecoMAX360i H2 (#294)    |
@@ -27,6 +28,22 @@ This guide helps you upgrade between versions of the ecoNET-300 Home Assistant I
 | v0.3.3       | v1.x       | Recommended        | Re-add integration for full features      |
 
 ---
+
+## Upgrading from v1.5.0
+
+No reinstall or config migration is required. Restart Home Assistant after the update.
+
+- **ecoMAX360i with an H3.0.0 heat pump unit** gets the **Electrical power** sensor
+  ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286)).
+  If you read this value with your own REST sensor in `configuration.yaml`, compare
+  the two before you remove yours.
+- **ecoMAX810P-L, ecoMAX860P3-O and ecoMAX920P1-O** get number entities that were
+  missing, such as **30% Feeder operation**
+  ([#308](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/308)).
+  They are disabled by default; enable them on the device page.
+- **ecoSOL controllers** no longer get schedule calendars
+  ([#307](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/307)).
+  Delete the leftover *Unavailable* calendar entities.
 
 ## Upgrading from v1.4.1
 
