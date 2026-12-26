@@ -629,6 +629,7 @@ class EconetDataCoordinator(DataUpdateCoordinator):
                 result = {
                     "sysParams": copy.deepcopy(sys_params),
                     "regParams": copy.deepcopy(reg_params),
+                    "tilesParams": copy.deepcopy(self._api.tiles_params),
                     "regParamsData": copy.deepcopy(reg_params_data),
                     "paramsEdits": copy.deepcopy(params_edits),
                     "editParams": copy.deepcopy(edit_params_data),

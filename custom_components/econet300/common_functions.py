@@ -1364,3 +1364,39 @@ def resolve_information_param_id(
             continue
         return param_id
     return None
+
+
+def _tile_value_and_unit(tile: Any) -> tuple[Any, int | None]:
+    """Return the value and unit index of a tile, shaped [[[value, unit, type]], ...]."""
+    try:
+        value, unit = tile[0][0][:2]
+    except (IndexError, KeyError, TypeError, ValueError):
+        return None, None
+    return value, unit
+
+
+def get_tile_electrical_power(tiles_params: Any) -> Any:
+    """Return the electrical power from the regParams tiles, or None if not found.
+
+    H3.0.0 heat pump units have no electrical power in informationParams, only in
+    ``tilesParams`` (#286). Tiles have no parameter IDs and their positions differ
+    between controllers, but the electrical power is the kW tile right after the
+    energy counter tile. Without exactly one energy counter the match would be a
+    guess, so nothing is returned.
+    """
+    if not isinstance(tiles_params, list):
+        return None
+    energy_unit = INFORMATION_PARAMS_EXPECTED_UNIT["PeriodicEnergyConsumption"]
+    power_unit = INFORMATION_PARAMS_EXPECTED_UNIT["ElectricalPower"]
+
+    tiles = [_tile_value_and_unit(tile) for tile in tiles_params]
+    energy_positions = [
+        position for position, (_, unit) in enumerate(tiles) if unit == energy_unit
+    ]
+    if len(energy_positions) != 1:
+        return None
+    power_position = energy_positions[0] + 1
+    if power_position >= len(tiles):
+        return None
+    value, unit = tiles[power_position]
+    return value if unit == power_unit else None

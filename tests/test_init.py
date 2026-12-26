@@ -308,3 +308,23 @@ class TestApiInit:
             await api.init()
 
         assert api.uid == "7VCPMB4ZJ8DHH208002Z0"
+
+    @pytest.mark.asyncio
+    async def test_fetch_reg_params_keeps_tiles_of_last_response(self):
+        """Test the tiles come from the same response and do not go stale (#286)."""
+        tiles = [[[[2.85, 7, 0]], True, True, None, None, None, None]]
+        client = MagicMock()
+        client.get = AsyncMock(
+            side_effect=[
+                {"curr": {"TempCWU": 47}, "tilesParams": tiles},
+                {"curr": {"TempCWU": 48}},
+                None,
+            ]
+        )
+        api = Econet300Api(client, MagicMock())
+
+        assert await api.fetch_reg_params() == {"TempCWU": 47}
+        assert api.tiles_params == tiles
+        assert await api.fetch_reg_params() == {"TempCWU": 48}
+        assert api.tiles_params == []
+        assert await api.fetch_reg_params() is None

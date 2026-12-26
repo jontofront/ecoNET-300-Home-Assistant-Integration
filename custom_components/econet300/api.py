@@ -23,6 +23,7 @@ from .const import (
     API_REG_PARAMS_DATA_PARAM_DATA,
     API_REG_PARAMS_DATA_URI,
     API_REG_PARAMS_PARAM_DATA,
+    API_REG_PARAMS_PARAM_TILES,
     API_REG_PARAMS_URI,
     API_RM_ACCESS_URI,
     API_RM_ALARMS_NAMES_URI,
@@ -365,6 +366,7 @@ class Econet300Api:
         self._model_id = "default-model-id"
         self._sw_revision = "default-sw-revision"
         self._hw_version = "default-hw-version"
+        self._tiles_params: list[Any] = []
 
     @classmethod
     async def create(cls, client: EconetClient, cache: MemCache) -> "Econet300Api":
@@ -398,6 +400,11 @@ class Econet300Api:
     def hw_ver(self) -> str:
         """Get hardware version."""
         return self._hw_version
+
+    @property
+    def tiles_params(self) -> list[Any]:
+        """Get the tiles of the last regParams response."""
+        return self._tiles_params
 
     async def init(self):
         """Econet300 API initialization.
@@ -669,11 +676,16 @@ class Econet300Api:
         return result if result is not None else {}
 
     async def fetch_reg_params(self) -> dict[str, Any] | None:
-        """Fetch and return the regParams data from ip/econet/regParams endpoint."""
+        """Fetch and return the regParams data from ip/econet/regParams endpoint.
+
+        The same response also has the tiles, which are kept in ``tiles_params``.
+        """
         _LOGGER.debug("Calling fetch_reg_params method")
-        regParams = await self._fetch_api_data_by_key(
-            API_REG_PARAMS_URI, API_REG_PARAMS_PARAM_DATA
-        )
+        response = await self._fetch_api_data_by_key(API_REG_PARAMS_URI)
+        if not isinstance(response, dict):
+            response = {}
+        self._tiles_params = response.get(API_REG_PARAMS_PARAM_TILES) or []
+        regParams = response.get(API_REG_PARAMS_PARAM_DATA)
         _LOGGER.debug(
             "Fetched regParams: type=%s, count=%d",
             type(regParams).__name__,

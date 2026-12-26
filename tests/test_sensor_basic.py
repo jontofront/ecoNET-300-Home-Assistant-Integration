@@ -17,6 +17,7 @@ from custom_components.econet300.binary_sensor import (
 )
 from custom_components.econet300.common_functions import (
     ecoster_panel_exists,
+    get_tile_electrical_power,
     is_ecomax360i_controller,
     is_ecosol_controller,
     resolve_information_param_id,
@@ -1140,3 +1141,72 @@ class TestInformationParamsLayouts:
         )
         info["204"][1][0][2] = 1
         assert resolve_information_param_id("COP", info) is None
+
+    # tilesParams 82-88 of the H3.0.0 unit in #286, whose owner read 2.85 kW.
+    H3_TILES = [
+        [[["28.2", 1, 0]], True, False, None, None, None, None],
+        [[[0, 9, 0]], True, False, None, None, None, None],
+        [[[7651.92, 11, 0]], True, True, None, None, None, None],
+        [[[2.85, 7, 0]], True, True, None, None, None, None],
+        [[[0, 7, 0]], True, False, None, None, None, None],
+        [[[89, 28, 0]], True, True, None, None, None, None],
+        [[[0, 7, 0]], True, False, None, None, None, None],
+    ]
+
+    def test_h3_unit_electrical_power_comes_from_tiles(self) -> None:
+        """H3 has no electrical power in informationParams, only in the tiles (#286)."""
+        coordinator = self._coordinator("ecoMAX360i")
+        coordinator.data["tilesParams"] = self.H3_TILES
+        entities = {
+            e.entity_description.key: e
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert entities["ElectricalPower"]._lookup_value() == 2.85
+        assert "ThermalPower" not in entities
+
+    def test_h3_unit_without_power_tile_has_no_sensor(self) -> None:
+        """Without a matching tile no sensor is created that is always unknown."""
+        coordinator = self._coordinator("ecoMAX360i")
+        coordinator.data["tilesParams"] = self.H3_TILES[:2]
+        keys = {
+            e.entity_description.key
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert "ElectricalPower" not in keys
+
+    @pytest.mark.parametrize("fixture", ["ecoMAX360-cf8", "ecoMAX360i-h2"])
+    def test_other_units_ignore_the_tiles(self, fixture: str) -> None:
+        """H2 and H4 units keep reading the electrical power from informationParams."""
+        coordinator = self._coordinator(fixture)
+        coordinator.data["tilesParams"] = self.H3_TILES
+        info = coordinator.data["informationParams"]
+        slot = resolve_information_param_id("ElectricalPower", info)
+        entities = {
+            e.entity_description.key: e
+            for e in create_controller_sensors(coordinator, Mock())
+        }
+        assert entities["ElectricalPower"]._lookup_value() == info[slot][1][0][0]
+
+    def test_energy_tile_position_in_cf8_fixture(self) -> None:
+        """On H4 the tile before the power is the counter known as slot 203/204."""
+        tiles = self._load("ecoMAX360-cf8", "regParams")["tilesParams"]
+        info = self._load("ecoMAX360-cf8", "editParams")["informationParams"]
+        energy_tiles = [tile[0][0][0] for tile in tiles if tile[0][0][1] == 11]
+        assert energy_tiles == [info["204"][1][0][0]]
+        assert get_tile_electrical_power(tiles) == "0.0"
+
+    @pytest.mark.parametrize(
+        "tiles",
+        [
+            None,
+            [],
+            [None, [], [[]], [[[1]]]],
+            H3_TILES[:3],
+            [*H3_TILES, H3_TILES[2]],
+            [H3_TILES[2], H3_TILES[5]],
+        ],
+        ids=["none", "empty", "malformed", "energy last", "two counters", "not kW"],
+    )
+    def test_no_guess_without_a_clear_power_tile(self, tiles: list | None) -> None:
+        """Tiles have no IDs, so an unclear list gives no value."""
+        assert get_tile_electrical_power(tiles) is None

@@ -111,6 +111,7 @@ class TestCoordinatorNoRmEndpoints:
         mock_api.fetch_reg_params = AsyncMock(return_value=reg_params)
         mock_api.fetch_reg_params_data = AsyncMock(return_value=reg_params_data)
         mock_api.probe_rm_support = AsyncMock(return_value=False)
+        mock_api.tiles_params = [[[["49.4", 1, 0]], True, True]]
 
         config_entry = MagicMock()
         config_entry.entry_id = "test-entry-id"
@@ -123,6 +124,7 @@ class TestCoordinatorNoRmEndpoints:
 
         assert result["sysParams"] == sys_params
         assert result["regParams"] == reg_params
+        assert result["tilesParams"] == mock_api.tiles_params
         assert result["regParamsData"] == reg_params_data
         assert result["rmData"] == {}
         assert result["mergedData"] is None
