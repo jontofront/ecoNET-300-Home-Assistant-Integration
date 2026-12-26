@@ -231,6 +231,13 @@ All documentation lives in the [`docs/`](docs/) folder. Start here:
 
 ## 📋 Versions
 
+### What's New in v1.5.1
+
+- **ecoMAX360i electrical power on H3.0.0 heat pump units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: **Electrical power** in kW, read from a part of the module's data that the integration did not use before. Thanks to [@BackuGL](https://github.com/BackuGL).
+- **Missing number entities on pellet boilers ([#308](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/308))**: for example **30% Feeder operation** on ecoMAX810P-L. They are disabled by default. Thanks to [@plaaski](https://github.com/plaaski).
+- **ecoSOL schedule calendars ([#307](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/307))**: no longer created, because ecoSOL uses another schedule format and they only gave errors. Thanks to [@kleszczeDerma](https://github.com/kleszczeDerma).
+- **Diagnostics download ([#304](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/304))**: also works when the integration could not load. Thanks to [@The-Darjeeling](https://github.com/The-Darjeeling).
+
 ### What's New in v1.5.0
 
 - **ecoMAX860D1-H air valves ([#290](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/290))**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent. Thanks to [@dangu](https://github.com/dangu).
@@ -364,4 +371,4 @@ If you encounter any issues or have questions:
 
 ---
 
-*This README was last updated on 2026-12-26 for v1.5.0.*
+*This README was last updated on 2026-12-26 for v1.5.1.*
