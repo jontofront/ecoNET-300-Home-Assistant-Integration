@@ -54,6 +54,12 @@ When the ecoNET300 module does not answer, for example after a power cut or a ne
 - If the module answers `regParams` without data, the integration asks once more after 1 second before the
   update counts as failed.
 
+*Data age* and *Last successful update* refer to the time Home Assistant received
+the `regParams` HTTP response used by the last successful poll. They represent the
+age of the retained response. The local API may omit the time at which the
+controller produced the underlying readings. A recent HTTP response alone does
+not establish when the controller last communicated with the module.
+
 ## Device Settings
 
 Use **Device settings** to choose how Home Assistant groups entities:

@@ -3,9 +3,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Diagnostics include the full `regParams` response** under `extended_endpoints.raw_probes.reg_params_full`. The integration reads only `curr`; the extra `tilesParams`, `schemaParams` and `currUnits` show values that some heat pumps report nowhere else, such as the electrical power of ecoMAX360i H3.0.0 units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286)).
+
 ### Fixed
 
-- **Custom entities disappearing after adding another one**: saving **Custom Entities** replaces the entities of the chosen endpoint with the ticked ones, but a parameter without a value at that moment was not in the list. Adding an entity while the controller did not report an earlier one removed the earlier one without a warning. Configured entities now always stay in the list and ticked; untick them to remove them.
+- **Data age counted from the start of the poll**: **Data age** and **Last successful update** now use the time Home Assistant received `regParams`, so a slow module no longer makes fresh data look older. If a later request in the same poll fails, the previous data keeps its own time ([#303](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/303)). Thanks to [@manana79](https://github.com/manana79).
+- **Custom entities disappearing after adding another one**: saving **Custom Entities** replaces the entities of the chosen endpoint with the ticked ones, but a parameter without a value at that moment was not in the list. Adding an entity while the controller did not report an earlier one removed the earlier one without a warning. Configured entities now always stay in the list and ticked; untick them to remove them ([#301](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/301)). Thanks to [@alpargarib](https://github.com/alpargarib).
 
 ## [v1.4.1] - 2026-12-11
 
