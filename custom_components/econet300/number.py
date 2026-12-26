@@ -71,6 +71,16 @@ from .water_heater import edit_param_owned_by_dhw
 
 _LOGGER = logging.getLogger(__name__)
 
+# NUMBER_MAP parameters created by _create_basic_entities(). Mixer setpoints come
+# from create_mixer_number_entities() and must stay out of this map: on some
+# controllers their IDs (1287-1292) are the data_id of unrelated mergedData
+# parameters, which would then be skipped as already created (#308).
+BASIC_NUMBER_MAP: dict[str, str] = {
+    key: name
+    for key, name in NUMBER_MAP.items()
+    if not name.startswith(MIXER_SET_AVAILABILITY_KEY)
+}
+
 
 def _device_info(api: Econet300Api) -> DeviceInfo:
     """Return main ecoNET300 device info for editParams entities."""
@@ -975,11 +985,7 @@ async def _create_basic_entities(
     """
     entities: list[EconetNumber] = []
     _LOGGER.info("Creating basic NUMBER_MAP entities (always shown)")
-    for key in NUMBER_MAP:
-        # Skip mixer entities as they are created dynamically
-        map_value = NUMBER_MAP.get(key)
-        if map_value and map_value.startswith("mixerSetTemp"):
-            continue
+    for key, map_value in BASIC_NUMBER_MAP.items():
         number_limits = await api.get_param_limits(key)
         if number_limits is None:
             _LOGGER.info(
@@ -1375,8 +1381,8 @@ async def async_setup_entry(
 
     entities: list[NumberEntity] = []
 
-    # Define basic parameter IDs from NUMBER_MAP (always shown)
-    basic_param_ids = set(NUMBER_MAP.keys())
+    # IDs of the basic entities (always shown), skipped in mergedData
+    basic_param_ids = set(BASIC_NUMBER_MAP)
 
     # Check if we should skip params edits for certain controllers
     sys_params = None

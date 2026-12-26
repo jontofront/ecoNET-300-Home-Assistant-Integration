@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Missing number entities on pellet boilers ([#308](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/308))**: a parameter was skipped as "already created" when its internal ID matched a mixer setpoint ID (1287-1292), although no such entity existed. This adds **30% Feeder operation** on ecoMAX810P-L, **Boiler minimum power hysteresis H1** on ecoMAX860P3-O and two boiler parameters on ecoMAX920P1-O. The new entities are disabled by default, like other configuration numbers; enable them on the device page.
+
 ## [v1.5.0] - 2026-12-26
 
 Air valve sensors for ecoMAX860D1-H wood boilers, a fix for disappearing custom entities and
