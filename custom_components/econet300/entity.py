@@ -11,7 +11,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import Econet300Api
 from .common import EconetDataCoordinator
-from .common_functions import resolve_information_param_id
+from .common_functions import get_tile_electrical_power, resolve_information_param_id
 from .const import (
     COMPONENT_BOILER,
     COMPONENT_BUFFER,
@@ -260,6 +260,9 @@ class EconetEntity(CoordinatorEntity[EconetDataCoordinator]):
                 inner = info_data[1]
                 if isinstance(inner, list) and len(inner) > 0:
                     return inner[0][0]
+        elif key == "ElectricalPower" and information_params:
+            # H3.0.0 heat pump units report it only in the regParams tiles.
+            return get_tile_electrical_power(self.coordinator.data.get("tilesParams"))
 
         return None
 

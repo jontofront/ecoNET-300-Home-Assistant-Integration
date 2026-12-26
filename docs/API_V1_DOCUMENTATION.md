@@ -128,6 +128,9 @@ Most endpoints require basic authentication with username and password.
 - **Response Time:** 0.061s
 - **Description:** Current register parameter values and versions
 - **Key Data:** Parameter versions, current values, editable parameters
+- **Tiles:** Some controllers also send `tilesParams`, the values of the tiles on the econet24 page.
+  Each tile starts with `[[value, unit index, type]]` and has no parameter ID. The integration reads
+  the electrical power of ecoMAX360i H3.0.0 units from it
 
 ### 3. **regParamsData** - Register Parameters Data
 

@@ -213,6 +213,7 @@ API_REG_PARAMS_URI = "regParams"
 
 # regParams property names
 API_REG_PARAMS_PARAM_DATA = "curr"
+API_REG_PARAMS_PARAM_TILES = "tilesParams"
 
 # endpoint url regParamsData
 API_REG_PARAMS_DATA_URI = "regParamsData"

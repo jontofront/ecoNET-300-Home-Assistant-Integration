@@ -153,6 +153,10 @@ H2.0.0 unit they are 201, 202, 204/205 and 211, and there is no `PeriodicEnergyC
 speed is 22 on both, but 35 on an H3.0.0 unit (reported in `informationParams` 156). The integration
 picks the slot whose unit index matches (kW = 7, fan speed = 12, L/min = 30, energy counter = 11).
 
+An H3.0.0 unit has no electrical power in `informationParams`. There, `ElectricalPower` comes from
+`tilesParams` in `regParams`: the kW tile right after the energy counter tile. Tiles have no
+parameter IDs, so the sensor is only created when there is exactly one energy counter tile.
+
 ### Electric and Induction Boilers
 
 Energy counters that electric boilers (for example PEREKO Pi) send in `regParams`. Both work in the

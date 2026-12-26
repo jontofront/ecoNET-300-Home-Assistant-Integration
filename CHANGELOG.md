@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Electrical power on ecoMAX360i with an H3.0.0 heat pump unit ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: these units report the electrical power only in the `tilesParams` part of `regParams`, which the integration did not read. H2.0.0 and H4.0.0 units are unchanged. Thanks to [@BackuGL](https://github.com/BackuGL) for finding the value and sending the data.
+
 ### Fixed
 
 - **Missing number entities on pellet boilers ([#308](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/308))**: a parameter was skipped as "already created" when its internal ID matched a mixer setpoint ID (1287-1292), although no such entity existed. This adds **30% Feeder operation** on ecoMAX810P-L, **Boiler minimum power hysteresis H1** on ecoMAX860P3-O and two boiler parameters on ecoMAX920P1-O. The new entities are disabled by default, like other configuration numbers; enable them on the device page.

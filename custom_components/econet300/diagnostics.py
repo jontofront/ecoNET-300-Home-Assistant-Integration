@@ -152,8 +152,8 @@ RAW_PROBE_ENDPOINTS: tuple[tuple[str, str, bool], ...] = (
     ("rm_current_data_object", "rmCurrentDataObject", False),
     ("legacy_sys", "sys", False),
     ("rm_params_data_no_uid", "rmParamsData", False),
-    # The integration keeps only "curr"; tilesParams and schemaParams have values
-    # that are not in "curr" on some heat pumps (#286).
+    # The integration keeps only "curr" and tilesParams. The full response also has
+    # schemaParams and currUnits, which help to identify the tiles (#286).
     ("reg_params_full", "regParams", False),
 )
 
