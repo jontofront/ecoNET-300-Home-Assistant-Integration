@@ -476,16 +476,20 @@ class EconetOptionsFlowHandler(OptionsFlow):
         unmapped = _get_unmapped_keys(coordinator.data, self._selected_source)
         available = _build_multiselect_options(unmapped, self._selected_source)
 
+        # Saving replaces every custom entity of this source with the ticked
+        # ones. One whose parameter has no value right now must stay in the
+        # list, otherwise adding another entity would silently remove it.
+        existing = self.config_entry.options.get(CONF_CUSTOM_ENTITIES, {})
+        already_selected: list[str] = []
+        for cfg in existing.values():
+            if cfg.get("source") != self._selected_source:
+                continue
+            key = cfg["key"]
+            already_selected.append(key)
+            available.setdefault(key, f"{key}: {cfg.get('name', key)} (no value)")
+
         if not available:
             return self.async_abort(reason="no_unmapped_params")
-
-        existing = self.config_entry.options.get(CONF_CUSTOM_ENTITIES, {})
-        already_selected = [
-            cfg["key"]
-            for cfg in existing.values()
-            if cfg.get("source") == self._selected_source
-            and cfg.get("key") in available
-        ]
 
         schema = vol.Schema(
             {

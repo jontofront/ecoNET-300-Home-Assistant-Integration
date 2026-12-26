@@ -20,12 +20,16 @@ from custom_components.econet300.binary_sensor import (
     create_custom_binary_sensors,
 )
 from custom_components.econet300.config_flow import (
+    EconetOptionsFlowHandler,
     _build_multiselect_options,
     _get_unmapped_keys,
 )
 from custom_components.econet300.const import (
     API_REG_PARAMS_DATA_URI,
     API_REG_PARAMS_URI,
+    CONF_CUSTOM_ENTITIES,
+    DOMAIN,
+    SERVICE_COORDINATOR,
     STATIC_CDP_IDS,
     STATIC_REGPARAMS_DATA_IDS,
     STATIC_REGPARAMS_KEYS,
@@ -744,3 +748,87 @@ class TestUnmappedKeysWithFixtures:
             assert value is not None, (
                 f"Null value for ID {pid} in unmapped for {device_name}"
             )
+
+
+# ============================================================================
+# Options flow: saving keeps entities whose parameter has no value right now
+# ============================================================================
+
+
+class TestSavingKeepsEntitiesWithoutValue:
+    """Adding an entity must not remove one the controller does not report."""
+
+    OLD_UID = f"{API_REG_PARAMS_DATA_URI}:90001"
+    NEW_UID = f"{API_REG_PARAMS_DATA_URI}:90002"
+
+    def _make_flow(self) -> EconetOptionsFlowHandler:
+        """Return a flow with entity 90001 configured, but without its value."""
+        entry = MagicMock()
+        entry.entry_id = "entry"
+        entry.options = {
+            CONF_CUSTOM_ENTITIES: {
+                self.OLD_UID: {
+                    "source": API_REG_PARAMS_DATA_URI,
+                    "key": "90001",
+                    "name": "Stepper motor",
+                    "component": "boiler",
+                    "entity_type": "sensor",
+                }
+            }
+        }
+        coordinator = _make_coordinator(reg_params_data={"90001": None, "90002": 42})
+        flow = EconetOptionsFlowHandler()
+        flow.hass = MagicMock()
+        flow.hass.data = {DOMAIN: {entry.entry_id: {SERVICE_COORDINATOR: coordinator}}}
+        flow.hass.config_entries.async_get_known_entry.return_value = entry
+        flow.handler = entry.entry_id
+        return flow
+
+    @staticmethod
+    async def _open_selection(
+        flow: EconetOptionsFlowHandler,
+    ) -> tuple[dict[str, str], list[str]]:
+        """Open the parameter list and return its options and the ticked keys."""
+        result = await flow.async_step_custom_entities(
+            {"endpoint": API_REG_PARAMS_DATA_URI}
+        )
+        ((field, selector),) = result["data_schema"].schema.items()
+        return selector.options, field.default()
+
+    @pytest.mark.asyncio
+    async def test_entity_without_value_stays_listed_and_ticked(self):
+        options, ticked = await self._open_selection(self._make_flow())
+
+        assert set(options) == {"90001", "90002"}
+        assert "Stepper motor" in options["90001"]
+        assert ticked == ["90001"]
+
+    @pytest.mark.asyncio
+    async def test_adding_an_entity_keeps_the_one_without_value(self):
+        flow = self._make_flow()
+        _, ticked = await self._open_selection(flow)
+
+        result = await flow.async_step_select_params(
+            {"selected_params": [*ticked, "90002"]}
+        )
+        while result["type"] == "form":
+            if result["step_id"] == "configure_entity":
+                result = await flow.async_step_configure_entity(
+                    {"name": "Fan", "component": "boiler", "entity_type": "sensor"}
+                )
+            else:
+                result = await flow.async_step_configure_sensor({})
+
+        assert set(result["data"][CONF_CUSTOM_ENTITIES]) == {
+            self.OLD_UID,
+            self.NEW_UID,
+        }
+
+    @pytest.mark.asyncio
+    async def test_entity_without_value_can_still_be_removed(self):
+        flow = self._make_flow()
+        await self._open_selection(flow)
+
+        result = await flow.async_step_select_params({"selected_params": []})
+
+        assert result["data"][CONF_CUSTOM_ENTITIES] == {}

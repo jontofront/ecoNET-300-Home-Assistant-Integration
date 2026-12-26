@@ -30,6 +30,7 @@ from custom_components.econet300.entity import (
     EcoSterEntity,
     LambdaEntity,
     MixerEntity,
+    device_info_as_dict,
     get_device_info_for_component,
 )
 from custom_components.econet300.calendar import EconetScheduleCalendar
@@ -55,12 +56,13 @@ def _assert_connected_via_controller(
     info: Any, api: MagicMock, supports_via_device_id: bool
 ) -> None:
     """Assert the device links to the controller device."""
+    fields = device_info_as_dict(info)
     if supports_via_device_id:
-        assert info.get("via_device_id") == CONTROLLER_DEVICE_ID
-        assert "via_device" not in info
+        assert fields.get("via_device_id") == CONTROLLER_DEVICE_ID
+        assert "via_device" not in fields
     else:
-        assert info.get("via_device") == (DOMAIN, api.uid)
-        assert "via_device_id" not in info
+        assert fields.get("via_device") == (DOMAIN, api.uid)
+        assert "via_device_id" not in fields
 
 
 def _make_api() -> MagicMock:
@@ -84,7 +86,7 @@ def _coordinator(single: bool) -> MagicMock:
 
 def _identifier(device_info: Any) -> str:
     """Extract the single identifier string from a DeviceInfo object."""
-    return next(iter(device_info["identifiers"]))[1]
+    return next(iter(device_info_as_dict(device_info)["identifiers"]))[1]
 
 
 def _entity_device_info(cls: type, entity: Any) -> Any:
@@ -161,9 +163,10 @@ def test_component_single_merges_into_one_device(
         info = get_device_info_for_component(
             component, api, single_device=True, via_device_id=CONTROLLER_DEVICE_ID
         )
+        fields = device_info_as_dict(info)
         assert _identifier(info) == api.uid
-        assert "via_device" not in info
-        assert "via_device_id" not in info
+        assert "via_device" not in fields
+        assert "via_device_id" not in fields
 
 
 # ---------------------------------------------------------------------------
@@ -246,9 +249,10 @@ def test_parameter_device_connects_via_controller(
     entity.api = api
     entity.coordinator = _coordinator(single=False)
     info = _entity_device_info(entity_class, entity)
+    fields = device_info_as_dict(info)
     assert _identifier(info) == f"{api.uid}-{suffix}"
-    assert info["configuration_url"] == api.host
-    assert info["sw_version"] == api.sw_rev
+    assert fields["configuration_url"] == api.host
+    assert fields["sw_version"] == api.sw_rev
     _assert_connected_via_controller(info, api, supports_via_device_id)
 
 

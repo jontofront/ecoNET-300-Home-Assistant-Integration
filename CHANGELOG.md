@@ -5,7 +5,32 @@
 
 ### Added
 
-- **ecoMAX860D1-H air valves**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent (`regParamsData` 132 and 133). Only created on ecoMAX860D1-H, because these IDs hold other values on other controllers. Thanks to [@dangu](https://github.com/dangu).
+- **ecoMAX860D1-H air valves**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent (`regParamsData` 132 and 133). Only created on ecoMAX860D1-H, because these IDs hold other values on other controllers ([#290](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/290)). Thanks to [@dangu](https://github.com/dangu).
+
+### Changed
+
+- **Diagnostics include the full `regParams` response** under `extended_endpoints.raw_probes.reg_params_full`. The integration reads only `curr`; the extra `tilesParams`, `schemaParams` and `currUnits` show values that some heat pumps report nowhere else, such as the electrical power of ecoMAX360i H3.0.0 units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286)).
+
+### Fixed
+
+- **Data age counted from the start of the poll**: **Data age** and **Last successful update** now use the time Home Assistant received `regParams`, so a slow module no longer makes fresh data look older. If a later request in the same poll fails, the previous data keeps its own time ([#303](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/303)). Thanks to [@manana79](https://github.com/manana79).
+- **Custom entities disappearing after adding another one**: saving **Custom Entities** replaces the entities of the chosen endpoint with the ticked ones, but a parameter without a value at that moment was not in the list. Adding an entity while the controller did not report an earlier one removed the earlier one without a warning. Configured entities now always stay in the list and ticked; untick them to remove them ([#301](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/301)). Thanks to [@alpargarib](https://github.com/alpargarib).
+
+## [v1.4.1] - 2026-12-11
+
+Bug fixes for ecoSOL controllers, ecoMAX360i H3.0.0 heat pump units and Home Assistant
+2026.12. Thanks to [@WIIW](https://github.com/WIIW) and [@BackuGL](https://github.com/BackuGL)
+for the reports.
+
+### Fixed
+
+- **`does not generate unique IDs` errors on ecoSOL controllers ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the *Econet24.com server*, *LAN*, *Wi-Fi*, *Fuel consumption calculator* and *ecoNET server HTTPS* binary sensors were created twice on ecoSOL controllers, so Home Assistant logged `ID <uid>-wifi already exists - ignoring` and similar errors at every start. They are now created once. Entity IDs and history do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
+- **Device info deprecation warnings on Home Assistant 2026.12 ([#292](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/292))**: since 2026.11 a device info is a dataclass, and 2026.12 warns when it is used like a dict (`Detected code that sets DeviceInfo['model_id'] ... which is deprecated as device infos are dataclasses`). Home Assistant 2027.12 stops accepting it. The integration now builds the device info in one step and registers the controller device from a plain dict, which works on every supported Home Assistant version. Devices and entities do not change. Thanks to [@WIIW](https://github.com/WIIW) for the report.
+- **ecoMAX360i fan speed showing a temperature on H3.0.0 units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: on these heat pump units `informationParams` 22 is a temperature and the fan speed is 35, so **Fan speed** showed about 10 instead of about 850 rpm. The slot is now picked by its unit, as for electrical power since v1.4.0. H2.0.0 and H4.0.0 units are unchanged. Thanks to [@BackuGL](https://github.com/BackuGL) for the report.
+
+### Changed
+
+- **Controller binary sensors** are chosen per controller by one helper, like the controller sensors: ecoSOL controllers use the ecoSOL key set, all other controllers the default set. A binary sensor whose value is `null` is no longer created on any controller; before, this was only checked on ecoSOL.
 
 ## [v1.4.0] - 2026-12-11
 

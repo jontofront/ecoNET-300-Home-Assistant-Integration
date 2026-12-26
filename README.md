@@ -231,6 +231,12 @@ All documentation lives in the [`docs/`](docs/) folder. Start here:
 
 ## 📋 Versions
 
+### What's New in v1.4.1
+
+- **ecoSOL `does not generate unique IDs` errors ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the network binary sensors are created once. Thanks to [@WIIW](https://github.com/WIIW).
+- **Device info deprecation warnings on Home Assistant 2026.12 ([#292](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/292))**: gone. Devices and entities do not change.
+- **ecoMAX360i fan speed on H3.0.0 heat pump units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286))**: shows the real rpm instead of a temperature. Thanks to [@BackuGL](https://github.com/BackuGL).
+
 ### What's New in v1.4.0
 
 - **Home Assistant 2026.8.0 or newer is required ([#296](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/296))**: on older Home Assistant, HACS and the Marketplace do not offer this update and v1.3.10 keeps working. See the [Migration Guide](docs/MIGRATION.md).
@@ -349,4 +355,4 @@ If you encounter any issues or have questions:
 
 ---
 
-*This README was last updated on 2026-12-11 for v1.4.0.*
+*This README was last updated on 2026-12-11 for v1.4.1.*
