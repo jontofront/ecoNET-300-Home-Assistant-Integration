@@ -1,0 +1,285 @@
+[
+  {
+    "values": [],
+    "first": 0
+  },
+  {
+    "values": [
+      "AV",
+      "PÅ"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "STOPP",
+      "START...",
+      "",
+      "Kal"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "",
+      "Kal"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "SLUTA",
+      "AV",
+      "PÅ"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Frånkopplad",
+      "Ansluten"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "",
+      "OPEN",
+      "WEP",
+      "WPA",
+      "WPA2"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "AVSTÄNGD",
+      "PÅFYLLNING",
+      "UPPSTART",
+      "STOPP",
+      "DRIFT",
+      "DRIFT",
+      "NEDELDNING",
+      "MANUELL",
+      "ALARM",
+      "AKTIV",
+      "INGEN TR"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Torr lövved",
+      "Normal lövved",
+      "Torr barrved",
+      "Normal barrved"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Standard",
+      "PID",
+      "PID-C",
+      "PID-S"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "Prioritet",
+      "Ingen prioritet",
+      "Sommar"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON",
+      "Auto"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON",
+      "Värmeväxlare"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "Radiatorsystem ON",
+      "Golv ON",
+      "Endast pump",
+      "Panna returtempsäkring"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "NEJ",
+      "JA"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Off",
+      "Universal",
+      "ecoSTER T1",
+      "ecoSTER T2",
+      "ecoSTER T3",
+      "Off",
+      "Universal",
+      "ecoSTER T2",
+      "ecoSTER T3",
+      "Off",
+      "Universal",
+      "ecoSTER T3",
+      "Off",
+      "Universal",
+      "ecoSTER T1",
+      "ecoSTER T3",
+      "Off",
+      "ecoSTER T1",
+      "ecoSTER T2",
+      "ecoSTER T3",
+      "Off",
+      "ecoSTER T2",
+      "ecoSTER T3",
+      "Off",
+      "ecoSTER T3",
+      "Off",
+      "ecoSTER T1",
+      "ecoSTER T3",
+      "Universal",
+      "Universal",
+      "Universal",
+      "Off",
+      "Off",
+      "Off"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "System 1 (T1)",
+      "System 2 (T1)",
+      "System (T2)"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Varmvattenpump",
+      "Zonventil"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Panntemperatur",
+      "Rökgastemperatur",
+      "Pann/rökgastemp"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "Gas/oljepanna",
+      "Biobränslepanna"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Integrerad",
+      "Extern"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "OFF",
+      "ON"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Stopp",
+      "Start"
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "Bonus 30",
+      "Solo 30",
+      "Solo 50",
+      "TK 30 B",
+      "TK 45 B",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "first": 0
+  },
+  {
+    "values": [
+      "NEJ",
+      "JA"
+    ],
+    "first": 0
+  }
+]

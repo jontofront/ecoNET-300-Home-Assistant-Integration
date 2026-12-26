@@ -1,0 +1,2385 @@
+{
+  "currentDataParams": {
+    "122": {
+      "special": 5,
+      "name": "Server:",
+      "unit": 31
+    },
+    "1289": {
+      "special": 0,
+      "name": "Börvärde temp",
+      "unit": 1
+    },
+    "1288": {
+      "special": 0,
+      "name": "Börvärde temp",
+      "unit": 1
+    },
+    "133": {
+      "special": 0,
+      "name": "SAV",
+      "unit": 5
+    },
+    "132": {
+      "special": 0,
+      "name": "PAV",
+      "unit": 5
+    },
+    "117": {
+      "special": 0,
+      "name": "Nästa Kal",
+      "unit": 4
+    },
+    "116": {
+      "special": 1,
+      "name": "O2",
+      "unit": 5
+    },
+    "111": {
+      "special": 3,
+      "name": "Ventil",
+      "unit": 31
+    },
+    "110": {
+      "special": 3,
+      "name": "Ventil",
+      "unit": 31
+    },
+    "113": {
+      "special": 3,
+      "name": "Ventil",
+      "unit": 31
+    },
+    "112": {
+      "special": 3,
+      "name": "Ventil",
+      "unit": 31
+    },
+    "119": {
+      "special": 0,
+      "name": "IP:",
+      "unit": 0
+    },
+    "24": {
+      "special": 1,
+      "name": "Mitten acktank 1",
+      "unit": 1
+    },
+    "1547": {
+      "special": 1,
+      "name": "Pump",
+      "unit": 31
+    },
+    "1544": {
+      "special": 1,
+      "name": "Pump",
+      "unit": 31
+    },
+    "1542": {
+      "special": 1,
+      "name": "Utgång 20-21",
+      "unit": 31
+    },
+    "1543": {
+      "special": 1,
+      "name": "Cirkulationspump",
+      "unit": 31
+    },
+    "1541": {
+      "special": 1,
+      "name": "Laddpump",
+      "unit": 31
+    },
+    "95": {
+      "special": 1,
+      "name": "Rumstermostat",
+      "unit": 31
+    },
+    "105": {
+      "special": 0,
+      "name": "Ventil",
+      "unit": 5
+    },
+    "1": {
+      "special": 1,
+      "name": "Pump 2 till 1",
+      "unit": 31
+    },
+    "2": {
+      "special": 1,
+      "name": "Pump 1 till 2",
+      "unit": 31
+    },
+    "97": {
+      "special": 1,
+      "name": "Rumstermostat",
+      "unit": 31
+    },
+    "1032": {
+      "special": 1,
+      "name": "Temperatur",
+      "unit": 1
+    },
+    "1033": {
+      "special": 1,
+      "name": "Temperatur",
+      "unit": 1
+    },
+    "1030": {
+      "special": 1,
+      "name": "Rökgastemp",
+      "unit": 1
+    },
+    "1031": {
+      "special": 1,
+      "name": "Temperatur",
+      "unit": 1
+    },
+    "1034": {
+      "special": 1,
+      "name": "Temperatur",
+      "unit": 1
+    },
+    "1550": {
+      "special": 1,
+      "name": "Pump",
+      "unit": 31
+    },
+    "128": {
+      "special": 0,
+      "name": "Signal styrka",
+      "unit": 5
+    },
+    "1792": {
+      "special": 7,
+      "name": "",
+      "unit": 31
+    },
+    "1553": {
+      "special": 1,
+      "name": "Pump",
+      "unit": 31
+    },
+    "1290": {
+      "special": 0,
+      "name": "Börvärde temp",
+      "unit": 1
+    },
+    "120": {
+      "special": 0,
+      "name": "Mask:",
+      "unit": 0
+    },
+    "98": {
+      "special": 1,
+      "name": "Rumstermostat",
+      "unit": 31
+    },
+    "108": {
+      "special": 4,
+      "name": "Servo",
+      "unit": 31
+    },
+    "109": {
+      "special": 4,
+      "name": "Servo",
+      "unit": 31
+    },
+    "124": {
+      "special": 0,
+      "name": "Mask:",
+      "unit": 0
+    },
+    "125": {
+      "special": 0,
+      "name": "Gate:",
+      "unit": 0
+    },
+    "126": {
+      "special": 5,
+      "name": "Server:",
+      "unit": 31
+    },
+    "127": {
+      "special": 6,
+      "name": "Security:",
+      "unit": 31
+    },
+    "102": {
+      "special": 0,
+      "name": "Ventil",
+      "unit": 5
+    },
+    "129": {
+      "special": 5,
+      "name": "WiFi State:",
+      "unit": 31
+    },
+    "106": {
+      "special": 4,
+      "name": "Servo",
+      "unit": 31
+    },
+    "107": {
+      "special": 4,
+      "name": "Servo",
+      "unit": 31
+    },
+    "104": {
+      "special": 0,
+      "name": "Ventil",
+      "unit": 5
+    },
+    "96": {
+      "special": 1,
+      "name": "Rumstermostat",
+      "unit": 31
+    },
+    "1025": {
+      "special": 1,
+      "name": "VV temperatur",
+      "unit": 1
+    },
+    "1024": {
+      "special": 1,
+      "name": "Panntemperatur",
+      "unit": 1
+    },
+    "1287": {
+      "special": 0,
+      "name": "Börvärde temp",
+      "unit": 1
+    },
+    "1281": {
+      "special": 0,
+      "name": "VV temperatur",
+      "unit": 1
+    },
+    "1280": {
+      "special": 0,
+      "name": "Panntemperatur",
+      "unit": 1
+    },
+    "121": {
+      "special": 0,
+      "name": "Gate:",
+      "unit": 0
+    },
+    "23": {
+      "special": 1,
+      "name": "Topp acktank 2",
+      "unit": 1
+    },
+    "1029": {
+      "special": 1,
+      "name": "Botten acktank 1",
+      "unit": 1
+    },
+    "1028": {
+      "special": 1,
+      "name": "Topp acktank 1",
+      "unit": 1
+    },
+    "1536": {
+      "special": 1,
+      "name": "Sugfläkt",
+      "unit": 31
+    },
+    "131": {
+      "special": 0,
+      "name": "SSID:",
+      "unit": 0
+    },
+    "123": {
+      "special": 0,
+      "name": "IP:",
+      "unit": 0
+    },
+    "114": {
+      "special": 2,
+      "name": "O2",
+      "unit": 31
+    },
+    "103": {
+      "special": 0,
+      "name": "Ventil",
+      "unit": 5
+    },
+    "1027": {
+      "special": 1,
+      "name": "Utetemperatur",
+      "unit": 1
+    }
+  },
+  "paramsNames": [
+    "Min sugfläkt hastighet",
+    "Max sugfläkt hastighet",
+    "Sugfläkt reduk.hög temp",
+    "Pannhysteres",
+    "Regleringsmetod",
+    "Start hastighet",
+    "Upptändning max tid",
+    "Deltatemp bränsle",
+    "Air flush interval",
+    "Air flush period",
+    "Air flush intensity",
+    "Rökgastemp delta",
+    "Rökgastemp min delta",
+    "KP1",
+    "TI1",
+    "TD1",
+    "KP2",
+    "TI2",
+    "TD2",
+    "KP3",
+    "TI3",
+    "TD3",
+    "Börvärde O2",
+    "Max O2 nedeldning",
+    "SAV lock time - T100",
+    "T100 step",
+    "T100 threshold",
+    "Bränsletyp",
+    "Min PAV",
+    "Max PAV - torr lövved",
+    "Max PAV - lövved",
+    "Max PAV - torr barrved",
+    "Max PAV - barrved",
+    "REFILL - min SAV",
+    "REFILL - min SAV time",
+    "Påfyllning hastighet",
+    "Panntemperatur",
+    "Min panntemperatur",
+    "Max panntemp",
+    "Temperatursänkning",
+    "VV temperatur",
+    "Max VV temperatur",
+    "VV pumpfunktion",
+    "VV hysteres",
+    "Funktion",
+    "Aktiveringstemp",
+    "Deaktiveringstemp",
+    "Laddpump starttemp",
+    "Stilleståndstemp",
+    "Termostat servicetid",
+    "Stopp vid VV produktion",
+    "Ökad panntemp VV",
+    "Förlängd drift VV pump",
+    "Laddpump funktion",
+    "Framledningstemp",
+    "Framledningstemp",
+    "Framledningstemp",
+    "Framledningstemp",
+    "Min shuntkrets temp",
+    "Min shuntkrets temp",
+    "Min shuntkrets temp",
+    "Min shuntkrets temp",
+    "Max shuntkrets temp",
+    "Max shuntkrets temp",
+    "Max shuntkrets temp",
+    "Max shuntkrets temp",
+    "Sänkt framledningstemp",
+    "Sänkt framledningstemp",
+    "Sänkt framledningstemp",
+    "Sänkt framledningstemp",
+    "Utetemp reglering",
+    "Utetemp reglering",
+    "Utetemp reglering",
+    "Utetemp reglering",
+    "Värmekurva shuntkrets",
+    "Värmekurva shuntkrets",
+    "Värmekurva shuntkrets",
+    "Värmekurva shuntkrets",
+    "Shuntkrets support",
+    "Shuntkrets support",
+    "Shuntkrets support",
+    "Shuntkrets support",
+    "Proportional range",
+    "Proportional range",
+    "Proportional range",
+    "Proportional range",
+    "Integr.time-const",
+    "Integr.time-const",
+    "Integr.time-const",
+    "Integr.time-const",
+    "Pumpstopp termostat",
+    "Pumpstopp termostat",
+    "Pumpstopp termostat",
+    "Pumpstopp termostat",
+    "Ventilens öppningstid",
+    "Ventilens öppningstid",
+    "Ventilens öppningstid",
+    "Ventilens öppningstid",
+    "Panna alarmtemp",
+    "Termostat support",
+    "Termostat support",
+    "Termostat support",
+    "Termostat support",
+    "Termostat support",
+    "Termostatval",
+    "Termostatval",
+    "Termostatval",
+    "Termostatval",
+    "Termostatval",
+    "VVC inställningar",
+    "Cirkulation OFF tid",
+    "Cirkulation ON tid",
+    "Start temp",
+    "Parallellförskjutning",
+    "Parallellförskjutning",
+    "Parallellförskjutning",
+    "Parallellförskjutning",
+    "Rumstemp faktor",
+    "Rumstemp faktor",
+    "Rumstemp faktor",
+    "Rumstemp faktor",
+    "Acktanksystem",
+    "Överskottsvärme",
+    "Max acktank temp",
+    "Pumpstopp min acktankt",
+    "Max acktanktemp",
+    "Min acktanktemp",
+    "Extrapanna stopp hyst",
+    "Start hysteres pump",
+    "Stopp hysteres pump",
+    "Zonventil",
+    "Zonventil temp",
+    "Zonventil hysteres",
+    "Acktank faktor",
+    "Restv.laddpump start",
+    "Restv.laddpump stopp",
+    "Utgång 20-21 mode",
+    "Nedeldningsmetod",
+    "Nedeldningstid",
+    "Min rökgastemp",
+    "Shuntventil dead-zone",
+    "Shuntventil dead-zone",
+    "Shuntventil dead-zone",
+    "Shuntventil dead-zone",
+    "Sommardrift",
+    "Sommardrift",
+    "Sommardrift",
+    "Sommardrift",
+    "Extrapanna mode",
+    "Extrapanna typ",
+    "Extrapanna deakt.temp",
+    "Laddpump hysteres",
+    "Min returtemp",
+    "O2 sensor funktion",
+    "Kp PAV",
+    "Ti PAV",
+    "Kp SAV",
+    "Ti SAV",
+    "Visa avancerad setup"
+  ],
+  "paramsData": [
+    {
+      "value": 60,
+      "maxv": 80,
+      "minv": 20,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 80,
+      "maxv": 99,
+      "minv": 30,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 30,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 2,
+      "maxv": 10,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1,
+      "maxv": 3,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 9
+    },
+    {
+      "value": 90,
+      "maxv": 100,
+      "minv": 60,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 35,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 15,
+      "maxv": 255,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 8,
+      "maxv": 99,
+      "minv": 1,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 99,
+      "minv": 0,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 45,
+      "maxv": 100,
+      "minv": 10,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 65,
+      "maxv": 180,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 10,
+      "maxv": 40,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 5,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 40,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 35,
+      "maxv": 250,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 35,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 35,
+      "maxv": 250,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 6,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 13,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 15,
+      "maxv": 250,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7.0,
+      "maxv": 17.0,
+      "minv": 4.0,
+      "edit": true,
+      "unit": 5,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 17.0,
+      "maxv": 19.0,
+      "minv": 14.0,
+      "edit": true,
+      "unit": 5,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 60,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 25,
+      "minv": 1,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 97,
+      "maxv": 99,
+      "minv": 90,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 3,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 8
+    },
+    {
+      "value": 10,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 50,
+      "maxv": 100,
+      "minv": 10,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 70,
+      "maxv": 100,
+      "minv": 10,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 60,
+      "maxv": 100,
+      "minv": 10,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 100,
+      "maxv": 100,
+      "minv": 10,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 50,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 2,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 30,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 5,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 87,
+      "maxv": 87,
+      "minv": 85,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 85,
+      "maxv": 85,
+      "minv": 83,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 87,
+      "maxv": 87,
+      "minv": 85,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 5,
+      "maxv": 25,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 55,
+      "maxv": 70,
+      "minv": 10,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 70,
+      "maxv": 80,
+      "minv": 25,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 2,
+      "maxv": 2,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 10
+    },
+    {
+      "value": 5,
+      "maxv": 15,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 11
+    },
+    {
+      "value": 21,
+      "maxv": 35,
+      "minv": 5,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 18,
+      "maxv": 20,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 55,
+      "maxv": 80,
+      "minv": 35,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 2,
+      "maxv": 255,
+      "minv": 0,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 60,
+      "maxv": 255,
+      "minv": 0,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 255,
+      "minv": 0,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 5,
+      "maxv": 15,
+      "minv": 2,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 99,
+      "minv": 0,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1,
+      "maxv": 2,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 12
+    },
+    {
+      "value": 45,
+      "maxv": 85,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 45,
+      "maxv": 85,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 45,
+      "maxv": 85,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 45,
+      "maxv": 85,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 90,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 90,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 90,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 90,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 85,
+      "maxv": 90,
+      "minv": 22,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 85,
+      "maxv": 90,
+      "minv": 22,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 85,
+      "maxv": 90,
+      "minv": 22,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 85,
+      "maxv": 90,
+      "minv": 22,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7,
+      "maxv": 20,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7,
+      "maxv": 20,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7,
+      "maxv": 20,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7,
+      "maxv": 20,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 13
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 13
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 13
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 13
+    },
+    {
+      "value": 0.8,
+      "maxv": 4.0,
+      "minv": 0.1,
+      "edit": true,
+      "unit": 0,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0.8,
+      "maxv": 4.0,
+      "minv": 0.1,
+      "edit": true,
+      "unit": 0,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0.8,
+      "maxv": 4.0,
+      "minv": 0.1,
+      "edit": true,
+      "unit": 0,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0.8,
+      "maxv": 4.0,
+      "minv": 0.1,
+      "edit": true,
+      "unit": 0,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 2,
+      "maxv": 3,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 14
+    },
+    {
+      "value": 2,
+      "maxv": 4,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 14
+    },
+    {
+      "value": 2,
+      "maxv": 3,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 14
+    },
+    {
+      "value": 2,
+      "maxv": 3,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 14
+    },
+    {
+      "value": 3,
+      "maxv": 10,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 10,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 10,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 10,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 160,
+      "maxv": 255,
+      "minv": 30,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 160,
+      "maxv": 255,
+      "minv": 30,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 160,
+      "maxv": 255,
+      "minv": 30,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 160,
+      "maxv": 255,
+      "minv": 30,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 15
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 15
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 15
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 15
+    },
+    {
+      "value": 140,
+      "maxv": 255,
+      "minv": 10,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 140,
+      "maxv": 255,
+      "minv": 10,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 140,
+      "maxv": 255,
+      "minv": 10,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 140,
+      "maxv": 255,
+      "minv": 10,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 95,
+      "maxv": 103,
+      "minv": 80,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 16
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 16
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 16
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 16
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 16
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 1,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 17
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 1,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 17
+    },
+    {
+      "value": 28,
+      "maxv": 1,
+      "minv": 1,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 17
+    },
+    {
+      "value": 29,
+      "maxv": 1,
+      "minv": 1,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 17
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 1,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 17
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 18
+    },
+    {
+      "value": 25,
+      "maxv": 255,
+      "minv": 0,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 70,
+      "maxv": 255,
+      "minv": 0,
+      "edit": true,
+      "unit": 2,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 25,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0.0,
+      "maxv": 20.0,
+      "minv": -20.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 20
+    },
+    {
+      "value": 0.0,
+      "maxv": 20.0,
+      "minv": -20.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 20
+    },
+    {
+      "value": 0.0,
+      "maxv": 20.0,
+      "minv": -20.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 20
+    },
+    {
+      "value": 0.0,
+      "maxv": 20.0,
+      "minv": -20.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 20
+    },
+    {
+      "value": 20,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 19
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 20
+    },
+    {
+      "value": 98,
+      "maxv": 100,
+      "minv": 50,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 24,
+      "maxv": 50,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 70,
+      "maxv": 87,
+      "minv": 30,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 20,
+      "maxv": 60,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 4,
+      "maxv": 20,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 7,
+      "maxv": 20,
+      "minv": 3,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 3,
+      "maxv": 6,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 21
+    },
+    {
+      "value": 40,
+      "maxv": 80,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 5,
+      "maxv": 20,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1.0,
+      "maxv": 10.0,
+      "minv": 0.0,
+      "edit": true,
+      "unit": 0,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 15,
+      "maxv": 20,
+      "minv": 13,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 10,
+      "maxv": 12,
+      "minv": 1,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 22
+    },
+    {
+      "value": 1,
+      "maxv": 2,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 23
+    },
+    {
+      "value": 15,
+      "maxv": 250,
+      "minv": 1,
+      "edit": true,
+      "unit": 3,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 87,
+      "maxv": 150,
+      "minv": 20,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 0.5,
+      "maxv": 4.0,
+      "minv": 0.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0.5,
+      "maxv": 4.0,
+      "minv": 0.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0.5,
+      "maxv": 4.0,
+      "minv": 0.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0.5,
+      "maxv": 4.0,
+      "minv": 0.0,
+      "edit": true,
+      "unit": 1,
+      "mult": 0.1,
+      "offset": 0
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 24
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 24
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 24
+    },
+    {
+      "value": 0,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 24
+    },
+    {
+      "value": 0,
+      "maxv": 2,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 25
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 26
+    },
+    {
+      "value": 40,
+      "maxv": 60,
+      "minv": 25,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 2,
+      "maxv": 10,
+      "minv": 0,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 55,
+      "maxv": 70,
+      "minv": 45,
+      "edit": true,
+      "unit": 1,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 27
+    },
+    {
+      "value": 7,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 110,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 10,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 100,
+      "maxv": 255,
+      "minv": 1,
+      "edit": true,
+      "unit": 0,
+      "mult": 1.0,
+      "offset": 0
+    },
+    {
+      "value": 1,
+      "maxv": 1,
+      "minv": 0,
+      "edit": true,
+      "unit": 31,
+      "mult": 0,
+      "offset": 30
+    }
+  ],
+  "langs": [
+    {
+      "code": "en",
+      "name": "English",
+      "version": "272D351"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "version": "41B46757"
+    },
+    {
+      "code": "da",
+      "name": "Dansk",
+      "version": "D1E3AED9"
+    },
+    {
+      "default": true,
+      "code": "sv",
+      "name": "Svenska",
+      "version": "838CDD7D"
+    }
+  ],
+  "paramsDescs": [
+    "Minimum sugfläkt hastighet",
+    "Maximum sugfläkt hastighet",
+    "Sugfläkt redukt. vid hög panntemp",
+    "Panna hysteres",
+    "Regleringsmetod Standard PID PID-C PID-S",
+    "Upptändning sugfläkt hastighet",
+    "Maximal Upptändningstid",
+    "Deltatemperatur inget bränsle",
+    "Air flush interval",
+    "Air flush period",
+    "Air flush intensity",
+    "Rökgastemperatur delta (panneffekt)",
+    "Rökgastemperatur minimum delta",
+    "Parameter A ",
+    "Parameter B ",
+    "Parameter C ",
+    "Parameter A ",
+    "Parameter B ",
+    "Parameter C ",
+    "Parameter A ",
+    "Parameter B ",
+    "Parameter C ",
+    "Börvärde O2 procent",
+    "Max O2 procent",
+    "Sekundärluft timeout vid 100 % öppen",
+    "PAV step när SAV är 100 % öppen",
+    "SAV öppningsgrad vid friläge",
+    "Bränsletyp: Torr lövved Normal lövved Torr barrved Normal barrved",
+    "Min öppningsgrad primärluft",
+    "Max öppningsgr.PAV med torr lövved",
+    "Max öppningsgr.PAV med normal lövved",
+    "Max öppningsgr.PAV med torr barrved",
+    "Max öppningsgr.PAV med normal barrved",
+    "Min öppning sekundär luft efter påfylln.",
+    "Tid sekundär min är aktiv vid påfyll.",
+    "Påfyllning sugfläkt boost",
+    "Inställning panntemperatur",
+    "Minimum panntemperatur",
+    "Maximum panntemperatur",
+    "Reducering av panntemperatur",
+    "Varmvatten temperatur",
+    "Max VV temperatur",
+    "VV pumpfunktion: OFF Prioritet Ingen prioritet Sommar",
+    "VV beredare hysteres",
+    "SOMMAR mode: OFF ON Auto",
+    "SOMMAR funktion aktiveringstemp",
+    "SOMMAR funktion aktiveringstemp",
+    "Laddpump starttemperatur",
+    "Anläggningspump OFF när termost.är OFF",
+    "Anläggningspump ON när termost.är OFF",
+    "Laddpump stopp vid VV produktion",
+    "Ökad panntemp. vid VV produktion",
+    "Ökad drift av VV pump efter VV prod.",
+    "Laddpump funktion: OFF ON Värmeväxlare",
+    "Shuntkrets framledningstemp",
+    "Shuntkrets framledningstemp",
+    "Shuntkrets framledningstemp",
+    "Shuntkrets framledningstemp",
+    "Minimum shuntkrets temp",
+    "Minimum shuntkrets temp",
+    "Minimum shuntkrets temp",
+    "Minimum shuntkrets temp",
+    "Maximum shuntkrets temp",
+    "Maximum shuntkrets temp",
+    "Maximum shuntkrets temp",
+    "Maximum shuntkrets temp",
+    "Shuntkrets reducer framledningstemp",
+    "Shuntkrets reducer framledningstemp",
+    "Shuntkrets reducer framledningstemp",
+    "Shuntkrets reducer framledningstemp",
+    "Utetemp reglering OFF ON",
+    "Utetemp reglering OFF ON",
+    "Utetemp reglering OFF ON",
+    "Utetemp reglering OFF ON",
+    "Värmekurva",
+    "Värmekurva",
+    "Värmekurva",
+    "Värmekurva",
+    "Shuntkrets support: OFF Radiatorsystem ON Golv ON Endast pump Panna returtempsäkring",
+    "Shuntkrets support: OFF Radiatorsystem ON Golv ON Endast pump Panna returtempsäkring",
+    "Shuntkrets support: OFF Radiatorsystem ON Golv ON Endast pump Panna returtempsäkring",
+    "Shuntkrets support: OFF Radiatorsystem ON Golv ON Endast pump Panna returtempsäkring",
+    "Proportionellt område",
+    "Proportionellt område",
+    "Proportionellt område",
+    "Proportionellt område",
+    "Intergation tidskonstant",
+    "Intergation tidskonstant",
+    "Intergation tidskonstant",
+    "Intergation tidskonstant",
+    "OFF med termostat NEJ JA ",
+    "OFF med termostat NEJ JA ",
+    "OFF med termostat NEJ JA ",
+    "OFF med termostat NEJ JA ",
+    "Tid för full öppning shuntventil",
+    "Tid för full öppning shuntventil",
+    "Tid för full öppning shuntventil",
+    "Tid för full öppning shuntventil",
+    "Panna alarm temperatur",
+    "Rumstermostat OFF ON",
+    "Rumstermostat OFF ON",
+    "Rumstermostat OFF ON",
+    "Rumstermostat OFF ON",
+    "Rumstermostat OFF ON",
+    "Termostatval: Off Universal ecoSTER T1 ecoSTER T2 ecoSTER T3",
+    "Termostatval: Off Universal ecoSTER T1 ecoSTER T2 ecoSTER T3",
+    "Termostatval: Off Universal ecoSTER T1 ecoSTER T2 ecoSTER T3",
+    "Termostatval: Off Universal ecoSTER T1 ecoSTER T2 ecoSTER T3",
+    "Termostatval: Off Universal ecoSTER T1 ecoSTER T2 ecoSTER T3",
+    "Cirkulationssupport: OFF ON",
+    "Cirkulationspump OFF tid",
+    "Cirkulationspump ON tid",
+    "Cirkulationspump start",
+    "Kurva förskjutning",
+    "Kurva förskjutning",
+    "Kurva förskjutning",
+    "Kurva förskjutning",
+    "Rumstemperatur faktor",
+    "Rumstemperatur faktor",
+    "Rumstemperatur faktor",
+    "Rumstemperatur faktor",
+    "Acktacksystem OFF System 1 (T1) System 2 (T1) System (T2)",
+    "Överskottsvärme OFF ON",
+    "Maximal acktank temperatur",
+    "Pumpstopp vid min acktanktemp.",
+    "Max acktank temperatur",
+    "Min acktank temperatur",
+    "Extrapanna stopp hysteres",
+    "Delta T start pump",
+    "Delta T stopp pump",
+    "Zonventil OFF ON",
+    "Zonventil växling temperatur",
+    "Zonventil hysteres",
+    "Acktank tuning faktor",
+    "Restvärme laddpump start",
+    "Restvärme laddpump stopp",
+    "Utgång 20-21 mode Varmvattenpump Zonventil",
+    "Nedeldningsmetod Panntemperatur Rökgastemperatur Pann/rökgastemp",
+    "Nedeldningstid inget bränsle",
+    "Minimum rökgastemperatur",
+    "Shuntventil dead-zone",
+    "Shuntventil dead-zone",
+    "Shuntventil dead-zone",
+    "Shuntventil dead-zone",
+    "Sommardrift: OFF ON",
+    "Sommardrift: OFF ON",
+    "Sommardrift: OFF ON",
+    "Sommardrift: OFF ON",
+    "Extrapanna mode OFF Gas/oljepanna Biobränslepanna",
+    "Extrapanna typ Integrerad Extern",
+    "Extrapanna deaktiveringstemp",
+    "Laddpump hysteres",
+    "Minimum retur temperatur",
+    "O2 styrning funktion OFF ON",
+    "Kp PAV ",
+    "Ti PAV ",
+    "Kp SAV ",
+    "Ti SAV ",
+    "Visa avancerad set. NEJ JA"
+  ],
+  "paramsEnums": [
+    {
+      "values": [],
+      "first": 0
+    },
+    {
+      "values": [
+        "AV",
+        "PÅ"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "STOPP",
+        "START...",
+        "",
+        "Kal"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "",
+        "Kal"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "SLUTA",
+        "AV",
+        "PÅ"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Frånkopplad",
+        "Ansluten"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "",
+        "OPEN",
+        "WEP",
+        "WPA",
+        "WPA2"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "AVSTÄNGD",
+        "PÅFYLLNING",
+        "UPPSTART",
+        "STOPP",
+        "DRIFT",
+        "DRIFT",
+        "NEDELDNING",
+        "MANUELL",
+        "ALARM",
+        "AKTIV",
+        "INGEN TR"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Torr lövved",
+        "Normal lövved",
+        "Torr barrved",
+        "Normal barrved"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Standard",
+        "PID",
+        "PID-C",
+        "PID-S"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "Prioritet",
+        "Ingen prioritet",
+        "Sommar"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON",
+        "Auto"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON",
+        "Värmeväxlare"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "Radiatorsystem ON",
+        "Golv ON",
+        "Endast pump",
+        "Panna returtempsäkring"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "NEJ",
+        "JA"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Off",
+        "Universal",
+        "ecoSTER T1",
+        "ecoSTER T2",
+        "ecoSTER T3",
+        "Off",
+        "Universal",
+        "ecoSTER T2",
+        "ecoSTER T3",
+        "Off",
+        "Universal",
+        "ecoSTER T3",
+        "Off",
+        "Universal",
+        "ecoSTER T1",
+        "ecoSTER T3",
+        "Off",
+        "ecoSTER T1",
+        "ecoSTER T2",
+        "ecoSTER T3",
+        "Off",
+        "ecoSTER T2",
+        "ecoSTER T3",
+        "Off",
+        "ecoSTER T3",
+        "Off",
+        "ecoSTER T1",
+        "ecoSTER T3",
+        "Universal",
+        "Universal",
+        "Universal",
+        "Off",
+        "Off",
+        "Off"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "System 1 (T1)",
+        "System 2 (T1)",
+        "System (T2)"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Varmvattenpump",
+        "Zonventil"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Panntemperatur",
+        "Rökgastemperatur",
+        "Pann/rökgastemp"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "Gas/oljepanna",
+        "Biobränslepanna"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Integrerad",
+        "Extern"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "OFF",
+        "ON"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Stopp",
+        "Start"
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "Bonus 30",
+        "Solo 30",
+        "Solo 50",
+        "TK 30 B",
+        "TK 45 B",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "first": 0
+    },
+    {
+      "values": [
+        "NEJ",
+        "JA"
+      ],
+      "first": 0
+    }
+  ],
+  "alarmsNames": {
+    "18": "Överhettningsskydd är utlöst!  ",
+    "1": "Panna temperatur givare fel",
+    "0": "Strömavbrott   ",
+    "2": "Maximum pann temperatur överskriden",
+    "5": "Rökgas temperatur givare fel",
+    "255": "Alarm kvarstår!"
+  }
+}

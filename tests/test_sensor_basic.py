@@ -1004,6 +1004,24 @@ def test_air_valve_sensors(
     assert [sensor.native_value for sensor in sensors] == expected
 
 
+def test_air_valve_sensors_ecomax860d1_h_fixture() -> None:
+    """The ecoMAX860D1-H diagnostics report PAV at 98 % and SAV at 50 %."""
+    fixture_dir = Path(__file__).parent / "fixtures" / "ecoMAX860D1-H"
+    sys_params = json.loads((fixture_dir / "sysParams.json").read_text("utf-8"))
+    reg_params_data = json.loads(
+        (fixture_dir / "regParamsData.json").read_text("utf-8")
+    )
+    coordinator = Mock(data={"sysParams": sys_params, "regParamsData": reg_params_data})
+
+    sensors = create_air_valve_sensors(coordinator, Mock(uid="boiler"))
+
+    assert [sensor.entity_description.key for sensor in sensors] == [
+        "primary_air_valve",
+        "secondary_air_valve",
+    ]
+    assert [sensor.native_value for sensor in sensors] == [98, 50]
+
+
 class TestInformationParamsLayouts:
     """informationParams numbering differs between ecoMAX360i heat pump units.
 

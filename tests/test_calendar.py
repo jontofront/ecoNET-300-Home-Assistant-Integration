@@ -16,13 +16,13 @@ from custom_components.econet300.calendar import (
 
 
 def _discover_schedule_fixtures() -> list[str]:
-    """Find all fixture directories containing ecomaxSchedules in sysParams."""
+    """Find all fixture directories with at least one ecomaxSchedules entry."""
     fixtures_dir = Path(__file__).parent / "fixtures"
     models: list[str] = []
     for sys_file in sorted(fixtures_dir.glob("*/sysParams.json")):
         data = json.loads(sys_file.read_text())
         schedules = data.get("schedules", {})
-        if "ecomaxSchedules" in schedules:
+        if schedules.get("ecomaxSchedules"):
             models.append(sys_file.parent.name)
     return models
 

@@ -1,0 +1,23 @@
+[
+  {
+    "code": "en",
+    "name": "English",
+    "version": "272D351"
+  },
+  {
+    "code": "de",
+    "name": "Deutsch",
+    "version": "41B46757"
+  },
+  {
+    "code": "da",
+    "name": "Dansk",
+    "version": "D1E3AED9"
+  },
+  {
+    "default": true,
+    "code": "sv",
+    "name": "Svenska",
+    "version": "838CDD7D"
+  }
+]

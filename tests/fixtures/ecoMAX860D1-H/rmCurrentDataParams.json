@@ -1,0 +1,312 @@
+{
+  "122": {
+    "special": 5,
+    "name": "Server:",
+    "unit": 31
+  },
+  "1289": {
+    "special": 0,
+    "name": "Börvärde temp",
+    "unit": 1
+  },
+  "1288": {
+    "special": 0,
+    "name": "Börvärde temp",
+    "unit": 1
+  },
+  "133": {
+    "special": 0,
+    "name": "SAV",
+    "unit": 5
+  },
+  "132": {
+    "special": 0,
+    "name": "PAV",
+    "unit": 5
+  },
+  "117": {
+    "special": 0,
+    "name": "Nästa Kal",
+    "unit": 4
+  },
+  "116": {
+    "special": 1,
+    "name": "O2",
+    "unit": 5
+  },
+  "111": {
+    "special": 3,
+    "name": "Ventil",
+    "unit": 31
+  },
+  "110": {
+    "special": 3,
+    "name": "Ventil",
+    "unit": 31
+  },
+  "113": {
+    "special": 3,
+    "name": "Ventil",
+    "unit": 31
+  },
+  "112": {
+    "special": 3,
+    "name": "Ventil",
+    "unit": 31
+  },
+  "119": {
+    "special": 0,
+    "name": "IP:",
+    "unit": 0
+  },
+  "24": {
+    "special": 1,
+    "name": "Mitten acktank 1",
+    "unit": 1
+  },
+  "1547": {
+    "special": 1,
+    "name": "Pump",
+    "unit": 31
+  },
+  "1544": {
+    "special": 1,
+    "name": "Pump",
+    "unit": 31
+  },
+  "1542": {
+    "special": 1,
+    "name": "Utgång 20-21",
+    "unit": 31
+  },
+  "1543": {
+    "special": 1,
+    "name": "Cirkulationspump",
+    "unit": 31
+  },
+  "1541": {
+    "special": 1,
+    "name": "Laddpump",
+    "unit": 31
+  },
+  "95": {
+    "special": 1,
+    "name": "Rumstermostat",
+    "unit": 31
+  },
+  "105": {
+    "special": 0,
+    "name": "Ventil",
+    "unit": 5
+  },
+  "1": {
+    "special": 1,
+    "name": "Pump 2 till 1",
+    "unit": 31
+  },
+  "2": {
+    "special": 1,
+    "name": "Pump 1 till 2",
+    "unit": 31
+  },
+  "97": {
+    "special": 1,
+    "name": "Rumstermostat",
+    "unit": 31
+  },
+  "1032": {
+    "special": 1,
+    "name": "Temperatur",
+    "unit": 1
+  },
+  "1033": {
+    "special": 1,
+    "name": "Temperatur",
+    "unit": 1
+  },
+  "1030": {
+    "special": 1,
+    "name": "Rökgastemp",
+    "unit": 1
+  },
+  "1031": {
+    "special": 1,
+    "name": "Temperatur",
+    "unit": 1
+  },
+  "1034": {
+    "special": 1,
+    "name": "Temperatur",
+    "unit": 1
+  },
+  "1550": {
+    "special": 1,
+    "name": "Pump",
+    "unit": 31
+  },
+  "128": {
+    "special": 0,
+    "name": "Signal styrka",
+    "unit": 5
+  },
+  "1792": {
+    "special": 7,
+    "name": "",
+    "unit": 31
+  },
+  "1553": {
+    "special": 1,
+    "name": "Pump",
+    "unit": 31
+  },
+  "1290": {
+    "special": 0,
+    "name": "Börvärde temp",
+    "unit": 1
+  },
+  "120": {
+    "special": 0,
+    "name": "Mask:",
+    "unit": 0
+  },
+  "98": {
+    "special": 1,
+    "name": "Rumstermostat",
+    "unit": 31
+  },
+  "108": {
+    "special": 4,
+    "name": "Servo",
+    "unit": 31
+  },
+  "109": {
+    "special": 4,
+    "name": "Servo",
+    "unit": 31
+  },
+  "124": {
+    "special": 0,
+    "name": "Mask:",
+    "unit": 0
+  },
+  "125": {
+    "special": 0,
+    "name": "Gate:",
+    "unit": 0
+  },
+  "126": {
+    "special": 5,
+    "name": "Server:",
+    "unit": 31
+  },
+  "127": {
+    "special": 6,
+    "name": "Security:",
+    "unit": 31
+  },
+  "102": {
+    "special": 0,
+    "name": "Ventil",
+    "unit": 5
+  },
+  "129": {
+    "special": 5,
+    "name": "WiFi State:",
+    "unit": 31
+  },
+  "106": {
+    "special": 4,
+    "name": "Servo",
+    "unit": 31
+  },
+  "107": {
+    "special": 4,
+    "name": "Servo",
+    "unit": 31
+  },
+  "104": {
+    "special": 0,
+    "name": "Ventil",
+    "unit": 5
+  },
+  "96": {
+    "special": 1,
+    "name": "Rumstermostat",
+    "unit": 31
+  },
+  "1025": {
+    "special": 1,
+    "name": "VV temperatur",
+    "unit": 1
+  },
+  "1024": {
+    "special": 1,
+    "name": "Panntemperatur",
+    "unit": 1
+  },
+  "1287": {
+    "special": 0,
+    "name": "Börvärde temp",
+    "unit": 1
+  },
+  "1281": {
+    "special": 0,
+    "name": "VV temperatur",
+    "unit": 1
+  },
+  "1280": {
+    "special": 0,
+    "name": "Panntemperatur",
+    "unit": 1
+  },
+  "121": {
+    "special": 0,
+    "name": "Gate:",
+    "unit": 0
+  },
+  "23": {
+    "special": 1,
+    "name": "Topp acktank 2",
+    "unit": 1
+  },
+  "1029": {
+    "special": 1,
+    "name": "Botten acktank 1",
+    "unit": 1
+  },
+  "1028": {
+    "special": 1,
+    "name": "Topp acktank 1",
+    "unit": 1
+  },
+  "1536": {
+    "special": 1,
+    "name": "Sugfläkt",
+    "unit": 31
+  },
+  "131": {
+    "special": 0,
+    "name": "SSID:",
+    "unit": 0
+  },
+  "123": {
+    "special": 0,
+    "name": "IP:",
+    "unit": 0
+  },
+  "114": {
+    "special": 2,
+    "name": "O2",
+    "unit": 31
+  },
+  "103": {
+    "special": 0,
+    "name": "Ventil",
+    "unit": 5
+  },
+  "1027": {
+    "special": 1,
+    "name": "Utetemperatur",
+    "unit": 1
+  }
+}
