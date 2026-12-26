@@ -231,6 +231,12 @@ All documentation lives in the [`docs/`](docs/) folder. Start here:
 
 ## 📋 Versions
 
+### What's New in v1.5.0
+
+- **ecoMAX860D1-H air valves ([#290](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/290))**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent. Thanks to [@dangu](https://github.com/dangu).
+- **Custom entities no longer disappear ([#301](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/301))**: adding a custom entity keeps the ones whose parameter has no value at that moment. Thanks to [@alpargarib](https://github.com/alpargarib).
+- **Data age ([#303](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/303))**: counted from the time Home Assistant received the data, so a slow module no longer makes fresh data look older. Thanks to [@manana79](https://github.com/manana79).
+
 ### What's New in v1.4.1
 
 - **ecoSOL `does not generate unique IDs` errors ([#291](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/291))**: the network binary sensors are created once. Thanks to [@WIIW](https://github.com/WIIW).
@@ -327,6 +333,9 @@ See the [Architecture](docs/ARCHITECTURE.md) and [Developer Tools](docs/DEVELOPE
 - **[@pblxpt](https://github.com/pblxpt)** - Original developer and maintainer up to v0.3.3
 - **[@m-przybylski](https://github.com/m-przybylski)** - Legacy ecoMAX setpoint support (v1.3.10)
 - **[@casimp](https://github.com/casimp)** - ecoMAX360i H2.0.0 heat pump support (v1.4.0)
+- **[@dangu](https://github.com/dangu)** - ecoMAX860D1-H air valve sensors (v1.5.0)
+- **[@alpargarib](https://github.com/alpargarib)** - Custom entities fix (v1.5.0)
+- **[@manana79](https://github.com/manana79)** - Data age fix (v1.5.0)
 - **[@KirilKurkianec](https://github.com/KirilKurkianec)** - Contributor and supporter
 - **ecoNET300 Community** - For testing, feedback, and support
 - **Plum Sp. z o.o.** - For creating the ecoNET300 system
@@ -355,4 +364,4 @@ If you encounter any issues or have questions:
 
 ---
 
-*This README was last updated on 2026-12-11 for v1.4.1.*
+*This README was last updated on 2026-12-26 for v1.5.0.*

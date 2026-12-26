@@ -3,6 +3,12 @@
 
 ## [Unreleased]
 
+## [v1.5.0] - 2026-12-26
+
+Air valve sensors for ecoMAX860D1-H wood boilers, a fix for disappearing custom entities and
+a more accurate **Data age**. Thanks to [@dangu](https://github.com/dangu),
+[@alpargarib](https://github.com/alpargarib) and [@manana79](https://github.com/manana79).
+
 ### Added
 
 - **ecoMAX860D1-H air valves**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent (`regParamsData` 132 and 133). Only created on ecoMAX860D1-H, because these IDs hold other values on other controllers ([#290](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/290)). Thanks to [@dangu](https://github.com/dangu).
