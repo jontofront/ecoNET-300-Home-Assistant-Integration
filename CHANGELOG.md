@@ -7,6 +7,7 @@
 
 - **Missing number entities on pellet boilers ([#308](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/308))**: a parameter was skipped as "already created" when its internal ID matched a mixer setpoint ID (1287-1292), although no such entity existed. This adds **30% Feeder operation** on ecoMAX810P-L, **Boiler minimum power hysteresis H1** on ecoMAX860P3-O and two boiler parameters on ecoMAX920P1-O. The new entities are disabled by default, like other configuration numbers; enable them on the device page.
 - **`KeyError` from schedule calendars on ecoSOL controllers ([#307](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/307))**: ecoSOL stores its schedules in a different format (24 hourly values), but calendars were created for them and failed. ecoSOL controllers no longer get schedule calendars, and the `econet300.get_schedule` action skips them. Calendars left from an earlier version can be deleted.
+- **Diagnostics download failing when the integration did not load ([#304](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/304))**: the download ended with "Unknown error" exactly when it was needed most. It now asks the module directly and includes every response it gives, or the error type if the module cannot be reached. **Configure > Generate diagnostics report** shows a message instead of an error in the same situation.
 
 ## [v1.5.0] - 2026-12-26
 

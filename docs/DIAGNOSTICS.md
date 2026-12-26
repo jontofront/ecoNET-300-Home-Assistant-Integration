@@ -58,6 +58,8 @@ Diagnostics functionality allows you to download detailed information about your
   - The full `regParams` response under `extended_endpoints.raw_probes.reg_params_full`. The
     integration reads only its `curr` part; `tilesParams`, `schemaParams` and `currUnits` are
     included for heat pumps that report values only there.
+  - If the integration failed to load, the integration diagnostics read these endpoints
+    directly from the module. If the module cannot be reached, the file has the error type.
 
 - **System Status**
   - Connection status
