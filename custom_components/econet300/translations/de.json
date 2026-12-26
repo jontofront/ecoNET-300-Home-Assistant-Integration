@@ -605,6 +605,12 @@
       "lambda_set": {
         "name": "Lambda Sollwert"
       },
+      "primary_air_valve": {
+        "name": "Primärluftklappe (PAV)"
+      },
+      "secondary_air_valve": {
+        "name": "Sekundärluftklappe (SAV)"
+      },
       "lambda_level": {
         "name": "Lambda-Wert"
       },

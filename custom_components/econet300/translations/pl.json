@@ -602,6 +602,12 @@
       "lambda_set": {
         "name": "Lambda set"
       },
+      "primary_air_valve": {
+        "name": "Przepustnica powietrza pierwotnego (PAV)"
+      },
+      "secondary_air_valve": {
+        "name": "Przepustnica powietrza wtórnego (SAV)"
+      },
       "lambda_level": {
         "name": "Czujnik Lambda"
       },

@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **ecoMAX860D1-H air valves**: **Primary air valve (PAV)** and **Secondary air valve (SAV)** opening in percent (`regParamsData` 132 and 133). Only created on ecoMAX860D1-H, because these IDs hold other values on other controllers ([#290](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/pull/290)). Thanks to [@dangu](https://github.com/dangu).
+
 ### Changed
 
 - **Diagnostics include the full `regParams` response** under `extended_endpoints.raw_probes.reg_params_full`. The integration reads only `curr`; the extra `tilesParams`, `schemaParams` and `currUnits` show values that some heat pumps report nowhere else, such as the electrical power of ecoMAX360i H3.0.0 units ([#286](https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/issues/286)).

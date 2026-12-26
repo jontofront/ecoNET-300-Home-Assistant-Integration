@@ -605,6 +605,12 @@
       "lambda_set": {
         "name": "Lambda set"
       },
+      "primary_air_valve": {
+        "name": "Primary air valve (PAV)"
+      },
+      "secondary_air_valve": {
+        "name": "Secondary air valve (SAV)"
+      },
       "lambda_level": {
         "name": "Lambda level"
       },
