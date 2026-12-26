@@ -29,6 +29,7 @@ from .common_functions import (
     decode_ecomax_schedule_day,
     decode_ecomax_schedule_metadata,
     ecoster_panel_exists,
+    get_ecomax_schedules,
     summarize_schedule_slots,
 )
 from .const import (
@@ -206,9 +207,7 @@ def _find_ecomax_schedules(hass: HomeAssistant) -> dict[str, Any]:
             continue
         coordinator = entry_data.get(SERVICE_COORDINATOR)
         if coordinator and coordinator.data:
-            sys_params = coordinator.data.get("sysParams") or {}
-            raw_schedules = sys_params.get("schedules") or {}
-            schedules = raw_schedules.get("ecomaxSchedules", raw_schedules)
+            schedules = get_ecomax_schedules(coordinator.data.get("sysParams"))
             if schedules:
                 return schedules
     return {}

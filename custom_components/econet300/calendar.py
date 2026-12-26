@@ -20,6 +20,7 @@ from .common import Econet300Api, EconetDataCoordinator
 from .common_functions import (
     decode_ecomax_schedule_day,
     decode_ecomax_schedule_metadata,
+    get_ecomax_schedules,
     iter_device_schedules,
     merge_active_slot_ranges,
 )
@@ -98,9 +99,7 @@ class EconetScheduleCalendar(EconetEntity, CalendarEntity):
         """Fetch raw schedule bitmask array from coordinator data."""
         if self.coordinator.data is None:
             return None
-        sys_params = self.coordinator.data.get("sysParams") or {}
-        raw_schedules = sys_params.get("schedules") or {}
-        schedules = raw_schedules.get("ecomaxSchedules", raw_schedules)
+        schedules = get_ecomax_schedules(self.coordinator.data.get("sysParams"))
         return schedules.get(self._api_key)
 
     def _is_schedule_enabled(self) -> bool:
